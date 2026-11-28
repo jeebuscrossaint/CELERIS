@@ -7,8 +7,8 @@
   — cite the concept DOI in paper.md. Related works: Documents software concept DOI
   10.5281/zenodo.21891345; Is supplemented by the GitHub repo. CC BY 4.0. PDF md5 283e5c6d….
   Logged in memory/research-use.md.
-- AI model versions for paper.md: asked the author, not yet answered. Fallback wording:
-  "Anthropic Claude (Claude Code), several model versions, June–December 2026".
+- AI model versions (author, 11-28): **Claude Opus 5, then Claude Opus 5.5**, via Claude Code
+  (author unsure of the exact switch date — do not state one).
 - **NEXT PR (11-29+):** paper.md research-impact link to the report + AI models + trim ~100 words;
   then #2 part 2; v1.1.0 (#3); submit ≥ 12-17.
 
