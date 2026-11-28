@@ -9,8 +9,9 @@
   Logged in memory/research-use.md.
 - AI model versions (author, 11-28): **Claude Opus 5, then Claude Opus 5.5**, via Claude Code
   (author unsure of the exact switch date — do not state one).
-- **NEXT PR (11-29+):** paper.md research-impact link to the report + AI models + trim ~100 words;
-  then #2 part 2; v1.1.0 (#3); submit ≥ 12-17.
+- **PR #47 OPEN (Closes #46)**, CI 4/4 green: paper.md cites the report (`celeris_report`),
+  AI = Opus 5 → 5.5. 1,615 words incl. captions (no trim needed). **Merge on 11-29.**
+  Then #2 part 2; v1.1.0 (#3); submit ≥ 12-17.
 
 ## SESSION 2026-11-28 — Python docstrings part 1 (#2, PR #45 merged)
 - Audit (walk `celeris._celeris`: funcs, classes, methods, properties; flag empty/signature-only
