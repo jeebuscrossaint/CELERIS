@@ -2,6 +2,16 @@
 
 **Last updated:** 2026-11-28. **HEAD:** run `git log --oneline -25`.
 
+## 2026-11-28 (later) — LONG-FORM REPORT PUBLISHED ON ZENODO
+- Report v1: DOI **10.5281/zenodo.24635653**; concept (all versions) **10.5281/zenodo.24635652**
+  — cite the concept DOI in paper.md. Related works: Documents software concept DOI
+  10.5281/zenodo.21891345; Is supplemented by the GitHub repo. CC BY 4.0. PDF md5 283e5c6d….
+  Logged in memory/research-use.md.
+- AI model versions for paper.md: asked the author, not yet answered. Fallback wording:
+  "Anthropic Claude (Claude Code), several model versions, June–December 2026".
+- **NEXT PR (11-29+):** paper.md research-impact link to the report + AI models + trim ~100 words;
+  then #2 part 2; v1.1.0 (#3); submit ≥ 12-17.
+
 ## SESSION 2026-11-28 — Python docstrings part 1 (#2, PR #45 merged)
 - Audit (walk `celeris._celeris`: funcs, classes, methods, properties; flag empty/signature-only
   `__doc__`) found 122 gaps, all fields/ctors/4 methods; module functions were all documented.
