@@ -94,7 +94,7 @@ joss.readthedocs.io). Any one failure = desk rejection (resubmittable once fixed
       io/ + cuda/ (2026-11-27) — C++ reference complete, #1 closed. Remaining: #2.
 - [x] Install docs with automated dependency handling (CMake + `pip install .`).
 - [x] Example usage (7 Python examples, CLI recipes, published-device reproductions).
-- [x] Automated tests in CI (`selftest`, 55 locked assertions; `--quick` per push).
+- [x] Automated tests in CI (`selftest`, 59 locked assertions; `--quick` per push).
 - [x] Community guidelines (CONTRIBUTING with support section, CoC, issue/PR templates).
 - [x] OSI license (Apache-2.0); Zenodo archive (v1.0.0).
 - [~] **Paper (`paper/paper.md`)** — JOSS format, all required sections, ~1,000 words,

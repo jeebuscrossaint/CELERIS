@@ -134,7 +134,7 @@ pillar. Achromatic lenses match both phase and group delay across a band. These
 closed-form recipes give a fast, explainable baseline. A finite-difference
 optimizer covers single-pillar inverse design; an analytic adjoint is planned.
 
-**Testing as part of the design.** `celeris selftest` runs 56 assertions with
+**Testing as part of the design.** `celeris selftest` runs 59 assertions with
 locked tolerances and exits non-zero if any fails. They check physical
 invariants and external references: energy conservation; agreement of the 2D
 solver with the 1D solver for TE and TM on a grating that does not vary along

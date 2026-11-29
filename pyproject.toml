@@ -9,13 +9,14 @@ description = "GPU-ready metalens / metasurface design via rigorous coupled-wave
 readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE" }
-authors = [{ name = "CELERIS" }]
+authors = [{ name = "Amarnath Patel" }]
 keywords = ["metalens", "metasurface", "RCWA", "nanophotonics", "optics", "photonics"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: C++",
     "Topic :: Scientific/Engineering :: Physics",
     "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
 ]
 dependencies = ["numpy>=1.21"]
 
