@@ -9,8 +9,13 @@
   MetaAtomSpec ctor; `tests/python/check_docstrings.py` (fails on any undocumented binding;
   verified: 53 failures on the old module, 0 on the new) added to CI; ROADMAP API docs ticked.
   Local: pip install ., example 01, check_materials, selftest all exit 0.
-- **NEXT (11-30):** open PR for that branch "Closes #2" → CI green → merge. Then v1.1.0 (#3),
-  then paper.md cites the v1.1.0 archive, submit ≥ 12-17.
+- JOSS review dry run (issue #48): clean clone + venv `pip install .` OK, all 7 examples exit 0
+  (~23 min total). Fixes on branch `docs/joss-dryrun-fixes` (pushed, f4a0308, NO PR): README
+  Linux build + 7 examples, selftest count 59, pyproject author/classifier, bib arXiv DOIs,
+  untrack imgui.ini. Asked author about SURROGATE.md + metalens_software_build_plan.html (root clutter).
+- **NEXT:** 11-30 PR for `docs/python-docstrings-2` (Closes #2) → merge. 12-01 PR for
+  `docs/joss-dryrun-fixes` (Closes #48) → merge. Then v1.1.0 (#3; bump pyproject 0.1.0 → 1.1.0,
+  rewrite stale CHANGELOG Unreleased), paper.md cites the v1.1.0 archive, submit ≥ 12-17.
 
 ## 2026-11-28 (later) — LONG-FORM REPORT PUBLISHED ON ZENODO
 - Report v1: DOI **10.5281/zenodo.24635653**; concept (all versions) **10.5281/zenodo.24635652**
