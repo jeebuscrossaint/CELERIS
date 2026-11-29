@@ -1,6 +1,16 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-11-28. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-11-29. **HEAD:** run `git log --oneline -25`.
+
+## SESSION 2026-11-29 — PR #47 merged (#46 closed); #2 part 2 ready on a branch
+- paper.md now cites the Zenodo report + names Opus 5 → 5.5. ROADMAP §J research impact ticked
+  (on the part-2 branch).
+- Branch `docs/python-docstrings-2` (pushed, commit 129368f, **NO PR yet**): last 53 fields +
+  MetaAtomSpec ctor; `tests/python/check_docstrings.py` (fails on any undocumented binding;
+  verified: 53 failures on the old module, 0 on the new) added to CI; ROADMAP API docs ticked.
+  Local: pip install ., example 01, check_materials, selftest all exit 0.
+- **NEXT (11-30):** open PR for that branch "Closes #2" → CI green → merge. Then v1.1.0 (#3),
+  then paper.md cites the v1.1.0 archive, submit ≥ 12-17.
 
 ## 2026-11-28 (later) — LONG-FORM REPORT PUBLISHED ON ZENODO
 - Report v1: DOI **10.5281/zenodo.24635653**; concept (all versions) **10.5281/zenodo.24635652**
