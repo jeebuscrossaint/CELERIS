@@ -495,10 +495,10 @@ PYBIND11_MODULE(_celeris, m) {
     // ---- Pancharatnam-Berry (geometric-phase) path -------------------------
     py::class_<JonesMatrix>(m, "JonesMatrix",
         "Zeroth-order 2x2 linear-basis Jones transmission matrix.")
-        .def_readonly("xx", &JonesMatrix::xx)
-        .def_readonly("xy", &JonesMatrix::xy)
-        .def_readonly("yx", &JonesMatrix::yx)
-        .def_readonly("yy", &JonesMatrix::yy);
+        .def_readonly("xx", &JonesMatrix::xx, "x-in to x-out transmission.")
+        .def_readonly("xy", &JonesMatrix::xy, "y-in to x-out transmission.")
+        .def_readonly("yx", &JonesMatrix::yx, "x-in to y-out transmission.")
+        .def_readonly("yy", &JonesMatrix::yy, "y-in to y-out transmission.");
 
     m.def("solve_jones", &solve_jones, py::arg("incident"), py::arg("stack"),
           py::arg("substrate"), py::arg("wavelength_um"), py::arg("M"),
@@ -507,12 +507,12 @@ PYBIND11_MODULE(_celeris, m) {
     py::class_<HwpAtom>(m, "HwpAtom",
         "The half-wave-plate meta-atom PB optics rotates per site (max spin-flip "
         "conversion). Ideal HWP: |t_x|=|t_y|=1, retardance=180 deg.")
-        .def_readonly("fill_x", &HwpAtom::fill_x)
-        .def_readonly("fill_y", &HwpAtom::fill_y)
-        .def_readonly("thickness_um", &HwpAtom::thickness_um)
-        .def_readonly("t_x", &HwpAtom::t_x)
-        .def_readonly("t_y", &HwpAtom::t_y)
-        .def_readonly("retardance_deg", &HwpAtom::retardance_deg)
+        .def_readonly("fill_x", &HwpAtom::fill_x, "Pillar width in x (fraction of the period).")
+        .def_readonly("fill_y", &HwpAtom::fill_y, "Pillar width in y (fraction of the period).")
+        .def_readonly("thickness_um", &HwpAtom::thickness_um, "Pillar height (microns).")
+        .def_readonly("t_x", &HwpAtom::t_x, "Co-polarized transmission for x-polarized light, at rotation 0.")
+        .def_readonly("t_y", &HwpAtom::t_y, "Co-polarized transmission for y-polarized light, at rotation 0.")
+        .def_readonly("retardance_deg", &HwpAtom::retardance_deg, "wrap(arg t_x - arg t_y) (deg); 180 for an ideal half-wave plate.")
         .def_readonly("conversion_efficiency", &HwpAtom::conversion_efficiency,
                       "|t_x - t_y|^2 / 4 (spin-flip, in [0,1])");
 
@@ -525,11 +525,11 @@ PYBIND11_MODULE(_celeris, m) {
 
     py::class_<PbVerifyPoint>(m, "PbVerifyPoint",
         "One RCWA-measured sample of the geometric-phase relation (RCP input).")
-        .def_readonly("rotation_deg", &PbVerifyPoint::rotation_deg)
+        .def_readonly("rotation_deg", &PbVerifyPoint::rotation_deg, "Atom rotation theta (deg).")
         .def_readonly("cross_phase_deg", &PbVerifyPoint::cross_phase_deg,
                       "phase of the spin-flipped output (tracks -2*theta)")
-        .def_readonly("conversion_eff", &PbVerifyPoint::conversion_eff)
-        .def_readonly("copol_leakage", &PbVerifyPoint::copol_leakage);
+        .def_readonly("conversion_eff", &PbVerifyPoint::conversion_eff, "|cross amplitude|^2: the spin-flipped, focused part.")
+        .def_readonly("copol_leakage", &PbVerifyPoint::copol_leakage, "|co-polarized amplitude|^2: same handedness, unfocused.");
 
     m.def("verify_pb_phase", &verify_pb_phase, py::arg("pillar"),
           py::arg("background"), py::arg("incident"), py::arg("substrate"),
@@ -540,9 +540,9 @@ PYBIND11_MODULE(_celeris, m) {
 
     py::class_<PbMetalensDesign>(m, "PbMetalensDesign",
         "A PB metasurface: one HWP atom rotated per site (geometric phase is exact).")
-        .def_readonly("n_cells", &PbMetalensDesign::n_cells)
-        .def_readonly("period_um", &PbMetalensDesign::period_um)
-        .def_readonly("atom", &PbMetalensDesign::atom)
+        .def_readonly("n_cells", &PbMetalensDesign::n_cells, "Cells across the square aperture.")
+        .def_readonly("period_um", &PbMetalensDesign::period_um, "Lattice period (microns).")
+        .def_readonly("atom", &PbMetalensDesign::atom, "The HwpAtom placed (rotated) at every site.")
         .def_readonly("rms_phase_error_deg", &PbMetalensDesign::rms_phase_error_deg,
                       "~0: geometric phase is exact")
         .def_readonly("conversion_efficiency", &PbMetalensDesign::conversion_efficiency,
@@ -583,11 +583,11 @@ PYBIND11_MODULE(_celeris, m) {
         "One meta-atom characterized across the band: its center phase, group "
         "delay (dphi/domega), and full per-wavelength phase/|t| response.")
         .def_readonly("fill", &DispersiveAtom::fill, "representative fill (==fill_x for a square)")
-        .def_readonly("thickness_um", &DispersiveAtom::thickness_um)
-        .def_readonly("shape", &DispersiveAtom::shape)
-        .def_readonly("fill_x", &DispersiveAtom::fill_x)
-        .def_readonly("fill_y", &DispersiveAtom::fill_y)
-        .def_readonly("shape_param", &DispersiveAtom::shape_param)
+        .def_readonly("thickness_um", &DispersiveAtom::thickness_um, "Pillar height (microns).")
+        .def_readonly("shape", &DispersiveAtom::shape, "Cross-section shape (MetaShape).")
+        .def_readonly("fill_x", &DispersiveAtom::fill_x, "Width in x (fraction of the period).")
+        .def_readonly("fill_y", &DispersiveAtom::fill_y, "Width in y (fraction of the period).")
+        .def_readonly("shape_param", &DispersiveAtom::shape_param, "Shape parameter: Cross = arm width / fill; Ring = inner / outer radius.")
         .def_readonly("phase0_rad", &DispersiveAtom::phase0_rad,
                       "transmission phase at the center wavelength (wrapped)")
         .def_readonly("group_delay_fs", &DispersiveAtom::group_delay_fs,
@@ -611,23 +611,25 @@ PYBIND11_MODULE(_celeris, m) {
              }),
              py::arg("shape") = MetaShape::Rectangle, py::arg("fill_x") = 0.5,
              py::arg("fill_y") = 0.5, py::arg("thickness_um") = 0.6,
-             py::arg("shape_param") = 0.5)
-        .def_readwrite("shape", &MetaAtomSpec::shape)
-        .def_readwrite("fill_x", &MetaAtomSpec::fill_x)
-        .def_readwrite("fill_y", &MetaAtomSpec::fill_y)
-        .def_readwrite("thickness_um", &MetaAtomSpec::thickness_um)
-        .def_readwrite("shape_param", &MetaAtomSpec::shape_param);
+             py::arg("shape_param") = 0.5,
+             "Shape, widths in x and y (fractions of the period), height "
+             "(microns) and shape parameter.")
+        .def_readwrite("shape", &MetaAtomSpec::shape, "Cross-section shape (MetaShape).")
+        .def_readwrite("fill_x", &MetaAtomSpec::fill_x, "Width in x (fraction of the period).")
+        .def_readwrite("fill_y", &MetaAtomSpec::fill_y, "Width in y (fraction of the period).")
+        .def_readwrite("thickness_um", &MetaAtomSpec::thickness_um, "Pillar height (microns).")
+        .def_readwrite("shape_param", &MetaAtomSpec::shape_param, "Shape parameter: Cross = arm width / fill; Ring = inner / outer radius.");
 
     py::class_<DispersiveLibrary>(m, "DispersiveLibrary",
         "A meta-atom library characterized over a wavelength band, ready for the "
         "achromatic two-objective selection. Atoms span the (phase, group-delay) "
         "plane (via fill x height, or shapes at one height).")
         .def_readonly("wavelengths_um", &DispersiveLibrary::wavelengths_um, "band samples (ascending)")
-        .def_readonly("center_wavelength_um", &DispersiveLibrary::center_wavelength_um)
-        .def_readonly("center_index", &DispersiveLibrary::center_index)
-        .def_readonly("period_um", &DispersiveLibrary::period_um)
-        .def_readonly("n_fill", &DispersiveLibrary::n_fill)
-        .def_readonly("n_height", &DispersiveLibrary::n_height)
+        .def_readonly("center_wavelength_um", &DispersiveLibrary::center_wavelength_um, "Base-phase reference wavelength (microns).")
+        .def_readonly("center_index", &DispersiveLibrary::center_index, "Index of the center wavelength in wavelengths_um.")
+        .def_readonly("period_um", &DispersiveLibrary::period_um, "Lattice period (microns).")
+        .def_readonly("n_fill", &DispersiveLibrary::n_fill, "Fill samples in the grid.")
+        .def_readonly("n_height", &DispersiveLibrary::n_height, "Height samples in the grid (up to n_fill * n_height atoms before filtering).")
         .def_readonly("atoms", &DispersiveLibrary::atoms, "the characterized meta-atoms")
         .def_readonly("gd_min_fs", &DispersiveLibrary::gd_min_fs, "min group delay the library supplies [fs]")
         .def_readonly("gd_max_fs", &DispersiveLibrary::gd_max_fs, "max group delay the library supplies [fs]");
@@ -674,18 +676,18 @@ PYBIND11_MODULE(_celeris, m) {
     py::class_<AchromaticDesign>(m, "AchromaticDesign",
         "A broadband focusing metalens: per site, the atom matching both the base "
         "phase and the radius-dependent group delay.")
-        .def_readonly("n_cells", &AchromaticDesign::n_cells)
-        .def_readonly("period_um", &AchromaticDesign::period_um)
+        .def_readonly("n_cells", &AchromaticDesign::n_cells, "Cells across the square aperture.")
+        .def_readonly("period_um", &AchromaticDesign::period_um, "Lattice period (microns).")
         .def_readonly("atom_index", &AchromaticDesign::atom_index,
                       "per site -> index into DispersiveLibrary.atoms")
-        .def_readonly("center_wavelength_um", &AchromaticDesign::center_wavelength_um)
-        .def_readonly("focal_length_um", &AchromaticDesign::focal_length_um)
-        .def_readonly("diameter_um", &AchromaticDesign::diameter_um)
+        .def_readonly("center_wavelength_um", &AchromaticDesign::center_wavelength_um, "Base-phase reference wavelength (microns).")
+        .def_readonly("focal_length_um", &AchromaticDesign::focal_length_um, "Target focal length (microns).")
+        .def_readonly("diameter_um", &AchromaticDesign::diameter_um, "Aperture width (microns).")
         .def_readonly("rms_phase_error_deg", &AchromaticDesign::rms_phase_error_deg,
                       "base-phase residual at the center wavelength")
         .def_readonly("rms_group_delay_error_fs", &AchromaticDesign::rms_group_delay_error_fs,
                       "group-delay residual (the achromatic lever)")
-        .def_readonly("mean_amplitude", &AchromaticDesign::mean_amplitude)
+        .def_readonly("mean_amplitude", &AchromaticDesign::mean_amplitude, "Mean |t| over the aperture.")
         .def_readonly("required_gd_span_fs", &AchromaticDesign::required_gd_span_fs,
                       "group-delay span the design demanded")
         .def_readonly("available_gd_span_fs", &AchromaticDesign::available_gd_span_fs,
@@ -694,8 +696,8 @@ PYBIND11_MODULE(_celeris, m) {
                       "available/required (>=1 => library is sufficient)")
         .def_readonly("single_height", &AchromaticDesign::single_height,
                       "did every chosen atom share one height? (fabricable in one etch)")
-        .def_readonly("min_height_um", &AchromaticDesign::min_height_um)
-        .def_readonly("max_height_um", &AchromaticDesign::max_height_um)
+        .def_readonly("min_height_um", &AchromaticDesign::min_height_um, "Lowest chosen pillar height (microns).")
+        .def_readonly("max_height_um", &AchromaticDesign::max_height_um, "Tallest chosen pillar height (microns).")
         .def_property_readonly("fill_map",
             [](const AchromaticDesign& d) {
                 return to_2d_array(d.fill_map, d.n_cells, d.n_cells);
@@ -719,8 +721,8 @@ PYBIND11_MODULE(_celeris, m) {
     py::class_<AchromaticFocalPoint>(m, "AchromaticFocalPoint",
         "Focal length at one band wavelength (rigorous, from the library's stored "
         "per-atom band response).")
-        .def_readonly("wavelength_um", &AchromaticFocalPoint::wavelength_um)
-        .def_readonly("focal_length_um", &AchromaticFocalPoint::focal_length_um)
+        .def_readonly("wavelength_um", &AchromaticFocalPoint::wavelength_um, "Band wavelength (microns).")
+        .def_readonly("focal_length_um", &AchromaticFocalPoint::focal_length_um, "Position of the on-axis intensity peak (microns).")
         .def_readonly("rel_peak", &AchromaticFocalPoint::rel_peak,
                       "on-axis peak relative to the center-wavelength design point");
 
@@ -746,9 +748,9 @@ PYBIND11_MODULE(_celeris, m) {
         "One BIREFRINGENT meta-atom characterized across the band by its spin-flip "
         "(cross-circular) transmission a_cross(omega) = (t_x - t_y)/2 -- the "
         "amplitude a PB site contributes once rotated.")
-        .def_readonly("fill_x", &DispersivePbAtom::fill_x)
-        .def_readonly("fill_y", &DispersivePbAtom::fill_y)
-        .def_readonly("thickness_um", &DispersivePbAtom::thickness_um)
+        .def_readonly("fill_x", &DispersivePbAtom::fill_x, "Pillar width in x (fraction of the period).")
+        .def_readonly("fill_y", &DispersivePbAtom::fill_y, "Pillar width in y (fraction of the period).")
+        .def_readonly("thickness_um", &DispersivePbAtom::thickness_um, "Pillar height (microns).")
         .def_readonly("phase0_rad", &DispersivePbAtom::phase0_rad,
                       "arg(a_cross) at the center wavelength (wrapped)")
         .def_readonly("group_delay_fs", &DispersivePbAtom::group_delay_fs,
@@ -774,9 +776,9 @@ PYBIND11_MODULE(_celeris, m) {
         "(fill_x, fill_y) grid so the group delay varies while the height is fixed) "
         "-- a fabricable single-etch achromat, ready for the PB selection.")
         .def_readonly("wavelengths_um", &DispersivePbLibrary::wavelengths_um, "band samples (ascending)")
-        .def_readonly("center_wavelength_um", &DispersivePbLibrary::center_wavelength_um)
-        .def_readonly("center_index", &DispersivePbLibrary::center_index)
-        .def_readonly("period_um", &DispersivePbLibrary::period_um)
+        .def_readonly("center_wavelength_um", &DispersivePbLibrary::center_wavelength_um, "Base-phase reference wavelength (microns).")
+        .def_readonly("center_index", &DispersivePbLibrary::center_index, "Index of the center wavelength in wavelengths_um.")
+        .def_readonly("period_um", &DispersivePbLibrary::period_um, "Lattice period (microns).")
         .def_readonly("thickness_um", &DispersivePbLibrary::thickness_um, "the single shared etch depth")
         .def_readonly("n_fill", &DispersivePbLibrary::n_fill, "grid side (atoms = n_fill*n_fill before filtering)")
         .def_readonly("atoms", &DispersivePbLibrary::atoms, "the birefringent atoms kept after the amplitude filter")
@@ -806,15 +808,15 @@ PYBIND11_MODULE(_celeris, m) {
         "An achromatic PB focusing metalens: per site, the atom whose GROUP DELAY "
         "best matches the radius-dependent target, rotated so the base phase is hit "
         "EXACTLY. Single etch depth (rotated rectangles of varying footprint).")
-        .def_readonly("n_cells", &PbAchromaticDesign::n_cells)
-        .def_readonly("period_um", &PbAchromaticDesign::period_um)
+        .def_readonly("n_cells", &PbAchromaticDesign::n_cells, "Cells across the square aperture.")
+        .def_readonly("period_um", &PbAchromaticDesign::period_um, "Lattice period (microns).")
         .def_readonly("thickness_um", &PbAchromaticDesign::thickness_um, "single etch depth")
         .def_readonly("handedness", &PbAchromaticDesign::handedness, "+1 RCP illumination, -1 LCP")
         .def_readonly("atom_index", &PbAchromaticDesign::atom_index,
                       "per site -> index into DispersivePbLibrary.atoms")
-        .def_readonly("center_wavelength_um", &PbAchromaticDesign::center_wavelength_um)
-        .def_readonly("focal_length_um", &PbAchromaticDesign::focal_length_um)
-        .def_readonly("diameter_um", &PbAchromaticDesign::diameter_um)
+        .def_readonly("center_wavelength_um", &PbAchromaticDesign::center_wavelength_um, "Base-phase reference wavelength (microns).")
+        .def_readonly("focal_length_um", &PbAchromaticDesign::focal_length_um, "Target focal length (microns).")
+        .def_readonly("diameter_um", &PbAchromaticDesign::diameter_um, "Aperture width (microns).")
         .def_readonly("rms_phase_error_deg", &PbAchromaticDesign::rms_phase_error_deg,
                       "base-phase residual at center (~0: geometric phase is exact)")
         .def_readonly("rms_group_delay_error_fs", &PbAchromaticDesign::rms_group_delay_error_fs,

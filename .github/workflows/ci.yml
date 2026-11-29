@@ -75,6 +75,9 @@ jobs:
       - name: Check the material registry bindings
         run: python tests/python/check_materials.py
 
+      - name: Every Python binding has a docstring
+        run: python tests/python/check_docstrings.py
+
       - name: R1 sweep driver smoke run (plumbing only, seconds)
         run: |
           python research/r1/sweep.py run --config smoke --out "$RUNNER_TEMP/r1"
