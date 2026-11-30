@@ -1,6 +1,6 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-11-29. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-11-30. **HEAD:** run `git log --oneline -25`.
 
 ## SESSION 2026-11-29 — PR #47 merged (#46 closed); #2 part 2 ready on a branch
 - paper.md now cites the Zenodo report + names Opus 5 → 5.5. ROADMAP §J research impact ticked
@@ -13,7 +13,9 @@
   (~23 min total). Fixes on branch `docs/joss-dryrun-fixes` (pushed, f4a0308, NO PR): README
   Linux build + 7 examples, selftest count 59, pyproject author/classifier, bib arXiv DOIs,
   untrack imgui.ini. Asked author about SURROGATE.md + metalens_software_build_plan.html (root clutter).
-- **NEXT:** 11-30 PR for `docs/python-docstrings-2` (Closes #2) → merge. 12-01 PR for
+- **11-30: #2 CLOSED via PR #49** (CI 3/3; CI log shows "all bindings documented").
+  Branch `docs/joss-dryrun-fixes` also removes metalens_software_build_plan.html (author OK).
+- **NEXT:** 12-01 PR for
   `docs/joss-dryrun-fixes` (Closes #48) → merge. Then v1.1.0 (#3; bump pyproject 0.1.0 → 1.1.0,
   rewrite stale CHANGELOG Unreleased), paper.md cites the v1.1.0 archive, submit ≥ 12-17.
 
