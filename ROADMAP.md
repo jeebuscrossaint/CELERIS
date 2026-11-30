@@ -78,7 +78,9 @@ joss.readthedocs.io). Any one failure = desk rejection (resubmittable once fixed
       them (even solo — the PR template enforces the selftest check); answer any
       outside issue promptly. Cut **v1.1.0** (JOSS changes + API docs) and, near
       submission, a release that matches the paper exactly.
-- [ ] **Research impact — "compelling and specific, not aspirational".** Weakest gate.
+- [x] **Research impact — "compelling and specific, not aspirational".** Done 2026-11-28/29:
+      the R1 study is a Zenodo report (10.5281/zenodo.24635652), cited in paper.md (PR #47).
+      History below.
       Today: two published-device reproductions (author's own); no lab/PI use.
       Plan (2026-10-19): **solo** — the author's own study as a Zenodo report (DOI) is the
       evidence (JOSS: for single-author projects, evidence in the paper can substitute
@@ -88,10 +90,12 @@ joss.readthedocs.io). Any one failure = desk rejection (resubmittable once fixed
       design; a talk/poster presenting results made with it; a preprint with a CELERIS
       result (e.g. R1, the achromatic-limit map); the arXiv long-form report.
       Then fill the paper's Research impact statement with links.
-- [~] **API documentation** (issues #1, #2). `docs/Doxyfile` + `docs/api-overview.md`
+- [x] **API documentation** (issues #1, #2). `docs/Doxyfile` + `docs/api-overview.md`
       + CI job (warnings = errors) landed; `core`, `rcwa/`, `optics/` documented (PR #5),
       all of design/ (PRs #6, #7), all of analysis/ (2026-11-03), materials/ (PR #26),
-      io/ + cuda/ (2026-11-27) — C++ reference complete, #1 closed. Remaining: #2.
+      io/ + cuda/ (2026-11-27) — C++ reference complete, #1 closed. Python docstrings
+      for every binding (#2, PRs #45 + this one); CI fails on a missing docstring
+      (`tests/python/check_docstrings.py`).
 - [x] Install docs with automated dependency handling (CMake + `pip install .`).
 - [x] Example usage (7 Python examples, CLI recipes, published-device reproductions).
 - [x] Automated tests in CI (`selftest`, 55 locked assertions; `--quick` per push).
