@@ -79,11 +79,24 @@ install ≥ 3.4 is present, otherwise downloaded at configure time).
 (the version used in CI), or a comparably recent MSVC or Clang. Older GCC (≤ 13)
 lacks the `<print>` header and will not build.
 
+**Linux, CPU only** (what CI runs; no GPU, MKL or GUI libraries needed):
+
+```sh
+cmake -B build -DCELERIS_BUILD_GUI=OFF
+cmake --build build --target celeris -j
+./build/celeris selftest
+```
+
+**Full build** (Windows/MSVC shown; also adds the GUI and any detected accelerator):
+
 ```sh
 cmake -B build           # auto-detects this machine and builds the best variant
 cmake --build build --config Release
 ./build/Release/celeris.exe selftest
 ```
+
+The GUI needs GLFW's system dependencies (X11 or Wayland and OpenGL development
+libraries on Linux); `-DCELERIS_BUILD_GUI=OFF` skips it.
 
 **The configure step auto-detects the machine** (`CELERIS_AUTO=ON` by default)
 and enables the fastest backend it can, degrading gracefully — so one build dir
@@ -218,8 +231,13 @@ print(foc.strehl, foc.fwhm_um)                            # diffraction-limited
 psf  = cel.compute_psf(lens, lib, 50.0, 0.532, 20.0, 128, 4.0)  # numpy maps
 ```
 
-Runnable examples (focusing lens, RCWA convergence, real-material dispersion,
-full-2π height sweep) are in [`examples/python/`](examples/python/).
+Seven runnable examples are in [`examples/python/`](examples/python/): a focusing
+lens, RCWA convergence, real-material dispersion, the full-2π height sweep, phase
+profiles (vortex, deflector and freeform hologram, on both the propagation and
+the PB path), and propagation-phase and
+geometric-phase achromats. `pip install ".[examples]"` adds matplotlib so they
+also save their figures. Every class and function has a docstring
+(`help(celeris.design_metalens)`).
 
 ## Validation highlights
 
@@ -258,7 +276,7 @@ gui/                   Dear ImGui desktop application (celeris_gui)
 
 ## Testing
 
-`celeris selftest` is the physics regression suite: 55 locked-tolerance assertions
+`celeris selftest` is the physics regression suite: 59 locked-tolerance assertions
 (energy conservation, 2D = 1D, RCWA = TMM, effective-medium limit, agreement with
 `grcwa` and Stanford S⁴, and the published-device reproductions). It exits non-zero
 if any check fails. `celeris selftest --quick` runs a ~1 s subset.

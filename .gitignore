@@ -91,3 +91,6 @@ docs/api/
 
 # R1 sweep outputs (regenerate with research/r1/sweep.py)
 research/r1/out/
+
+# Dear ImGui window layout, written by the GUI on every run (default layout is built in code)
+imgui.ini
