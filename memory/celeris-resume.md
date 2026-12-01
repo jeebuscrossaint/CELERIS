@@ -1,8 +1,8 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-11-30. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-01. **HEAD:** run `git log --oneline -25`.
 
-## SESSION 2026-11-29 — PR #47 merged (#46 closed); #2 part 2 ready on a branch
+## SESSIONS 2026-11-29 → 12-01 — #46, #2, #48 closed (PRs #47, #49, #50)
 - paper.md now cites the Zenodo report + names Opus 5 → 5.5. ROADMAP §J research impact ticked
   (on the part-2 branch).
 - Branch `docs/python-docstrings-2` (pushed, commit 129368f, **NO PR yet**): last 53 fields +
@@ -15,9 +15,14 @@
   untrack imgui.ini. Asked author about SURROGATE.md + metalens_software_build_plan.html (root clutter).
 - **11-30: #2 CLOSED via PR #49** (CI 3/3; CI log shows "all bindings documented").
   Branch `docs/joss-dryrun-fixes` also removes metalens_software_build_plan.html (author OK).
-- **NEXT:** 12-01 PR for
-  `docs/joss-dryrun-fixes` (Closes #48) → merge. Then v1.1.0 (#3; bump pyproject 0.1.0 → 1.1.0,
-  rewrite stale CHANGELOG Unreleased), paper.md cites the v1.1.0 archive, submit ≥ 12-17.
+- **12-01: #48 CLOSED via PR #50** (CI 3/3; JOSS draft built on push). imgui.ini now untracked +
+  ignored; planning HTML removed.
+- **NEXT (one PR per day):** 12-02 v1.1.0 (#3): bump pyproject 0.1.0 → 1.1.0 + CITATION.cff,
+  rewrite stale CHANGELOG Unreleased → [1.1.0]; author tags v1.1.0 + GitHub release (Zenodo
+  archives it). 12-03 paper.md cites the v1.1.0 archive. Then optional slices: Python version
+  matrix (12-05), nightly all-examples (12-07), audit item (5) cmd_reproduce.cpp:109 (12-09),
+  final JOSS PDF read (12-11), submission prep (12-14). Submit ≥ 12-17 (author).
+  R1 journal paper: maybe spring/summer 2027 (do not raise before submission).
 
 ## 2026-11-28 (later) — LONG-FORM REPORT PUBLISHED ON ZENODO
 - Report v1: DOI **10.5281/zenodo.24635653**; concept (all versions) **10.5281/zenodo.24635652**
