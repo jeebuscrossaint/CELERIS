@@ -74,7 +74,7 @@ from ._celeris import (  # noqa: F401  (re-export)
     verify_pb_achromatic_focus,
 )
 
-__version__ = "0.1.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "Pol",

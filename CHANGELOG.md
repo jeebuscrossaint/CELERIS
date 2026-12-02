@@ -6,45 +6,58 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Changed
-- Retargeted the code paper to the **Journal of Open Source Software (JOSS)**.
-  `paper/paper.md` is rewritten in JOSS format (Summary, Statement of need, State of
-  the field, Software design, Research impact statement, AI usage disclosure; ~1,000
-  words, PNG figures). The former CPC manuscript moved to `paper/longform/` as an arXiv
-  companion report; the CPC cover letter and highlights were removed.
-- `paper.bib`: journal names written in full, as JOSS requires.
+## [1.1.0] - 2026-12-02
 
-### Added
-- `.github/workflows/draft-pdf.yml` — builds the JOSS paper PDF with the Open Journals
-  toolchain on every paper change.
-- Issue templates (bug, feature, question) and a pull-request template with the
-  selftest checklist; a "Getting help" section in `CONTRIBUTING.md`.
-- README sections on testing, getting help, and citing; refreshed status/roadmap.
-- Selftest [6](c): a y-invariant 2D cell must reproduce the 1D solver for both TE and
-  TM to 1e-10 (high-contrast n=3.5 grating). Restores the 2D = 1D invariant, now
-  asserted and covering TM.
-- Python: `celeris.materials.sapphire()`, `gallium_nitride()`, `by_name()`, `catalog()`
-  (+ `MaterialInfo`) and `find_data_file()`, so tabulated TiO₂/a-Si/c-Si/metals load
-  from Python (#25). Doxygen docs for `materials/`; CI checks the registry
-  (`tests/python/check_materials.py`).
-- `DispersivePbAtom.min_band_amplitude` and `.phase_fit_rms_rad`, with matching
-  `build_dispersive_pb_library` filters (#20).
-- `research/r1/`: the R1 study's metric (fraction of the Presutti–Monticone achromatic
-  bound) with its derivation and self-checking implementation (#23).
+The release that the JOSS paper describes. The solver is unchanged except for the fixes
+below; most of the work is the paper, documentation, and the R1 study.
 
 ### Fixed
-- **PB dispersive library kept atoms with slipped group delays (#20).** Atoms whose
-  phase is not linear in ω over the band (an in-band zero of a_cross, or a resonant
-  swing) slipped the unwrap by 2π and reported group delays off by 3–10 fs. They are
-  now dropped by default (`min_band_amplitude=0.05`, `max_phase_fit_rms_rad=1.0`).
-  Published Chen-2018 numbers are unchanged; a 3-point-band aliasing case remains (#21).
-- **TM Fourier factorization now follows Li's rules (#8).** The 1D solvers
+- **TM Fourier factorization now follows Li's rules (#8, PR #10).** The 1D solvers
   (`rcwa1d.cpp`, `rcwa_stack1d.cpp`) had ⟦ε⟧ and ⟦1/ε⟧ swapped in the TM operator and
   its companion field, and the 2D plain-rectangle path used ⟦1/ε⟧ instead of ⟦ε⟧⁻¹ for
   the E_z term (the general-shape path was already correct). TM results converged
   slowly or not at all for high-contrast gratings, and rectangular-pillar phases did
-  not converge in M (the selftest [8](b) TiO₂ pillar was off by 15–26° at M=6–12). Results change for every TM / x-polarized
-  rectangular-pillar solve; TE is unchanged.
+  not converge in M (the selftest [8](b) TiO₂ pillar was off by 15–26° at M=6–12).
+  Results change for every TM / x-polarized rectangular-pillar solve; TE is unchanged.
+  The Chen-2018 achromat figure was re-run (PR #14).
+- **GPU speedup claim (#11, PR #12).** `psfbench` timed the GPU against itself; the CPU
+  baseline is now the multithreaded CPU propagation. The measured far-field speedup is
+  ~120–190×, not the earlier figure.
+- **Group-delay errors in dispersive libraries.** PB atoms with an in-band zero of
+  a_cross or a slipped phase unwrap reported group delays off by 3–10 fs; they are now
+  dropped (`min_band_amplitude=0.05`, `max_phase_fit_rms_rad=1.0`; #20, PR #22). The same
+  filter applies to propagation-phase atoms (#27, PR #28). Coarse (3-point) bands aliased
+  the delay by 2π; the unwrap is now adaptively refined between band samples (#21, PR #29).
+  Published Chen-2018 numbers are unchanged.
+- **Linux MKL detection** finds pip `mkl-devel`'s versioned `libmkl_rt.so.N` (PR #17).
+
+### Added
+- **API documentation.** Doxygen reference for every public header in `src/celeris/`
+  (PRs #5, #6, #7, #15, #26, #44; CI fails on any warning), and a docstring on every
+  Python binding (PRs #45, #49; `tests/python/check_docstrings.py` in CI).
+- Python: `celeris.materials.sapphire()`, `gallium_nitride()`, `by_name()`, `catalog()`
+  (+ `MaterialInfo`) and `find_data_file()`, so tabulated TiO₂/a-Si/c-Si/metals load
+  from Python (#25, PR #26); `DispersivePbAtom.cross` band response (#33);
+  `DispersivePbAtom.min_band_amplitude` and `.phase_fit_rms_rad`.
+- Selftest [6](c): a y-invariant 2D cell must reproduce the 1D solver for TE and TM to
+  1e-10. Selftest [15d]: the propagation-phase library filter. The suite now has 59
+  locked-tolerance assertions.
+- **R1 study** (`research/r1/`): the fraction-of-the-achromatic-limit metric (#23), the
+  sweep driver with band- and Fourier-order convergence checks and a substrate control
+  (#31, #34, #36), and the Strehl-based achievable aperture (#33). Its results are Sec. 8
+  of the long-form report, published on Zenodo (10.5281/zenodo.24635652).
+- `.github/workflows/draft-pdf.yml` builds the JOSS paper with the Open Journals
+  toolchain; issue templates (bug, feature, question) and a pull-request template with
+  the selftest checklist; "Getting help" in `CONTRIBUTING.md`.
+
+### Changed
+- The code paper targets the **Journal of Open Source Software**: `paper/paper.md` is in
+  JOSS format and cites the Zenodo report as research impact. The former CPC manuscript
+  is the long-form technical report in `paper/longform/`.
+- README: Linux CPU-only build commands, all seven Python examples, testing, getting
+  help, and citing (PR #50). `paper.bib`: full journal names and arXiv DOIs.
+- `imgui.ini` (the GUI's window layout) is no longer tracked; the GUI builds its default
+  layout when the file is absent.
 
 ## [1.0.0] - 2026-08-11
 
