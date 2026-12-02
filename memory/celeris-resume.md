@@ -18,8 +18,8 @@
 - **12-01: #48 CLOSED via PR #50** (CI 3/3; JOSS draft built on push). imgui.ini now untracked +
   ignored; planning HTML removed.
 - **12-02: #51 CLOSED via PR #52** (version 1.1.0 everywhere, CHANGELOG [1.1.0] dated 12-02).
-  **Waiting on author: tag v1.1.0 on main + GitHub release** → Zenodo archives (GitHub
-  integration, like v1.0.0) → record new version DOI, close #3.
+  **v1.1.0 RELEASED 12-02** (author OK; tag on a2aae55). Zenodo v1.1.0 DOI
+  **10.5281/zenodo.24758485** (concept 10.5281/zenodo.21891345). #3 closed.
 - **NEXT:** 12-03 paper.md cites the v1.1.0 archive. Then optional slices: Python version
   matrix (12-05), nightly all-examples (12-07), audit item (5) cmd_reproduce.cpp:109 (12-09),
   final JOSS PDF read (12-11), submission prep (12-14). Submit ≥ 12-17 (author).
