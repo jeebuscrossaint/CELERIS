@@ -1,6 +1,6 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-12-01. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-02. **HEAD:** run `git log --oneline -25`.
 
 ## SESSIONS 2026-11-29 → 12-01 — #46, #2, #48 closed (PRs #47, #49, #50)
 - paper.md now cites the Zenodo report + names Opus 5 → 5.5. ROADMAP §J research impact ticked
@@ -17,9 +17,10 @@
   Branch `docs/joss-dryrun-fixes` also removes metalens_software_build_plan.html (author OK).
 - **12-01: #48 CLOSED via PR #50** (CI 3/3; JOSS draft built on push). imgui.ini now untracked +
   ignored; planning HTML removed.
-- **NEXT (one PR per day):** 12-02 v1.1.0 (#3): bump pyproject 0.1.0 → 1.1.0 + CITATION.cff,
-  rewrite stale CHANGELOG Unreleased → [1.1.0]; author tags v1.1.0 + GitHub release (Zenodo
-  archives it). 12-03 paper.md cites the v1.1.0 archive. Then optional slices: Python version
+- **12-02: #51 CLOSED via PR #52** (version 1.1.0 everywhere, CHANGELOG [1.1.0] dated 12-02).
+  **Waiting on author: tag v1.1.0 on main + GitHub release** → Zenodo archives (GitHub
+  integration, like v1.0.0) → record new version DOI, close #3.
+- **NEXT:** 12-03 paper.md cites the v1.1.0 archive. Then optional slices: Python version
   matrix (12-05), nightly all-examples (12-07), audit item (5) cmd_reproduce.cpp:109 (12-09),
   final JOSS PDF read (12-11), submission prep (12-14). Submit ≥ 12-17 (author).
   R1 journal paper: maybe spring/summer 2027 (do not raise before submission).
