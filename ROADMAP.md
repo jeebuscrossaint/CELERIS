@@ -100,7 +100,7 @@ joss.readthedocs.io). Any one failure = desk rejection (resubmittable once fixed
 - [x] Example usage (7 Python examples, CLI recipes, published-device reproductions).
 - [x] Automated tests in CI (`selftest`, 59 locked assertions; `--quick` per push).
 - [x] Community guidelines (CONTRIBUTING with support section, CoC, issue/PR templates).
-- [x] OSI license (Apache-2.0); Zenodo archive (v1.0.0).
+- [x] OSI license (Apache-2.0); Zenodo archive (v1.0.0; v1.1.0 cited in the paper).
 - [~] **Paper (`paper/paper.md`)** — JOSS format, all required sections, ~1,000 words,
       2 figures, full journal names in `paper.bib`. TODO: Research impact evidence;
       confirm AI model versions in the disclosure; check the `draft-pdf` CI artifact.
