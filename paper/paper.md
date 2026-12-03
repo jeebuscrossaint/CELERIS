@@ -177,8 +177,8 @@ from 0.52 to 0.31. The remaining drift is the group-delay limit: the aperture
 needs a span of about 4.4 fs, while a single 600 nm nanofin library spans about
 2.6 fs. These numbers hold within a zeroth-order model: below about 608 nm the
 400 nm cell sends part of the light (a quarter at 470 nm) into substrate
-diffraction orders that miss the focus. Version 1.0.0 is archived on Zenodo
-[@celeris_v1].
+diffraction orders that miss the focus. Version 1.1.0 is archived on Zenodo
+[@celeris_v1_1].
 
 ![Chen-2018 achromat at full device scale: rigorous focal length against
 wavelength for a standard Pancharatnam–Berry lens and a group-delay-engineered
