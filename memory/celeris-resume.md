@@ -15,6 +15,13 @@
 - Framing: one question ("what limits the single-etch fraction of the bound?") with a predictive model
   (an effective-index / delay-line model), so that A/B/C test the model and are not a blind sweep.
   Fit the model to the existing 36 libraries FIRST (zero compute).
+- **MKL is on in ~/.venvs/celeris** (pip mkl-devel/mkl-include 2026.2.2, module rebuilt with
+  -DCELERIS_USE_MKL=ON). Measured: PB GaN H0.6 336 → 127 s, prop GaN H1.0 25 → 12 s (2.1–2.6×), atoms
+  identical to ≤3e-9. **Runtime needs `export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib`** (no RPATH to
+  pip's libmkl_rt.so.3, so the import fails without it). Put the export in overnight scripts. Candidate issue:
+  set the install RPATH to the MKL dir on Linux.
+- Author: "yeah basically yeah", i.e. AO-first plan accepted. Opus coherence-review agent spawned 12-04
+  (report → session scratchpad coherence/REPORT.md, volatile; copy key findings here).
 
 ## SESSIONS 2026-11-29 → 12-01 — #46, #2, #48 closed (PRs #47, #49, #50)
 - paper.md now cites the Zenodo report + names Opus 5 → 5.5. ROADMAP §J research impact ticked
