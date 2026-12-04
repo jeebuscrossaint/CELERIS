@@ -1,0 +1,87 @@
+# Applied Optics: venue research (2026-12-04)
+
+Why this file exists: we spent months aiming at JOSS from its *docs*, then found that its *practice*
+(the 2026 desk-reject data) contradicts them. This file records, for Applied Optics (AO), what is
+**verified**, how it was verified, and what is still **unverified**. Re-check the unverified items before
+writing the submission.
+
+## Verified (with source)
+
+**Cost.** The subscription route is free. AO page charges are "Voluntary Page Charges (AO, JOSA A, JOSA B,
+OL)" and "Payment is neither an obligation nor a prerequisite for publication" (Optica
+publication-charges page, read 12-04). Optional open access costs $2,300. The 2023 schedule charged
+$300/page over 10 pages; whether that overlength fee is mandatory in 2026 is UNVERIFIED, so keep the
+paper ≤ 10 pages. Printed colour costs $650 + $325/fig and applies only if printed in colour; online colour
+is free.
+
+**Review criteria** (AO Research Article criteria PDF, Sept 2021, metadata modified 2024-02):
+- The criteria are appropriateness, quality/depth/completeness, significance, and presentation.
+  **"Manuscripts judged by reviewers as moderate in the first three criteria … will not be accepted."**
+  We need High on all three.
+- The completeness criterion asks: "Does the topic provide design guidelines or explain limitations on
+  implementations of theory?" R1 is exactly this (the fraction of a theoretical bound reachable by a
+  single etch). Frame it that way.
+- "Is the topic covered completely, e.g., theory, simulation, experimentation, and analysis?" We have no
+  experiment, so a theory/model section plus simulation must carry it.
+- "papers considered to be incremental, incomplete, or lacking in scientific or technical relevance are
+  likely to be rejected." This is the main risk (closest priors: Buisine 2026, Yang 2026).
+- "Applied Optics articles are minimally copy-edited": the writing quality is on us.
+- Custom code and design files are welcome as supplementary material. A supplemental PDF is allowed, but
+  the paper must be coherent without it.
+
+**2016 editorial (EiC Driggers), AO 55(28) ED10**, "Simulation papers must show significant, accurate
+results to be considered by Applied Optics". Full text is bot-blocked. Search summary: incremental
+simulation papers can be rejected WITHOUT review. Screens: is it applied optics, does it add new science or
+technology, does it apply theory to applied-optics technology, and is there enough detail to reproduce it.
+UNVERIFIED whether this is still the current policy.
+
+**AI policy** (Optica ethical guidelines, revised April 2023, item 12, read from the PDF): AI tools cannot be
+authors. "Any use of such tools must be disclosed in the paper and must include the type of tool used
+(including the name, model, and version) and the purpose(s)". The author certifies that everything is
+accurate and free of plagiarism. → Disclose Claude Opus 5 then Opus 5.5 (Claude Code) for code (and text
+if used). Use the same facts as the JOSS AI statement, and do not invent a switch date.
+
+**Prior publication** (ethics guidelines): the manuscript "must contain significant new content not
+previously published". Self-plagiarism means "unacceptably close replication of the author's own previously
+published text or results, even a few sentences, without proper citation", judged by a "reasonable person"
+standard. Preprints are allowed on "Optica Open, arXiv, or other preprint servers" (copyright page, via
+search). The R1 results (Tables 3–4) are ALREADY in the Zenodo report 10.5281/zenodo.24635652. So:
+**cite it as our preprint, say so in the cover letter, write the text fresh (no verbatim reuse), and make
+A+B+C plus the model the substantial new content.** Zenodo is not named in Optica's preprint policy
+(UNVERIFIED edge case).
+
+**Review model and real timing** (Crossref assertions for AO metasurface/metalens papers, published
+2025-01 to 2026-12, n=114):
+- Single blind: 109/114.
+- Received to accepted: median **76 d**, p25 45, p75 98, p90 117, max 173.
+- JOSA B (n=51): median 64 d, p75 86, p90 102.
+- Optica medians for 2025: first decision AO 35 d, publication 97 d.
+- Author mix: AO solo 3/114, ≤2 authors 18/114, no funder listed 25/114. Solo and unfunded papers do
+  get published.
+- Simulation-only is the norm: 88/109 AO abstracts (and 38/50 JOSA B) contain no
+  fabricate/experiment/measure/sample words. This is a keyword heuristic, so treat it as approximate.
+
+**Acceptance rate: NOT published** for AO, JOSA A or JOSA B. No reliable public number exists, so do not
+quote one.
+
+**Template**: Optica LaTeX on Overleaf, `\documentclass[9pt,twocolumn,twoside]{opticajnl}`,
+`\journal{opticajournal}`; the length-check template approximates final pages. Back matter must come in
+this order: Funding / Acknowledgment / Disclosures / Data availability (a DAS is required for all
+submissions) / Supplemental document. Exactly one corresponding author. Disclosures: "The authors declare
+no conflicts of interest."
+
+**Optica Open** (preprint server): free, gives a DOI, screening within 1 business day, not peer reviewed.
+Endorsement or affiliation requirements are not stated. Posted preprints cannot be deleted.
+
+**JOSA B S2O**: the 2026 volume is open access with no APC. Papers submitted by 2026-12-31 and accepted keep
+the APC waiver. 2027 is conditional. (Not relevant to AO.)
+
+## UNVERIFIED (bot-blocked: opg.optica.org HTML pages sit behind a Radware bot check; read them in a browser)
+- The submission checklist: suggested reviewers (required? how many?), cover-letter rules, ORCID.
+- The current AO page or word limit, and whether the overlength fee is mandatory.
+- The full 2016 simulation editorial text.
+- The general-policies page: where in the paper the AI disclosure goes, and whether it covers code.
+- Whether a rejected AO paper can transfer to another Optica journal.
+
+Data: the session scratchpad `ao_josab_dates.json` (volatile). Regenerate from Crossref
+`journals/2155-3165/works` with `select=assertion`.
