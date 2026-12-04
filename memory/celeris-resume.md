@@ -26,9 +26,9 @@
 - **12-04: #55 CLOSED via PR #56** (CI 5/5): `python` CI job is a matrix 3.9 (ubuntu-24.04 —
   setup-python has no 3.9 for ubuntu-latest = 26.04), 3.12, 3.15 (newest stable; NOT 3.14).
   pyproject classifiers 3.9–3.15. Local 3.9.25 venv: install/ex01/materials/docstrings/R1 smoke OK.
-  Untracked root files (celeris_arxiv.tar.gz, celeris_validation.txt, research/r1/compare-M10.txt):
-  asked author ignore/delete/leave — no answer yet, left alone.
-- **NEXT:** optional slices: nightly all-examples (12-07), audit item (5) cmd_reproduce.cpp:109 (12-09),
+  Untracked generated files (celeris_arxiv.tar.gz, celeris_validation.txt, research/r1/compare-M10.txt)
+  kept on disk, hidden via .git/info/exclude (local only, 12-04). Tree is clean.
+- **NEXT (12-05):** nightly CI job running all 7 examples (~23 min; schedule only). Then: audit item (5) cmd_reproduce.cpp:109 (12-09),
   final JOSS PDF read (12-11), submission prep (12-14). Submit ≥ 12-17 (author).
   R1 journal paper: maybe spring/summer 2027 (do not raise before submission).
 
