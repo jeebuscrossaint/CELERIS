@@ -20,6 +20,11 @@
   identical to ≤3e-9. **Runtime needs `export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib`** (no RPATH to
   pip's libmkl_rt.so.3, so the import fails without it). Put the export in overnight scripts. Candidate issue:
   set the install RPATH to the MKL dir on Linux.
+- **Pre-registration: issue #57** (predictions for the (P,w) and shape tests, with model-script sha256 hashes;
+  scripts in research/r1/out/coherence-2026-12-04/, gitignored, so commit them UNCHANGED to
+  research/r1/model/ in the test PR). Literature check: memory/r1-literature-check.md (closest prior = Ren
+  2022 Nat Commun Eq. 1, κ ∝ H·Δn_eff; the group-index closure and the period lever were not found). Next: add
+  Ren's phase-n_eff baseline, then the B+C test PR (4 TiO2 prop libraries at M=10).
 - Author: "yeah basically yeah", i.e. AO-first plan accepted. Opus coherence-review agent spawned 12-04
   (report → session scratchpad coherence/REPORT.md, volatile; copy key findings here).
 
