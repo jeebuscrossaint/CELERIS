@@ -52,14 +52,19 @@ jobs:
         run: ./build/celeris selftest
 
   python:
-    name: Python bindings + examples
+    # Oldest supported (pyproject requires-python), a middle version, and the newest CPython.
+    name: Python ${{ matrix.python-version }} bindings + examples
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12", "3.14"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - name: Install build tools
         run: sudo apt-get update && sudo apt-get install -y ninja-build cmake g++
