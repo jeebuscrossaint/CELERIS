@@ -2,6 +2,20 @@
 
 **Last updated:** 2026-12-04. **HEAD:** run `git log --oneline -25`.
 
+## 2026-12-04 (later) — VENUE RETHINK: R1 paper to Applied Optics first (author agreed to A+B+C)
+- JOSS desk-reject data (joss-reviews issues, 2026-01..08): 62% rejected; CELERIS's profile (solo, no outside
+  engagement, AI-heavy, impact = own Zenodo report, Sep-2026 commit gap) matches rejected cases (#11620, #11479).
+  Recommended: publish R1 in Applied Optics first (free route; voluntary page charges), then JOSS with a
+  peer-reviewed use. **Author has NOT yet said whether the 12-17 JOSS submission is off.** Ask.
+- New prior art: Yang, Appl. Opt. 65, 11585 (2026-11-06), solo, single-etch GaN achromat via ΔOPL;
+  must be cited.
+- R1 extensions agreed (A+B+C): A = more shape families (holes, ring, cross); B = period/fill-range lever;
+  C = minimum-feature axis 40/80/100 nm. Est. 30–45 CPU-h (R1 so far = ~11 CPU-h). The MKL build (~3×) is
+  the cheap speedup; GPU only does far-field (GPU eigensolve = recorded negative).
+- Framing: one question ("what limits the single-etch fraction of the bound?") with a predictive model
+  (an effective-index / delay-line model), so that A/B/C test the model and are not a blind sweep.
+  Fit the model to the existing 36 libraries FIRST (zero compute).
+
 ## SESSIONS 2026-11-29 → 12-01 — #46, #2, #48 closed (PRs #47, #49, #50)
 - paper.md now cites the Zenodo report + names Opus 5 → 5.5. ROADMAP §J research impact ticked
   (on the part-2 branch).
