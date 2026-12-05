@@ -350,6 +350,14 @@ if(_cel_mkl)
         "${CELERIS_MKL_BINDIR}/mkl_mc*.dll"        # pre-AVX fallback kernels
         "${CELERIS_MKL_BINDIR}/libiomp5md.dll")
     list(APPEND CELERIS_DLLS ${_mkl_dll})
+    # Linux: pip's MKL lives in <prefix>/lib, which the loader does not search, so an
+    # MKL build failed to load (libmkl_rt.so.3 not found) without LD_LIBRARY_PATH.
+    # Record the MKL lib dir as an RPATH on everything that links celeris_core
+    # (build tree and install, incl. the scikit-build wheel). Read by _celeris and
+    # the CLI below.
+    if(UNIX AND NOT APPLE)
+        set(CELERIS_MKL_RPATH "${_mkl_libdir}")
+    endif()
     string(APPEND CELERIS_SUMMARY "  Eigensolve+BLAS: Intel MKL (multithreaded)\n")
 elseif(CELERIS_USE_OPENBLAS)
     string(APPEND CELERIS_SUMMARY "  Eigensolve+BLAS: external LAPACK (CELERIS_USE_OPENBLAS)\n")
@@ -375,6 +383,9 @@ add_executable(celeris
     cli/bench.cpp)
 target_include_directories(celeris PRIVATE cli)
 target_link_libraries(celeris PRIVATE celeris_core)
+if(CELERIS_MKL_RPATH)  # see the MKL block: find pip's libmkl_rt.so.* without LD_LIBRARY_PATH
+    set_target_properties(celeris PROPERTIES BUILD_RPATH "${CELERIS_MKL_RPATH}")
+endif()
 
 # MinGW GCC: std::print/println terminal output lives in libstdc++exp
 if(MINGW)
@@ -422,6 +433,9 @@ if(CELERIS_BUILD_GUI)
         gui/app_state.cpp
         gui/workers.cpp)
     target_link_libraries(celeris_gui PRIVATE celeris_core celeris_imgui)
+    if(CELERIS_MKL_RPATH)
+        set_target_properties(celeris_gui PROPERTIES BUILD_RPATH "${CELERIS_MKL_RPATH}")
+    endif()
 
     # Short git commit -> window title (captured at configure time).
     execute_process(COMMAND git rev-parse --short HEAD
@@ -468,6 +482,10 @@ if(CELERIS_BUILD_PYTHON)
     # scope PIC to the Python build rather than paying it everywhere.)
     set_target_properties(celeris_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
     target_link_libraries(_celeris PRIVATE celeris_core)
+    if(CELERIS_MKL_RPATH)
+        set_target_properties(_celeris PROPERTIES
+            BUILD_RPATH "${CELERIS_MKL_RPATH}" INSTALL_RPATH "${CELERIS_MKL_RPATH}")
+    endif()
     # Pin the extension's output dir across every config (VS multi-config would
     # otherwise scatter it into Release/ Debug/ subfolders).
     set_target_properties(_celeris PROPERTIES LIBRARY_OUTPUT_DIRECTORY "${_cel_pydir}")
