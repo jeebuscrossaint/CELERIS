@@ -1,0 +1,18 @@
+
+tio2 P=0.3: n_eff(lambda_c) bins -> n_g spread [min..max] (families present)
+  n_eff 1.0-1.2: all 1.05..1.61  pillars-only 1.05..1.61  ['cross', 'ellipse', 'rect']
+  n_eff 1.2-1.4: all 1.92..2.46  pillars-only 2.01..2.46  ['cross', 'ellipse', 'rect']
+  n_eff 1.4-1.6: all 2.62..2.96  pillars-only 2.76..2.96  ['cross', 'ellipse', 'rect']
+  n_eff 1.6-1.8: all 2.51..3.09  pillars-only 2.97..3.09  ['cross', 'ellipse', 'hole-rect', 'rect']
+  n_eff 1.8-2.0: all 2.68..3.08  pillars-only 2.99..3.08  ['cross', 'ellipse', 'hole-ellipse', 'hole-rect', 'rect']
+  n_eff 2.0-2.2: all 2.83..2.95  pillars-only 2.95..2.95  ['hole-ellipse', 'hole-rect', 'rect']
+  n_eff 2.2-2.4: all 2.84..2.87  pillars-only -  ['hole-ellipse', 'hole-rect']
+
+gan P=0.25: n_eff(lambda_c) bins -> n_g spread [min..max] (families present)
+  n_eff 1.0-1.2: all 1.07..1.50  pillars-only 1.07..1.50  ['ellipse', 'rect']
+  n_eff 1.2-1.4: all 1.66..2.04  pillars-only 1.71..2.04  ['cross', 'ellipse', 'rect']
+  n_eff 1.4-1.6: all 2.14..2.49  pillars-only 2.24..2.49  ['cross', 'ellipse', 'rect']
+  n_eff 1.6-1.8: all 2.35..2.66  pillars-only 2.58..2.66  ['cross', 'ellipse', 'hole-rect', 'rect']
+  n_eff 1.8-2.0: all 2.48..2.67  pillars-only 2.67..2.67  ['hole-ellipse', 'hole-rect', 'rect']
+  n_eff 2.0-2.2: all 2.60..2.65  pillars-only -  ['hole-ellipse', 'hole-rect']
+  n_eff 2.2-2.4: all 2.65..2.65  pillars-only -  ['hole-ellipse', 'hole-rect']
