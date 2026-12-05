@@ -1,0 +1,22 @@
+# Optica template files (fetch with `make template`)
+optica-article.cls
+opticajnl.bst
+opticajnlnt.bst
+jabbrv.sty
+jabbrv-ltwa-*.ldf
+styles/
+# figures copied from research/r1/out/figs (make figs)
+fig*.pdf
+# LaTeX build
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.pdf
+*.synctex.gz
+
+# the root .gitignore ignores CMake Makefiles; keep this one
+!Makefile
