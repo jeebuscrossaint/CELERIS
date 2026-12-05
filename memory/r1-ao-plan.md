@@ -19,11 +19,17 @@ so the cadence stays steady and is never a burst.
   outputs are archived on Zenodo with the paper (data availability).
 - Every prediction is reported pass or fail. Never edit the numbers in #57.
 
+## ⚠ ORDER CHANGED 12-05: blindside checks FIRST, code only after G1
+Day 1 (12-06): **W0** (author reads the bot-blocked Optica pages + Poulton 2023 full text), **W1 done 12-05**
+(found Khalilian 2611.40198; see `memory/r1-literature-check.md`), **R1.1**, then **R1.2 = G1 against THREE
+baselines**: Ren (mode phase n_eff), Khalilian (bulk n_g ceiling = our DLgr), and our Bloch group index. Only if
+G1 passes do R1.3+ start (12-07 onward; the dates below slip by one day).
+
 ## Code + compute (week of Dec 6–12)
 | ID | Date | Task | Acceptance test | Dep | Effort | Compute |
 |---|---|---|---|---|---|---|
 | R1.1 | 12-06 | Commit the model scripts UNCHANGED to `research/r1/model/` + README; add `DEVIATIONS.md`; tag `r1-prereg-v1` | `sha256sum` matches #57 exactly; tag pushed | — | 0.5 CS | — |
-| R1.2 | 12-06 | Ren baseline: Bloch-mode phase-index span H·Δn_eff/c vs our group-index model, on the 36 libraries (new script; the hashed ones stay untouched) | Table of RMS/R²/MAPE for both models → **✋ G1** | R1.1 | 0.5–1 CS | L (no RCWA) |
+| R1.2 | 12-06 | Baselines vs our model on the 36 libraries: Ren (H·Δn_eff/c, mode phase index), Khalilian (H·(n_g,bulk−1)/c ceiling + per-atom bulk n_g), Bloch group index (new script; the hashed ones stay untouched) | Table of RMS/R²/MAPE for all → **✋ G1** | R1.1 | 0.5–1 CS | L (no RCWA) |
 | R1.3 | 12-07 | `sweep.py` `pw` config (period + min-feature overrides); run 4 TiO₂ prop libraries at M=10 | Each library pass/fail vs #57 [0.85, 1.05] → **✋ G2a** | R1.1 | 1 CS | ~1 h |
 | R1.4 | 12-08 | Hole libraries (pillar/background swap in `build_library_from_specs`) + cross; `shapes` config; run the shape test | Holes/cross/union vs #57; selftest passes; new APIs documented | R1.1 | 1–1.5 CS | ~1–2 h |
 | R1.5 | 12-09 | Efficiency in power units + 0.45 rad fit-RMS cut row in reports; finer D_S grid in `coverage.py` | Report shows both rows; the D_S grid resolves PB vs D_lib | — | 1 CS | ~1–2 h |
@@ -44,7 +50,7 @@ so the cadence stays steady and is never a burst.
 | W7 | optional | Zenodo report v2 correcting Sec. 8 obs. 2 (the dispersion attribution) | — |
 
 ## Gates (the author decides)
-- **G1 (after R1.2):** does our group-index model clearly beat Ren's phase-index form? If yes, the claim is
+- **G1 (after R1.2):** does our Bloch group-index model clearly beat BOTH Ren's phase-index form AND Khalilian's bulk-n_g estimate (and see the period, which they cannot)? If yes, the claim is
   "quantitative and predictive". If not, reframe around the period lever + validation (thinner, still
   publishable).
 - **G2 (after R1.3/R1.4):** did the pre-registered predictions pass? If they mostly fail, the model is not

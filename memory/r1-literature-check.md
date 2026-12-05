@@ -53,3 +53,54 @@ period / delay-bandwidth returned only 2412.12028.
 Google Scholar and the Optica, Wiley and ACS full texts were not searched (bot checks or no access).
 Coverage: 4 web searches, 5 arXiv API queries, 4 papers read. Before submitting, re-run a search for
 "group index" + "nanopillar" + "library" in Optics Express, ACS Photonics and Nanophotonics.
+
+---
+# RE-CHECK W1 (2026-12-05): ONE BLINDSIDE FOUND
+
+OpenAlex searches (7 queries, titles + abstracts, 2017+), then full read of the top hits.
+
+## Khalilian, Khalilian, Malik, Yi, arXiv 2611.40198v1 (posted 2026-11-30) — CLOSEST PRIOR NOW
+"Large language model agents for dispersion engineering of visible achromatic metalenses". Read via the arXiv
+HTML: ~40 k chars verbatim, the rest as a summary.
+- Setup: TiO₂ (ALD) h = 600 nm on silica, **p = 400 nm fixed**, PB phase, 470–670 nm, NA 0.2. Lumerical RCWA +
+  an open FMM; full-lens checks by 3D FDTD.
+- **States our qualitative claim:** "a pillar behaves as a short section of waveguide", τ ≃ (h/c)·n_g (Eq. 5);
+  the span is set by "the range of modal group indices that its shapes reach". Ceiling Eq. 6:
+  Δτ_max ≈ (h/c)(n_g,TiO₂ − 1) ≈ 3.6 fs with BULK n_g = 2.79, "not a strict bound". Compares with the
+  delay-bandwidth bound [Presutti–Monticone] as N_F ≈ 8.4 vs their N_F,max ≈ 3.8.
+- The agent widens the span from 2.829 fs to 3.463 fs. Short end: pairs of 50 nm fins with 80–100 nm gaps,
+  n_g 1.43–1.59 ("mode largely in air"). Long end: one smooth pillar, 6.29 fs. Certified cells span
+  n_g 1.43–3.17.
+- Period: not studied. They speculate a smaller period "might narrow" the span, untested.
+- No zero-parameter mode calculation, no multi-material/height/mechanism validation, no fraction-of-bound map.
+
+**What it takes from us:** the qualitative "group-index range sets the span" idea, and the bulk-n_g ceiling.
+**What still stands:**
+1. The quantitative zero-parameter Bloch-mode closure: RMS 0.50 fs, MAPE 8 %, 36 libraries, 3 materials,
+   prop + PB. Their bulk-n_g ceiling is our DLgr baseline, which does MUCH worse on our data: MAPE 23 %,
+   overpredicts PB by 23 %, and cannot see the period. This is a ready-made head-to-head.
+2. The period/fill lever with pre-registered tests (#57). They hold p fixed and only speculate.
+3. The fraction-of-bound map across materials and mechanisms.
+4. Side point: p = 400 nm on silica is NOT subwavelength at 470 nm (our issue #30: up to 25 % into substrate
+   orders). That may matter for their 3.6 fs estimate. Raise it politely, as a reason for our period rule.
+
+Their result does not contradict the model: wider span = lower n_g,min (air-dominated fin pairs) and higher
+n_g,max. Our shape prediction in #57 is for pillars/holes/crosses at P = 300, w = 60, not freeform cells.
+
+## Poulton, Zeisberger, Schmidt, Opt. Express 31(26), 44551 (2023), doi 10.1364/OE.506336 — NOT READ
+Abstract: an analytical coupled-waveguide model of nanopillar metasurfaces that "explicitly takes into account
+the effect of the lattice geometry", silicon; predicts phase and transmission better than the isolated-cylinder
+model. The full text is bot-blocked (Optica) and not in PMC. **The author must read it in a browser:** does it
+compute GROUP delay or dispersion, or the span? Likely phase only, but UNVERIFIED. This is the closest
+"lattice-aware modal model" prior; cite it either way.
+
+## Also seen (abstracts; not threats)
+Moreno & Basilio-Ortiz, Opt. Express (2026) doi 10.1364/OE.615422 (published version of 2604.06512); Wu et
+al., Nat. Commun. (2026) ultra-dispersive convergence-phase; Hasegawa et al., LPR (2026) TSF RGB; Zhang/Bai/Sun
+C. R. Phys. (2021) review.
+
+## Updated verdict
+The novelty is thinner than on 12-04. The defensible claim is now: "**a quantitative, zero-parameter, lattice-
+aware (Bloch-mode) theory of the single-etch delay span, validated over 36 libraries, which outperforms the
+waveguide estimates of Ren 2022 (phase n_eff) and Khalilian 2026 (bulk n_g), and identifies the lattice
+period as the lever, confirmed by pre-registered tests**". Gate G1 now compares THREE baselines.
