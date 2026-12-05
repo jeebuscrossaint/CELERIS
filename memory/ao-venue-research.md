@@ -77,6 +77,38 @@ Endorsement or affiliation requirements are not stated. Posted preprints cannot 
 **JOSA B S2O**: the 2026 volume is open access with no APC. Papers submitted by 2026-12-31 and accepted keep
 the APC waiver. 2027 is conditional. (Not relevant to AO.)
 
+## W0 DONE 2026-12-05 — read on Optica's own pages (author's Helium browser via Claude in Chrome)
+- **AI policy** (General Policies page): identical to the mirror text below. CONFIRMED.
+- **Text Recycling** (General Policies page): reusing our own published text ("generative recycling") is
+  allowed within limits: **Methods descriptions may be recycled as needed**; Introduction/background only a
+  "small proportion"; everything else (results, discussion) "very rare", limited to hard-to-reword technical
+  language. Be transparent: tell the editor at submission AND add a statement to readers that the paper
+  contains recycled material, citing the source (our Zenodo report). If more is needed, consult the editor
+  rather than rewording to dodge the rule.
+- **Submission checklist:** Disclosures (conflicts) statement and Data Availability Statement are
+  required; review the ethics guidelines; funding; a cover letter is required only for *Optica* (AO: not
+  required, we send one anyway); supplemental material labelled per the guidelines.
+- **Fees (Publication Charges page):** AO overlength **$300 per page exceeding 10 pages** (listed under
+  mandatory charges; the $220/page 11–15 line is JOCN). Voluntary page charge $125/page suggested ("neither an
+  obligation nor a prerequisite"). Optional OA $2,300. Print colour $650 + $325/fig; online colour free.
+  Estimate length with the AO template. → **Keep ≤ 10 pages.**
+- **2016 editorial (Driggers, AO 55(28) ED10), full text read.** An incremental simulation paper "can be
+  rejected without review". Two failure modes: (1) incremental improvement on previous research; (2) no clear
+  way to determine accuracy/error — the simulation must be **verified** and **validated** ("backed up by
+  real independent results") over the correct parameter range; "corroboration of simulations by actual
+  measurements is crucial"; explain deviations. A significant simulation paper has results that are
+  "surprising and unexpected" yet clearly correct. Editors' screening questions: applied optics focus? new
+  science (increased understanding or novel application)? theory applied to technology? enough detail to
+  reproduce? significance clear?
+  **Consequences for R1:** (a) quantify every error source (M convergence, band sampling, LPA check R1.6);
+  (b) validate against independent published results — CELERIS already matches S4/grcwa and reproduces
+  published metalenses; ADD a comparison of the model/library spans with published experimental or
+  published-library group delays (e.g. Chen 2018 GaN, Khalilian TiO₂ spans) → new task R1.9; (c) lead with
+  the surprising results: the bulk-n_g "ceiling" is broken by 14/36 libraries; holes/crosses do not widen
+  the span; the period, not the shape, sets it.
+- Since 12-05 the author's own browser passes Optica's bot check; Claude may read Optica pages through Claude
+  in Chrome (Helium) when needed. Never via headless automation.
+
 ## ⚠ BLINDSIDE FOUND 2026-12-05: Optica forbids AI-GENERATED TEXT
 Source: Optica "General Policies" §"Use of Generative Artificial Intelligence in Manuscript Preparation and Peer
 Review" (opg.optica.org/content/author/portal/item/review-general-policies/#gai), read VERBATIM from a mirror

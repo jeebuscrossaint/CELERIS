@@ -38,6 +38,7 @@ G1 passes do R1.3+ start (12-07 onward; the dates below slip by one day).
 | R1.5 | 12-09 | Efficiency in power units + 0.45 rad fit-RMS cut row in reports; finer D_S grid in `coverage.py` | Report shows both rows; the D_S grid resolves PB vs D_lib | — | 1 CS | ~1–2 h |
 | R1.6 | 12-10→11 | Local-periodic-approximation check: multi-segment 1D layer in C++ (1D supercell RCWA) + selftest case + Doxygen | Supercell vs LPA phase/delay agree to a stated tolerance (or the gap is quantified) | — | 2–3 CS | minutes |
 | R1.7 | 12-12 night | Overnight: coverage reruns, a library matched to Buisine/Yang (GaN 600 nm/sapphire, holes), M=10 spot checks; write the results manifest | Manifest committed → **✋ G3 results freeze** | R1.3–R1.6 | 0.5 CS | one night |
+| R1.9 | after G2 | External validation (Driggers 2016 editorial: "validated … backed up by real independent results"): compare model + RCWA spans/delays with published numbers (Chen 2018 GaN library delays, Khalilian 2026 TiO₂ 2.83→3.46 fs spans at h 600 nm p 400 nm, Buisine/Yang where given). Analysis of published data; compute only if a matching library must be built (then queue it) | Table: published vs ours, with deviations explained | R1.1 | 1 CS | maybe (queued) |
 | R1.8 | any | (small) Linux RPATH to pip MKL | `import celeris` works without LD_LIBRARY_PATH | — | 0.5 CS | — |
 
 ## Writing method (author decision 2026-12-05): practice paper
@@ -52,7 +53,7 @@ Claude critique → author revision.
 ## Writing (parallel from Dec 6, main block Dec 13 → Jan 10)
 | ID | Date | Task | Acceptance |
 |---|---|---|---|
-| W0 | by 12-20 | **Author:** read the bot-blocked Optica pages (checklist, suggested reviewers, page limit, AI-disclosure placement, 2016 editorial) → update `memory/ao-venue-research.md` | No UNVERIFIED item left that affects the manuscript |
+| W0 | DONE 12-05 | (read via the author's browser; see ao-venue-research.md "W0 DONE") **Author:** read the bot-blocked Optica pages (checklist, suggested reviewers, page limit, AI-disclosure placement, 2016 editorial) → update `memory/ao-venue-research.md` | No UNVERIFIED item left that affects the manuscript |
 | W1 | by 12-20 | Repeat the targeted literature search (Optics Express, ACS Photonics, Nanophotonics) → `memory/r1-literature-check.md` | The novelty claim still stands, or it is reworded |
 | W2 | 12-06→12 | Claude: Optica template skeleton (`paper/ao/`) + section outline (bullets of facts/numbers, no prose). **Author** writes Methods + Model in their own words; Claude edits | Compiles; ≤ 10 pages projected |
 | W3 | 12-13→12-23 | Claude: all figures/tables from scripts + number sheets. **Author** writes the Results text. Results: the 36-library fit, the Ren comparison, the #57 tests (pass/fail), shapes, the D_S/LPA check, the design chart (η vs P, w); all figures | Every number traceable to the manifest |

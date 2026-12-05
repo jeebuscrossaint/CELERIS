@@ -99,13 +99,24 @@ title says "computing phase and transmission"; the abstract mentions only phase 
 mode content vs fill fraction); 3 citing works by 2026-12 (Sb2S3 flat optics, inverse-design review, beam
 shaping), none about group delay; no author follow-up on dispersion found in OpenAlex. Likely safe; the
 author confirms in a browser.
+**FULL TEXT READ 2026-12-05 (author's browser via Claude in Chrome).** Silicon cylinders in air on glass,
+square lattice, ONE operating wavelength (1 µm), PHASE and transmission only; a lattice-dipole correction
+(lattice sums) to the isolated-cylinder transcendental equation; validated vs 3D FEM; the second-mode
+cutoff radius vs pitch predicts where lattice resonances appear. **No group delay is computed.** But the
+Discussion ("future directions") says the model "enables the direct calculation of group delay and group
+velocity dispersion of the dipolar mode within the lattice geometry", "particularly significant for …
+broadband achromatic metalenses". So the IDEA that the lattice (Bloch) mode's group delay matters for
+achromats is stated by Poulton as a future direction; nobody has carried it out. **Paper framing:** cite
+Poulton for proposing it; we are the first to compute it, validate it on 36 libraries, and turn it into the
+span law + period lever. Do NOT claim the idea of a lattice-mode group delay as ours.
 
 ## Also seen (abstracts; not threats)
 Moreno & Basilio-Ortiz, Opt. Express (2026) doi 10.1364/OE.615422 (published version of 2604.06512); Wu et
 al., Nat. Commun. (2026) ultra-dispersive convergence-phase; Hasegawa et al., LPR (2026) TSF RGB; Zhang/Bai/Sun
 C. R. Phys. (2021) review.
 
-## Updated verdict
+## Updated verdict (amended 12-05 after reading Poulton: the lattice-mode group-delay IDEA is Poulton's
+future-direction remark; computing + validating it, and the period lever, remain ours)
 The novelty is thinner than on 12-04. The defensible claim is now: "**a quantitative, zero-parameter, lattice-
 aware (Bloch-mode) theory of the single-etch delay span, validated over 36 libraries, which outperforms the
 waveguide estimates of Ren 2022 (phase n_eff) and Khalilian 2026 (bulk n_g), and identifies the lattice
