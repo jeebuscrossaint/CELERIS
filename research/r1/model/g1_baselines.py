@@ -55,7 +55,8 @@ def ren_pb(d):
     return H * (max(kept) - min(kept)) / C, H * (max(free) - min(free)) / C
 
 
-def main():
+def records():
+    """One dict per library (36 full + 4 control): measured span and every estimate."""
     rows = A.load("full") + A.load("control")
     rec = []
     for d in rows:
@@ -70,6 +71,11 @@ def main():
             DLph=H * (d["n_max"] - 1) / C, KHAL=H * (ng - 1) / C, REN=ren, RENf=renf,
             BLOCH=float(mb.max() - mb.min()),
             BLOCHf=(max(free) - min(free)) if len(free) >= 2 else float("nan")))
+    return rec
+
+
+def main():
+    rec = records()
     cols = ("DLph", "KHAL", "REN", "RENf", "BLOCH", "BLOCHf")
 
     print(f"{'library':28s} {'P':>4s} {'H':>4s} {'meas':>6s} " + " ".join(f"{c:>6s}" for c in cols))
