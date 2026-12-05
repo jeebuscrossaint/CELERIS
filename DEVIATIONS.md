@@ -8,3 +8,5 @@ change are labelled **exploratory** in the paper. The pre-registered scripts are
 | date | change | why | affects |
 |---|---|---|---|
 | 2026-12-05 | Added comparison baselines (Ren 2022 mode-phase-index span; Khalilian 2026 bulk-n_g ceiling) in a new script, gate G1 | Prior work found after #57 (Khalilian, arXiv 2611.40198, posted 2026-11-30) | Model-comparison table only; no prediction in #57 changes |
+| 2026-12-05 | `sweep.py` gains per-library (P, w) overrides and the `pw` config (test B+C exactly as specified in #57) | Needed to build the pre-registered libraries | None (implements #57) |
+| 2026-12-05 | #57 qualitative 2 ("the period moves the span far more than the minimum feature") is scored as: span change P300→P200 at fixed w = 60 nm (P300 w60 = the existing `full-M10` TiO₂ prop H1.0 library) divided by the change w40→w100 at P300, PASS if ≥ 2. Chosen before any test library was built; the model's own value is 2.4 | #57 did not quantify "far more" | Qualitative 2 only; the raw numbers are always reported |

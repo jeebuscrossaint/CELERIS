@@ -93,6 +93,17 @@ CONFIGS = {
                    for (m, s) in [("tio2", "al2o3"), ("gan", "sio2")]
                    for k in ("prop", "pb")],
     ),
+    # Pre-registered test B+C (#57): period P and minimum feature w as levers.
+    # TiO2 prop on fused silica, H = 1.0, M = 10. Each entry carries (P, w) as an
+    # override: the period is NOT chosen by the period rule, and w is both the
+    # minimum feature and the minimum gap, so the fill range is [w/P, 1 - w/P].
+    # P <= 300 nm keeps every substrate order evanescent on silica.
+    "pw": dict(
+        band=(0.470, 0.670), n_band=7, M=10, n_fill=12, min_feature_um=0.06,
+        min_gap_um=0.06, period_margin=0.95,
+        libraries=[("tio2", "sio2", 1.0, "prop", P, w)
+                   for (P, w) in [(0.30, 0.04), (0.25, 0.05), (0.30, 0.10), (0.20, 0.06)]],
+    ),
 }
 
 
@@ -155,14 +166,32 @@ def span_curve(gd: list[float], amp: list[float]) -> list[dict]:
     return out
 
 
+def geometry(cel, cfg: dict, entry: tuple) -> tuple[float, float, float, float, float]:
+    """(period, fill_min, fill_max, min_feature, min_gap) for a library entry.
+
+    A 4-tuple (material, substrate, height, kind) uses the period rule and the config's
+    fabrication limits. A 6-tuple adds (period_um, w_um) overrides: the given period,
+    and w as both the minimum feature and the minimum gap.
+    """
+    sub = entry[1]
+    if len(entry) == 6:
+        period, w = entry[4], entry[5]
+        feat, gap = w, w
+    else:
+        substrate = cel.materials.by_name(sub)
+        period = choose_period_um(substrate, cfg["band"][0], cfg["period_margin"])
+        feat, gap = cfg["min_feature_um"], cfg["min_gap_um"]
+    fmin, fmax = fill_range(period, feat, gap)
+    return period, fmin, fmax, feat, gap
+
+
 def run_library(cel, cfg: dict, entry: tuple, converge: bool) -> dict:
-    mat, sub, height, kind = entry
+    mat, sub, height, kind = entry[:4]
     lam_min, lam_max = cfg["band"]
     _, wc, _ = metric.band(lam_min, lam_max)
     lam_c = 2.0 * math.pi * metric.C_UM_PER_FS / wc
     pillar, substrate = cel.materials.by_name(mat), cel.materials.by_name(sub)
-    period = choose_period_um(substrate, lam_min, cfg["period_margin"])
-    fmin, fmax = fill_range(period, cfg["min_feature_um"], cfg["min_gap_um"])
+    period, fmin, fmax, feat, gap = geometry(cel, cfg, entry)
     n_max = complex(pillar.index(lam_c)).real
     n_sub = complex(substrate.index(lam_min)).real
 
@@ -204,8 +233,8 @@ def run_library(cel, cfg: dict, entry: tuple, converge: bool) -> dict:
         material=mat, substrate=sub, height_um=height, kind=kind,
         band_um=[lam_min, lam_max], n_band=cfg["n_band"], M=cfg["M"],
         period_um=period, period_over_cutoff=period * n_sub / lam_min,
-        fill_range=[fmin, fmax], min_feature_um=cfg["min_feature_um"],
-        min_gap_um=cfg["min_gap_um"], n_fill=cfg["n_fill"],
+        fill_range=[fmin, fmax], min_feature_um=feat,
+        min_gap_um=gap, period_override=len(entry) == 6, n_fill=cfg["n_fill"],
         n_max=n_max, lam_c_um=lam_c, focal_um=FOCAL_UM,
         delay_line_fs=metric.delay_line_fs(height, n_max, 1.0),
         tucker_bound_fs=metric.tucker_bound_fs(height, n_max, 1.0, lam_min, lam_max),
@@ -218,8 +247,11 @@ def run_library(cel, cfg: dict, entry: tuple, converge: bool) -> dict:
 
 
 def key_of(entry: tuple) -> str:
-    mat, sub, h, kind = entry
-    return f"{kind}-{mat}-on-{sub}-H{h:.2f}"
+    mat, sub, h, kind = entry[:4]
+    key = f"{kind}-{mat}-on-{sub}-H{h:.2f}"
+    if len(entry) == 6:
+        key += f"-P{entry[4] * 1000:.0f}-w{entry[5] * 1000:.0f}"
+    return key
 
 
 def config_of(args) -> tuple[dict, Path]:
@@ -239,11 +271,20 @@ def cmd_run(args) -> int:
               file=sys.stderr)
         return 2
     cfg, out = config_of(args)
-    out.mkdir(parents=True, exist_ok=True)
+    if not args.dry_run:
+        out.mkdir(parents=True, exist_ok=True)
     for entry in cfg["libraries"]:
         if args.only and not re.search(args.only, key_of(entry)):
             continue
         path = out / (key_of(entry) + ".json")
+        if args.dry_run:
+            period, fmin, fmax, feat, gap = geometry(cel, cfg, entry)
+            n_sub = complex(cel.materials.by_name(entry[1]).index(cfg["band"][0])).real
+            print(f"{path.name}: P={period*1000:.0f} nm (P n_sub/lam_min = "
+                  f"{period * n_sub / cfg['band'][0]:.3f}), feature {feat*1000:.0f} nm, "
+                  f"gap {gap*1000:.0f} nm, fill {fmin:.3f}-{fmax:.3f}, M={cfg['M']}, "
+                  f"{cfg['n_fill']} fills, {cfg['n_band']} band points")
+            continue
         if path.exists() and not args.force:
             print(f"skip {path.name} (exists)")
             continue
@@ -314,6 +355,8 @@ def main() -> int:
             p.add_argument("--force", action="store_true", help="recompute existing results")
             p.add_argument("--only", default=None,
                            help="regex on the library key, e.g. '^prop-|pb-tio2-on-sio2-H1.00'")
+            p.add_argument("--dry-run", action="store_true",
+                           help="print each library's period and fill range; solve nothing")
             p.add_argument("--no-converge", action="store_true",
                            help="skip the 2N-1 band-point rebuild")
     p = sub.add_parser("compare", help="span change between two result directories")

@@ -16,6 +16,8 @@ is tagged `r1-prereg-v1`.
 | `shapes_plane.py` | shape (holes/cross/pillars) predictions → `shapes_plane.txt` | yes |
 | `run_modes.py`, `run_grid.py` | build `neff_cache_M6.json` / `grid_cache_M6.json` | no (helpers) |
 | `mconv.py`, `plateau.py`, `rmscut.py` | Fourier-order convergence, model plateau, fit-RMS cut | no (helpers) |
+| `g1_baselines.py` | gate G1: Ren / Khalilian / Bloch span estimates (added 12-05, not pre-registered) | no |
+| `test57.py` | scores the #57 predictions pass/fail against the test libraries (added 12-05, before any were built) | no |
 | `materials_band.json` | material indices on the 7 band points | no (input) |
 
 Input hashes (not in #57; recorded here at commit time): `materials_band.json` a7804864…db8c,
