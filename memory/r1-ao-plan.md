@@ -39,6 +39,15 @@ G1 passes do R1.3+ start (12-07 onward; the dates below slip by one day).
 | R1.7 | 12-12 night | Overnight: coverage reruns, a library matched to Buisine/Yang (GaN 600 nm/sapphire, holes), M=10 spot checks; write the results manifest | Manifest committed → **✋ G3 results freeze** | R1.3–R1.6 | 0.5 CS | one night |
 | R1.8 | any | (small) Linux RPATH to pip MKL | `import celeris` works without LD_LIBRARY_PATH | — | 0.5 CS | — |
 
+## Writing method (author decision 2026-12-05): practice paper
+First real paper for the author, so Claude writes a **private reference ("practice") version** of each section
+as a learning model, with margin notes on WHY each paragraph is built that way. It lives ONLY in
+`paper/ao-practice/` (local; listed in `.git/info/exclude`): never committed, never on Zenodo, never submitted.
+The author then writes THEIR OWN section **closed-book** (read Claude's, close it, write from the outline),
+never paraphrasing line by line. Claude then critiques the author's text as a referee and edits it (allowed
+by Optica). Only author-written text goes in `paper/ao/`. Order per section: Claude practice → author →
+Claude critique → author revision.
+
 ## Writing (parallel from Dec 6, main block Dec 13 → Jan 10)
 | ID | Date | Task | Acceptance |
 |---|---|---|---|
