@@ -24,8 +24,8 @@
   `sweep.py compare full rerun-2026-12/full` must show ~0 change.
 - **Next non-compute work:** R1.9 external validation vs published numbers (Driggers editorial demands it);
   R1.6 1D supercell LPA check (C++, PR); R1.8 MKL RPATH (PR); W2 Optica template + practice Methods/Model.
-- Known pre-existing quirk: `coverage.py` PB picker check fails on the tiny `smoke` config (M=3) at D=25 — also
-  on the committed code before 12-05 edits; real configs pass. Not investigated.
+- PB picker "mismatch" on the `smoke` config was an exact tie (a PB rectangle and its transpose, same delay to
+  3e-15); the check now accepts equal-cost picks (fixed 12-05).
 - **MKL:** `export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib` before `~/.venvs/celeris/bin/python`.
 - Author's Helium browser has Claude in Chrome: read bot-walled publisher pages through it.
 

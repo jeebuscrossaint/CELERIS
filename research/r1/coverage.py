@@ -80,15 +80,23 @@ class Library:
         r = np.hypot(X, Y).ravel()
         return r, r <= D / 2
 
-    def pick(self, sag, gd_ref, phi_off, gd_weight=1.0, amp_weight=0.25):
-        """Per-site atom index; same cost as the C++ design for this kind."""
+    def cost_matrix(self, sag, gd_ref, phi_off, gd_weight=1.0, amp_weight=0.25):
+        """Site x atom cost; the same cost as the C++ design for this kind."""
         tgd = -sag / C + gd_ref
         dgd = (self.gd[None, :] - tgd[:, None]) * self.dw_half
         cost = gd_weight * dgd**2 + amp_weight * (1 - self.mamp[None, :])**2
         if self.kind != "pb":
             tphi = -self.k0 * sag + phi_off
             cost = cost + np.angle(np.exp(1j * (self.ph0[None, :] - tphi[:, None])))**2
-        return np.argmin(cost, axis=1)
+        return cost
+
+    def cost(self, sag, gd_ref, phi_off, idx, **kw):
+        """Cost of atom idx[i] at site i."""
+        return self.cost_matrix(sag, gd_ref, phi_off, **kw)[np.arange(len(idx)), idx]
+
+    def pick(self, sag, gd_ref, phi_off, gd_weight=1.0, amp_weight=0.25):
+        """Per-site atom index; same cost as the C++ design for this kind."""
+        return np.argmin(self.cost_matrix(sag, gd_ref, phi_off, gd_weight, amp_weight), axis=1)
 
     def strehl(self, idx, sag, inside):
         """On-axis Strehl at the design focus, one value per band wavelength."""
@@ -126,8 +134,15 @@ def check_picker(cel, L: Library, lib, focal: float) -> None:
             d = cel.design_achromatic_metalens(lib, focal, D)
         else:
             d = cel.design_pb_achromatic_metalens(lib, focal, D)
-        if not np.array_equal(L.pick(sag, gref, 0.0), np.array(d.atom_index)):
-            raise RuntimeError(f"{L.kind} picker mismatch vs the C++ design at D={D}")
+        mine, theirs = L.pick(sag, gref, 0.0), np.array(d.atom_index)
+        bad = np.where(mine != theirs)[0]
+        if bad.size:
+            # Exact ties are allowed: e.g. a PB rectangle and its transpose have the
+            # same delay and amplitude to ~1e-15, and the two pickers may break the
+            # tie differently. Anything else is a real mismatch.
+            cm, ct = L.cost(sag[bad], gref, 0.0, mine[bad]), L.cost(sag[bad], gref, 0.0, theirs[bad])
+            if not np.allclose(cm, ct, rtol=1e-9, atol=1e-12):
+                raise RuntimeError(f"{L.kind} picker mismatch vs the C++ design at D={D}")
 
 
 def coverage(cel, cfg: dict, entry: tuple, n_fill=None) -> dict:
