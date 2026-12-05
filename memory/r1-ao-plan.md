@@ -31,15 +31,15 @@ G1 passes do R1.3+ start (12-07 onward; the dates below slip by one day).
 ## Code + compute (week of Dec 6–12)
 | ID | Date | Task | Acceptance test | Dep | Effort | Compute |
 |---|---|---|---|---|---|---|
-| R1.1 | 12-06 | Commit the model scripts UNCHANGED to `research/r1/model/` + README; add `DEVIATIONS.md`; tag `r1-prereg-v1` | `sha256sum` matches #57 exactly; tag pushed | — | 0.5 CS | — |
-| R1.2 | 12-06 | Baselines vs our model on the 36 libraries: Ren (H·Δn_eff/c, mode phase index), Khalilian (H·(n_g,bulk−1)/c ceiling + per-atom bulk n_g), Bloch group index (new script; the hashed ones stay untouched) | Table of RMS/R²/MAPE for all → **✋ G1** | R1.1 | 0.5–1 CS | L (no RCWA) |
-| R1.3 | 12-07 | `sweep.py` `pw` config (period + min-feature overrides); run 4 TiO₂ prop libraries at M=10 | Each library pass/fail vs #57 [0.85, 1.05] → **✋ G2a** | R1.1 | 1 CS | ~1 h |
-| R1.4 | 12-08 | Hole libraries (pillar/background swap in `build_library_from_specs`) + cross; `shapes` config; run the shape test | Holes/cross/union vs #57; selftest passes; new APIs documented | R1.1 | 1–1.5 CS | ~1–2 h |
-| R1.5 | 12-09 | Efficiency in power units + 0.45 rad fit-RMS cut row in reports; finer D_S grid in `coverage.py` | Report shows both rows; the D_S grid resolves PB vs D_lib | — | 1 CS | ~1–2 h |
+| R1.1 | DONE 12-05 | Commit the model scripts UNCHANGED to `research/r1/model/` + README; add `DEVIATIONS.md`; tag `r1-prereg-v1` | `sha256sum` matches #57 exactly; tag pushed | — | 0.5 CS | — |
+| R1.2 | DONE 12-05 (G1 passed) | Baselines vs our model on the 36 libraries: Ren (H·Δn_eff/c, mode phase index), Khalilian (H·(n_g,bulk−1)/c ceiling + per-atom bulk n_g), Bloch group index (new script; the hashed ones stay untouched) | Table of RMS/R²/MAPE for all → **✋ G1** | R1.1 | 0.5–1 CS | L (no RCWA) |
+| R1.3 | code DONE 12-05; run = overnight night1 | `sweep.py` `pw` config (period + min-feature overrides); run 4 TiO₂ prop libraries at M=10 | Each library pass/fail vs #57 [0.85, 1.05] → **✋ G2a** | R1.1 | 1 CS | ~1 h |
+| R1.4 | code DONE 12-05; run = night1 | Hole libraries (pillar/background swap in `build_library_from_specs`) + cross; `shapes` config; run the shape test | Holes/cross/union vs #57; selftest passes; new APIs documented | R1.1 | 1–1.5 CS | ~1–2 h |
+| R1.5 | code DONE 12-05; run = night1+2 | Efficiency in power units + 0.45 rad fit-RMS cut row in reports; finer D_S grid in `coverage.py` | Report shows both rows; the D_S grid resolves PB vs D_lib | — | 1 CS | ~1–2 h |
 | R1.6 | 12-10→11 | Local-periodic-approximation check: multi-segment 1D layer in C++ (1D supercell RCWA) + selftest case + Doxygen | Supercell vs LPA phase/delay agree to a stated tolerance (or the gap is quantified) | — | 2–3 CS | minutes |
 | R1.7 | 12-12 night | Overnight: coverage reruns, a library matched to Buisine/Yang (GaN 600 nm/sapphire, holes), M=10 spot checks; write the results manifest | Manifest committed → **✋ G3 results freeze** | R1.3–R1.6 | 0.5 CS | one night |
-| R1.9 | after G2 | External validation (Driggers 2016 editorial: "validated … backed up by real independent results"): compare model + RCWA spans/delays with published numbers (Chen 2018 GaN library delays, Khalilian 2026 TiO₂ 2.83→3.46 fs spans at h 600 nm p 400 nm, Buisine/Yang where given). Analysis of published data; compute only if a matching library must be built (then queue it) | Table: published vs ours, with deviations explained | R1.1 | 1 CS | maybe (queued) |
-| R1.8 | any | (small) Linux RPATH to pip MKL | `import celeris` works without LD_LIBRARY_PATH | — | 0.5 CS | — |
+| R1.9 | DONE 12-05 (Khalilian sharp, Chen consistency; see r1-coherence-review.md) | External validation (Driggers 2016 editorial: "validated … backed up by real independent results"): compare model + RCWA spans/delays with published numbers (Chen 2018 GaN library delays, Khalilian 2026 TiO₂ 2.83→3.46 fs spans at h 600 nm p 400 nm, Buisine/Yang where given). Analysis of published data; compute only if a matching library must be built (then queue it) | Table: published vs ours, with deviations explained | R1.1 | 1 CS | maybe (queued) |
+| R1.8 | DONE 12-05 (PR #60) | (small) Linux RPATH to pip MKL | `import celeris` works without LD_LIBRARY_PATH | — | 0.5 CS | — |
 
 ## Writing method (author decision 2026-12-05): practice paper
 First real paper for the author, so Claude writes a **private reference ("practice") version** of each section

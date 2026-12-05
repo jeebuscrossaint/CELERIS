@@ -91,4 +91,11 @@ peak Bloch n_g 3.35 (circle, fill 0.53) → longest delay 6.71 fs. Their publish
 p = 400 nm is not subwavelength on silica at 470 nm). Short ends are NOT comparable (their low end, n_g
 1.43–1.52, is set by PB-conversion/efficiency gates; the bare model goes to 1.02). Period trend agrees: model
 peak n_g 3.09 at p 300 vs 3.35 at p 400. Use in the paper as independent corroboration of the mechanism,
-with the 7 % stated. Still to do: Chen 2018 / Wang 2018 published group-delay ranges (need full texts).
+with the 7 % stated. **Chen 2018 (arXiv 1711.09343, read):** same geometry as Khalilian (TiO₂ nanofins h 600 nm, p 400 nm, PB),
+but group delay fitted over 530 ± 60 nm (not our band); main text gives only "most highly PC efficient
+nano-fins have group delays between 2 to 5 fs" (library plot is in the supplement, not in the arXiv PDF).
+Their 26.4 µm NA 0.2 lens needs ≈4.45 fs of span; the model at p 400 / h 600 gives 2.05–6.71 fs — consistent,
+not a sharp test. Chen's intro attributes metasurface chromaticity partly to "dispersion arising from
+periodic lattice" (Fig. S1) — the diffractive lattice of the lens, not a Bloch group-index model; cite, no
+threat. **Wang 2018 (GaN, Nat. Nanotechnol.):** closed access; nature.com returns 406 even in the author's
+browser → skipped. R1.9 = Khalilian (sharp) + Chen (consistency); DONE unless a reviewer asks for more.
