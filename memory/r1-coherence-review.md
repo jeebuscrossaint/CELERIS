@@ -21,7 +21,7 @@ enters only through the period.
 | Bloch, fully predictive | 36 | 0.45 | 0.96 | 0.84 | 10% |
 
 - The control run (substrate swap): the model predicts all 4 signs from the period alone.
-- Failures: thin H (0.4–0.6 µm), where the measured span exceeds the model by ~0.6–1.0 fs (likely
+- Failures: thin prop libraries H ≤ 0.6 µm: measured exceeds model by up to 1.0 fs (TiO₂ H0.4 0.99, GaN H0.6 0.94, TiO₂ H0.6 0.52, Si₃N₄ H0.4 0.45); thin PB mostly within 0.1 fs (TiO₂ PB H0.4: 0.40) (corrected 12-05 from g1_baselines.txt) (likely
   interface/FP effects, unverified); and TiO₂ PB at H ≥ 0.8 (the H0.8 point is also the worst
   band-convergence case).
 - **Our own Sec. 8 has an error:** obs. 2 attributes TiO₂'s η_DL≈1.5 to guided-mode dispersion, but bulk
