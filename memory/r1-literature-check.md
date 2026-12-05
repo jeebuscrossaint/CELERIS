@@ -93,6 +93,12 @@ the effect of the lattice geometry", silicon; predicts phase and transmission be
 model. The full text is bot-blocked (Optica) and not in PMC. **The author must read it in a browser:** does it
 compute GROUP delay or dispersion, or the span? Likely phase only, but UNVERIFIED. This is the closest
 "lattice-aware modal model" prior; cite it either way.
+**Update 12-05:** the open repository copy (db-thueringen, dbt_derivate_00062411) sits behind a proof-of-work
+bot wall; Europe PMC has no full text; CORE 403. Still NOT read. Indirect evidence that it is PHASE ONLY: the
+title says "computing phase and transmission"; the abstract mentions only phase and transmission (silicon,
+mode content vs fill fraction); 3 citing works by 2026-12 (Sb2S3 flat optics, inverse-design review, beam
+shaping), none about group delay; no author follow-up on dispersion found in OpenAlex. Likely safe; the
+author confirms in a browser.
 
 ## Also seen (abstracts; not threats)
 Moreno & Basilio-Ortiz, Opt. Express (2026) doi 10.1364/OE.615422 (published version of 2604.06512); Wu et

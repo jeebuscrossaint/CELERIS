@@ -35,7 +35,8 @@ simulation papers can be rejected WITHOUT review. Screens: is it applied optics,
 technology, does it apply theory to applied-optics technology, and is there enough detail to reproduce it.
 UNVERIFIED whether this is still the current policy.
 
-**AI policy** (Optica ethical guidelines, revised April 2023, item 12, read from the PDF): AI tools cannot be
+**AI policy** (SUPERSEDED by the stricter 2025 general-policies text above; Optica ethical guidelines,
+revised April 2023, item 12, read from the PDF): AI tools cannot be
 authors. "Any use of such tools must be disclosed in the paper and must include the type of tool used
 (including the name, model, and version) and the purpose(s)". The author certifies that everything is
 accurate and free of plagiarism. → Disclose Claude Opus 5 then Opus 5.5 (Claude Code) for code (and text
@@ -76,11 +77,45 @@ Endorsement or affiliation requirements are not stated. Posted preprints cannot 
 **JOSA B S2O**: the 2026 volume is open access with no APC. Papers submitted by 2026-12-31 and accepted keep
 the APC waiver. 2027 is conditional. (Not relevant to AO.)
 
+## ⚠ BLINDSIDE FOUND 2026-12-05: Optica forbids AI-GENERATED TEXT
+Source: Optica "General Policies" §"Use of Generative Artificial Intelligence in Manuscript Preparation and Peer
+Review" (opg.optica.org/content/author/portal/item/review-general-policies/#gai), read VERBATIM from a mirror
+(sites.google.com/view/3doelab/newsevents/post153, linked from an Optica Jan-2025 author-services email).
+The Optica original is CAPTCHA-blocked for us; the author should confirm it in a browser. Key lines:
+- "Use of LLMs and AI tools to generate text is **not permitted** but they can be used to enhance and edit
+  original text."
+- Use "to generate figures, images, media, or **code** must be properly documented in the paper upon
+  submission and must include the type of tool used (including the name, version, model, source) and a
+  description of when and how the tool was used."
+- Gen-AI tools cannot create, alter or manipulate research data/results (plots, measurements). Any gen-AI
+  tool used to make figures from data goes in the **figure caption**.
+- Editing/grammar help needs no disclosure. Editors "may decline to move forward" if AI is used
+  inappropriately.
+**Consequence:** the AUTHOR writes every sentence of the AO paper. Claude may edit/tighten the author's own
+text, review it, check numbers, and write code (disclosed). Claude must NOT draft paper text. CELERIS code
+and the analysis scripts were written with Claude Code: disclose (name, model, version, source, when/how) in
+the paper. Figures are made by our own plotting scripts (deterministic code, not a gen-AI image tool), but the
+scripts were AI-written: say so in the disclosure, and keep the scripts in the repo.
+
+## Verified 2026-12-05 via search (Optica originals CAPTCHA-blocked)
+- **Suggested reviewers: 3.** Optica's reviewer-portal "Overview of the Peer Review Process": authors are
+  "instructed to suggest three potential suitable reviewers". (Search snippet.)
+- **Overlength:** the current publication-charges page (search snippet) still lists an AO overlength fee
+  (~$300/page past 10 pages; the snippet is muddled about pages 11–15). Keep ≤ 10 pages. >15 pages needs EiC
+  approval.
+- **2016 editorial** = Driggers, AO 55(28) ED10, doi 10.1364/AO.55.00ED10. Only the abstract is reachable
+  ("explains the standards that must be met by a simulation paper in order to be peer reviewed"). Full text
+  still unread.
+- Prism lets authors add a comment to the editorial office at submission.
+
 ## UNVERIFIED (bot-blocked: opg.optica.org HTML pages sit behind a Radware bot check; read them in a browser)
 - The submission checklist: suggested reviewers (required? how many?), cover-letter rules, ORCID.
 - The current AO page or word limit, and whether the overlength fee is mandatory.
 - The full 2016 simulation editorial text.
-- The general-policies page: where in the paper the AI disclosure goes, and whether it covers code.
+- The general-policies page original (the mirror text above says code IS covered; placement = "in the
+  paper", figure captions for figures).
+- NOTE: since 2026-12-05 all of opg.optica.org shows a Radware CAPTCHA to this network (UCF IP). Never
+  solve or evade it with automation; the author opens it in their own browser.
 - Whether a rejected AO paper can transfer to another Optica journal.
 
 Data: the session scratchpad `ao_josab_dates.json` (volatile). Regenerate from Crossref
