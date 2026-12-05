@@ -22,8 +22,16 @@
   their coverage → rerun of full/full-M10 into `out/rerun-2026-12/` for power numbers), then
   `research/r1/overnight.sh night2` (~5 h: 2 µm-grid coverage). After night1: `test57.py` output = gate G2;
   `sweep.py compare full rerun-2026-12/full` must show ~0 change.
-- **Next non-compute work:** R1.9 external validation vs published numbers (Driggers editorial demands it);
-  R1.6 1D supercell LPA check (C++, PR); R1.8 MKL RPATH (PR); W2 Optica template + practice Methods/Model.
+- **Done later 12-05:** R1.8 (PR #60, MKL RPATH; no LD_LIBRARY_PATH needed now); R1.9 (Khalilian/Chen external
+  check, `research/r1/model/r19_external.txt`); R1.6 code (PR #61: Segment1D supercells, complex amplitudes,
+  AND a fixed 1D stack-solver branch bug; `research/r1/lpa_check.py`, first look in r1-coherence-review.md:
+  LPA span error NOT small in 1D, converged run in night1); R1.7 manifest (`research/r1/manifest.py`) +
+  Buisine-matched library dropped (reason in r1-ao-plan.md); figures (`research/r1/figures.py`: fig1–3 done
+  from existing data, fig4 LPA after night1, fig5 D_S after night2); `pack_data.py` (Zenodo archive);
+  PB picker tie fixed. Practice draft `paper/ao-practice/01-methods-model.tex` (local only).
+- **Remaining:** run night1 → `test57.py` = G2 (author decides) + `sweep.py compare full rerun-2026-12/full` ≈ 0 +
+  read lpa-M12/M16; night2 → fig5, G3 freeze. Then writing (author), W4 back matter, G4, submit.
+  Optica template: download `latex-universal-template.zip` (needs author OK) or use Overleaf.
 - PB picker "mismatch" on the `smoke` config was an exact tie (a PB rectangle and its transpose, same delay to
   3e-15); the check now accepts equal-cost picks (fixed 12-05).
 - **MKL:** `export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib` before `~/.venvs/celeris/bin/python`.
