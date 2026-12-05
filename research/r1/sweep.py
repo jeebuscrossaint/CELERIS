@@ -104,6 +104,16 @@ CONFIGS = {
         libraries=[("tio2", "sio2", 1.0, "prop", P, w)
                    for (P, w) in [(0.30, 0.04), (0.25, 0.05), (0.30, 0.10), (0.20, 0.06)]],
     ),
+    # Pre-registered test A (#57): shape families at TiO2 P = 300, w = 60, H = 1.0, prop,
+    # M = 10 (as the TiO2 prop reference, full-M10). "holes": square + circular air holes
+    # in a TiO2 film (hole size = fill; wall = P(1 - fill) >= w). "cross": MetaShape.Cross,
+    # arm width 0.5 * fill >= w. Pillars-only is the existing full-M10 library; the union
+    # is the merged atom set of the three libraries (atoms are filtered independently).
+    "shapes": dict(
+        band=(0.470, 0.670), n_band=7, M=10, n_fill=12, min_feature_um=0.06,
+        min_gap_um=0.06, period_margin=0.95,
+        libraries=[("tio2", "sio2", 1.0, k, 0.30, 0.06) for k in ("holes", "cross")],
+    ),
 }
 
 
@@ -129,16 +139,26 @@ def fill_range(period_um: float, min_feature_um: float, min_gap_um: float) -> tu
     return min_feature_um / period_um, 1.0 - min_gap_um / period_um
 
 
+CROSS_ARM = 0.5  # MetaShape.Cross shape_param: arm width / fill (the model's convention)
+
+
 def build(cel, kind: str, pillar, substrate, period: float, band: list[float],
           lam_c: float, fmin: float, fmax: float, n_fill: int, height: float, M: int):
-    """Build one library; returns (library, per-atom amplitude used for the curve)."""
+    """Build one library; returns (library, per-atom amplitude used for the curve).
+
+    kind: "prop" (square + circular pillars), "pb" (rotated rectangles), "holes"
+    (square + circular air holes in a film of the pillar material), "cross" (crosses).
+    """
     air = cel.materials.air()
-    if kind == "prop":
+    if kind in ("prop", "holes", "cross"):
         fills = [fmin + (fmax - fmin) * i / (n_fill - 1) for i in range(n_fill)]
-        specs = [cel.MetaAtomSpec(shape, f, f, height, 0.5)
-                 for f in fills for shape in (cel.MetaShape.Rectangle, cel.MetaShape.Ellipse)]
+        shapes = ((cel.MetaShape.Cross,) if kind == "cross"
+                  else (cel.MetaShape.Rectangle, cel.MetaShape.Ellipse))
+        specs = [cel.MetaAtomSpec(shape, f, f, height, CROSS_ARM)
+                 for f in fills for shape in shapes]
+        inclusion, film = (air, pillar) if kind == "holes" else (pillar, air)
         lib = cel.build_dispersive_library_from_specs(
-            pillar, air, air, substrate, period, band, lam_c, specs, M)
+            inclusion, film, air, substrate, period, band, lam_c, specs, M)
         return lib, [a.mean_amplitude for a in lib.atoms]
     if kind == "pb":
         lib = cel.build_dispersive_pb_library(
@@ -182,6 +202,8 @@ def geometry(cel, cfg: dict, entry: tuple) -> tuple[float, float, float, float, 
         period = choose_period_um(substrate, cfg["band"][0], cfg["period_margin"])
         feat, gap = cfg["min_feature_um"], cfg["min_gap_um"]
     fmin, fmax = fill_range(period, feat, gap)
+    if entry[3] == "cross":  # arm width = CROSS_ARM * fill must also be >= the min feature
+        fmin = max(fmin, feat / (CROSS_ARM * period))
     return period, fmin, fmax, feat, gap
 
 

@@ -6,6 +6,8 @@ predicted numbers below are copied from #57 and must never be edited. Pass crite
 
 Usage:  python research/r1/model/test57.py [--out research/r1/out]
 Reads   <out>/pw/*.json      (test B+C, `sweep.py run --config pw`)
+        <out>/shapes/*.json  (test A, `sweep.py run --config shapes`)
+        <out>/full-M10/prop-tio2-on-sio2-H1.00.json (pillars-only reference, P300 w60 M10)
 """
 import argparse
 import json
@@ -16,6 +18,15 @@ LO, HI = 0.85, 1.05
 # Test B+C (#57): TiO2 prop on silica, H = 1.0 um, M = 10. (P nm, w nm) -> (span fs, eta_PM)
 PW = {(300, 40): (6.90, 0.510), (250, 50): (6.07, 0.449),
       (300, 100): (5.93, 0.439), (200, 60): (4.48, 0.332)}
+# Test A (#57): TiO2 prop, P 300, w 60, H 1.0. Family -> predicted span (fs).
+SHAPES = {"holes": 1.22, "cross": 4.88}
+UNION_TOL_FS = 0.3  # union span must be within this of the measured pillar-only span
+THR = 0.30
+
+
+def span_at(atoms: list, thr: float = THR):
+    g = [a["gd_fs"] for a in atoms if a["amp"] >= thr]
+    return (max(g) - min(g)) if len(g) >= 2 else None
 
 
 def load_pw(out: Path) -> dict:
@@ -76,6 +87,30 @@ def main() -> int:
         print(f"qualitative 2 (period >> min feature): P300->P200 at w60 = {d_p:.2f} fs "
               f"(P300 w60 from full-M10: {s300:.2f}); w40->w100 at P300 = {d_w:.2f} fs; "
               f"ratio {ratio:.1f} (model 2.4) -> {'PASS' if ratio >= 2 else 'FAIL'} (ratio >= 2)")
+
+    print()
+    print("Test A (#57): shape families; TiO2 prop, P = 300 nm, w = 60 nm, H = 1.0 um, M = 10")
+    ref = out / "full-M10" / "prop-tio2-on-sio2-H1.00.json"
+    pill = json.loads(ref.read_text())
+    fam = {}
+    for k, ps in SHAPES.items():
+        f = out / "shapes" / f"{k}-tio2-on-sio2-H1.00-P300-w60.json"
+        if not f.exists():
+            print(f"  {k:6s} predicted {ps:5.2f} fs  not built yet")
+            continue
+        d = json.loads(f.read_text())
+        assert d["M"] == 10 and d["kind"] == k
+        fam[k] = d
+        ms = d["curve"][0]["span_fs"]
+        r = ps / ms if ms else float("nan")
+        print(f"  {k:6s} predicted {ps:5.2f} fs  measured {ms:5.2f} fs  pred/meas {r:5.3f}  "
+              f"{'PASS' if LO <= r <= HI else 'FAIL'}")
+    if len(fam) == len(SHAPES):
+        sp = span_at(pill["atoms"])
+        su = span_at(pill["atoms"] + fam["holes"]["atoms"] + fam["cross"]["atoms"])
+        print(f"  union  pillars-only {sp:5.2f} fs, pillars+holes+cross {su:5.2f} fs, "
+              f"diff {su - sp:+5.2f} fs (model: 6.79 both) -> "
+              f"{'PASS' if abs(su - sp) <= UNION_TOL_FS else 'FAIL'} (|diff| <= {UNION_TOL_FS})")
     return 0
 
 
