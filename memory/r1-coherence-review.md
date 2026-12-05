@@ -64,3 +64,20 @@ Other weak spots to fix: amplitude vs power efficiency; the filter admits fit RM
 
 **Verdict (agent): "adequate for Applied Optics with the model and the A/B/C tests; borderline without
 them."**
+
+## G1 result (2026-12-05) — `research/r1/model/g1_baselines.py` → `g1_baselines.txt` (exploratory, in DEVIATIONS)
+| span estimate (36 full libraries) | RMS fs | R² | R²(span/H) | median ratio | MAPE | period signs (4 controls) |
+|---|---|---|---|---|---|---|
+| phase delay line H(n−1)/c | 1.32 | 0.70 | 0.20 | 0.87 | 26 % | 0/4 (no P dependence) |
+| **Khalilian 2026** bulk-n_g ceiling H(n_g−1)/c | 0.80 | 0.89 | 0.58 | 1.02 | 23 % | 0/4 |
+| **Ren 2022** Bloch PHASE index H·Δn_eff/c | 2.82 | −0.39 | −1.86 | 0.47 | 53 % | 4/4 (magnitudes ~½) |
+| **Bloch GROUP index (ours)** | **0.50** | **0.96** | **0.82** | 0.95 | **8 %** | **4/4** |
+- Ren's phase-index form underpredicts by ~2× everywhere: the GROUP index is what sets the span.
+- Khalilian's ceiling is close on prop libraries (MAPE 10 % vs our 9 %; RMS 0.72 vs 0.49) but fails on PB
+  (MAPE 36 % vs 7 %, overpredicts 23 %): it gives the SAME span for prop and PB at a given material/H, while
+  measured spans differ (e.g. GaN H1.0: prop 5.99, PB 4.63). It cannot see the period (0/4).
+- The "ceiling" is exceeded by 14/36 libraries, including ALL 6 TiO₂ prop (Khalilian's own material):
+  the Bloch-mode group index peaks above the bulk group index (waveguide dispersion). Our model captures
+  this (TiO₂ prop H1.0: model 6.79, ceiling 6.17, measured 7.05).
+- Same weak spot as before: thin H (TiO₂ prop H0.4: 3.70 measured vs 2.71 model).
+**Claude's recommendation: G1 PASSES.** Author decision pending.
