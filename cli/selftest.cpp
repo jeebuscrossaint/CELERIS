@@ -1069,6 +1069,77 @@ int run_selftest(bool quick) {
         chk(dl_ok, "[21] on-axis spot is ~diffraction-limited");
     }});
 
+    // ---- Validation 22: multi-segment (supercell) 1D layers + amplitudes ------
+    // Exact identities for the Segment1D supercell layer and the complex order
+    // amplitudes the local-periodic-approximation check relies on, plus the
+    // regression for the propagating-mode branch bug (wide-groove blow-up, NaN for
+    // an index-matched slab) fixed with them.
+    cases.push_back(Case{false, [&]() {
+        using namespace materials;
+        sp("[22] Supercell 1D layers (Segment1D) + complex order amplitudes:");
+        const Material hi = Material::constant(cdouble{2.4, 0.0}, "n2.4");
+        const Material gl = Material::constant(cdouble{1.5, 0.0}, "n1.5");
+        const double lam = 0.55, h = 0.5;
+        auto solve = [&](double P, GratingLayer1D L, int M, Pol pol) {
+            return solve_rcwa_1d(air(), Rcwa1DStack{P, {L}}, gl, lam, 0.0, M, pol);
+        };
+        double d_seg = 0, d_shift = 0, d_super = 0, d_single = 0;
+        for (Pol pol : {Pol::TE, Pol::TM}) {
+            const int M = 12;
+            auto bin = solve(0.3, GratingLayer1D{hi, air(), 0.4, h}, M, pol);
+            // (a) one centered segment == the binary ridge.
+            auto seg = solve(0.3, GratingLayer1D{hi, air(), 0.0, h, {{0.0, 0.4}}}, M, pol);
+            // (b) shift theorem: a ridge centered at c has t_m · exp(−i2π m c).
+            const double c = 0.2;
+            auto sh = solve(0.3, GratingLayer1D{hi, air(), 0.0, h, {{c, 0.4}}}, M, pol);
+            // (c) 3 identical atoms in a 3P supercell == the P grating.
+            auto sup = solve(0.9, GratingLayer1D{hi, air(), 0.0, h,
+                                                 {{-1.0 / 3, 0.4 / 3}, {0.0, 0.4 / 3},
+                                                  {1.0 / 3, 0.4 / 3}}}, 3 * M, pol);
+            // (d) stack amplitudes == single-layer solver amplitudes.
+            auto one = solve_rcwa_1d(air(), BinaryGrating1D{hi, air(), 0.3, 0.4, h}, gl,
+                                     lam, 0.0, M, pol);
+            for (int m = -M; m <= M; ++m) {
+                const auto k = static_cast<std::size_t>(m + M);
+                d_seg = std::max(d_seg, std::abs(seg.t_amp[k] - bin.t_amp[k]));
+                d_shift = std::max(d_shift, std::abs(sh.t_amp[k] - bin.t_amp[k] *
+                    std::exp(cdouble{0.0, -2.0 * pi * m * c})));
+                d_single = std::max(d_single, std::abs(one.t_amp[k] - bin.t_amp[k]));
+                d_single = std::max(d_single, std::abs(one.r_amp[k] - bin.r_amp[k]));
+            }
+            for (int m = -3 * M; m <= 3 * M; ++m) {
+                const auto k = static_cast<std::size_t>(m + 3 * M);
+                const cdouble want = (m % 3 == 0 && std::abs(m / 3) <= M)
+                    ? bin.t_amp[static_cast<std::size_t>(m / 3 + M)] : cdouble{0.0, 0.0};
+                // Non-multiple-of-3 Fourier terms vanish, so the 3M supercell is the
+                // M grating exactly; compare the low orders.
+                if (std::abs(m) <= 3 * 4) d_super = std::max(d_super, std::abs(sup.t_amp[k] - want));
+            }
+        }
+        sp("    (a) centered segment vs binary ridge   max|dt| = {:.1e}", d_seg);
+        sp("    (b) shift theorem t_m e^(-i2pi m c)    max|dt| = {:.1e}", d_shift);
+        sp("    (c) 3-atom supercell vs P grating      max|dt| = {:.1e} (|m|<=12)", d_super);
+        sp("    (d) stack vs single-layer amplitudes   max|dt|,|dr| = {:.1e}", d_single);
+        chk(d_seg < 1e-12, "[22] one centered segment == binary ridge (TE & TM)");
+        chk(d_shift < 1e-10, "[22] shifted segment obeys the Fourier shift theorem");
+        chk(d_super < 1e-10, "[22] 3-atom supercell reproduces the P grating");
+        chk(d_single < 1e-10, "[22] stack and single-layer complex amplitudes agree");
+
+        // (e) Regression: wide groove, many propagating orders (was Σ DE ~ 1e30),
+        // and an index-matched (air) slab (was NaN).
+        double worst = 0.0;
+        for (Pol pol : {Pol::TE, Pol::TM}) {
+            auto w = solve(8.0, GratingLayer1D{hi, air(), 0.5, h}, 40, pol);
+            worst = std::max(worst, std::abs(w.sum_de - 1.0));
+        }
+        auto am = solve(1.0, GratingLayer1D::homogeneous(air(), h), 3, Pol::TE);
+        const bool finite = std::isfinite(am.t_amp[3].real()) && std::isfinite(am.t_amp[3].imag());
+        sp("    (e) P=8um M=40 wide groove |sum DE - 1| = {:.1e}; air slab t0 finite = {}",
+           worst, finite);
+        chk(worst < 1e-9, "[22] wide-groove grating conserves energy (TE & TM)");
+        chk(finite && std::abs(am.sum_de - 1.0) < 1e-9, "[22] index-matched slab is finite");
+    }});
+
 #ifdef CELERIS_USE_CUDA
     // ---- Benchmark 10: GPU vs CPU eigensolve ------------------------------
     // The per-layer RCWA eigenproblem is a general complex matrix of size 2N.
