@@ -169,6 +169,8 @@ Rcwa1DResult solve_rcwa_1d(const Material& incident,
                      (kzII(idx) / eps_sub_flux).real() *
                      eps_inc_flux.real() / kz_inc;
         out.orders.push_back(idx - M);
+        out.r_amp.push_back(R(idx));
+        out.t_amp.push_back(T(idx));
         out.de_r.push_back(der);
         out.de_t.push_back(det);
         total += der + det;

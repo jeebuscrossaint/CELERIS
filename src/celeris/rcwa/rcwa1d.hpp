@@ -30,6 +30,18 @@ struct Rcwa1DResult {
     std::vector<double> de_r;    ///< Reflected diffraction efficiency per order.
     std::vector<double> de_t;    ///< Transmitted diffraction efficiency per order.
     double sum_de;               ///< Σ(de_r + de_t); equals 1 for a lossless stack.
+    /// @brief Complex reflected amplitude per order (E_y for TE, H_y for TM),
+    /// for unit incident amplitude, referenced at the top interface (same
+    /// convention as t_amp).
+    std::vector<cdouble> r_amp;
+    /// @brief Complex transmitted amplitude per order (E_y for TE, H_y for TM),
+    /// for unit incident amplitude, referenced at the bottom interface, in the
+    /// e^{+i·kz·z} convention (a slab of index n gives phase ≈ +n·k0·d). At normal
+    /// incidence the field just below the stack is Σ_m t_amp[m]·exp(+i·2π·m·x/Λ),
+    /// x in µm in the segment frame (period spanning [−Λ/2, Λ/2)); a segment
+    /// shifted by c·Λ multiplies t_amp[m] by exp(−i·2π·m·c). Filled by the stack
+    /// solver and the single-layer solver alike.
+    std::vector<cdouble> t_amp;
 };
 
 /// @brief Solve one binary grating layer between two half-spaces.

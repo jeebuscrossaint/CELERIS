@@ -66,8 +66,20 @@ LayerModes compute_layer_modes(const GratingLayer1D& layer,
     VectorXcd evals; MatrixXcd Wm;
     eig_general(A, evals, Wm);
     VectorXcd q = evals.cwiseSqrt();
-    for (int i = 0; i < n; ++i)
-        if (q(i).real() < 0) q(i) = -q(i);  // decaying branch
+    // Forward/decaying branch of exp(−k0·q·z) in the physics convention used by
+    // the half-spaces (forward wave e^{+i·kz·z}): q = −i·n_eff, so Re q >= 0 and,
+    // for a propagating mode, Im q <= 0. A lossy mode lands there from the
+    // principal sqrt, but a LOSSLESS propagating mode lands on q = +i·n_eff (the
+    // backward wave), and TM's non-symmetric operator adds a round-off real part
+    // of random sign. That mislabelling gave propagating layer modes the opposite
+    // companion sign from the half-space orders, so the interface S-matrix went
+    // singular when a layer mode matched a half-space order: NaN for an
+    // index-matched slab, Σ DE ~ 1e30 for wide-groove gratings with many orders.
+    for (int i = 0; i < n; ++i) {
+        const double tol = 1e-9 * std::abs(q(i));
+        const bool propagating = std::abs(q(i).real()) <= tol;
+        if (propagating ? q(i).imag() > 0 : q(i).real() < 0) q(i) = -q(i);
+    }
 
     LayerModes m;
     m.W = Wm;
@@ -133,6 +145,7 @@ Rcwa1DResult solve_rcwa_1d(const Material& incident,
     SMatrix global = identity_smatrix(n);
     MatrixXcd W_above = Wh, V_above = Vinc;  // start in the incident half-space
     for (const GratingLayer1D& layer : stack.layers) {
+        layer.validate_segments();
         LayerModes lm = compute_layer_modes(layer, Kx, M, wavelength_um, k0, pol);
         global = star(global, interface_smatrix(W_above, V_above, lm.W, lm.V));
         global = star(global, propagation_smatrix(lm.X));
@@ -160,6 +173,8 @@ Rcwa1DResult solve_rcwa_1d(const Material& incident,
         double det = std::norm(T(idx)) * (kzII(idx) / eps_sub).real() *
                      eps_inc.real() / kz_inc;
         out.orders.push_back(idx - M);
+        out.r_amp.push_back(R(idx));
+        out.t_amp.push_back(T(idx));
         out.de_r.push_back(der);
         out.de_t.push_back(det);
         total += der + det;

@@ -168,23 +168,36 @@ PYBIND11_MODULE(_celeris, m) {
         .def_readwrite("fill", &BinaryGrating1D::fill, "Ridge width as a fraction of the period, 0..1.")
         .def_readwrite("thickness_um", &BinaryGrating1D::thickness_um, "Layer thickness along z (microns).");
 
+    py::class_<Segment1D>(m, "Segment1D",
+        "One ridge segment of a multi-segment (supercell) 1D layer; center and "
+        "width are fractions of the period, which spans [-0.5, 0.5).")
+        .def(py::init([](double center, double width) { return Segment1D{center, width}; }),
+             py::arg("center"), py::arg("width"),
+             "Segment center and width as fractions of the period.")
+        .def_readwrite("center", &Segment1D::center, "Segment center (fraction of the period).")
+        .def_readwrite("width", &Segment1D::width, "Segment width (fraction of the period).");
+
     py::class_<GratingLayer1D>(m, "GratingLayer1D",
         "One layer of a 1D multilayer stack (shares the stack's period).")
         .def(py::init([](Material ridge, Material groove, double fill,
-                         double thickness_um) {
+                         double thickness_um, std::vector<Segment1D> segments) {
                  return GratingLayer1D{std::move(ridge), std::move(groove), fill,
-                                       thickness_um};
+                                       thickness_um, std::move(segments)};
              }),
              py::arg("ridge"), py::arg("groove"), py::arg("fill"),
-             py::arg("thickness_um"),
+             py::arg("thickness_um"), py::arg("segments") = std::vector<Segment1D>{},
              "Ridge and groove materials, ridge fill fraction and thickness "
-             "(microns). The period comes from the stack.")
+             "(microns). The period comes from the stack. Optional `segments` "
+             "(list of Segment1D) replace the single centered ridge: ridge "
+             "material over each segment, groove elsewhere (a supercell).")
         .def_static("homogeneous", &GratingLayer1D::homogeneous, py::arg("material"),
                     py::arg("thickness_um"), "A uniform (unpatterned) layer.")
         .def_readwrite("ridge", &GratingLayer1D::ridge, "Ridge (high-index) material.")
         .def_readwrite("groove", &GratingLayer1D::groove, "Material filling the rest of the period.")
         .def_readwrite("fill", &GratingLayer1D::fill, "Ridge width as a fraction of the period, 0..1.")
-        .def_readwrite("thickness_um", &GratingLayer1D::thickness_um, "Layer thickness (microns).");
+        .def_readwrite("thickness_um", &GratingLayer1D::thickness_um, "Layer thickness (microns).")
+        .def_readwrite("segments", &GratingLayer1D::segments,
+                       "Ridge segments (list of Segment1D); empty = one centered ridge of width fill.");
 
     py::class_<Rcwa1DStack>(m, "Rcwa1DStack",
         "A 1D multilayer stack: a shared period and an ordered list of layers "
@@ -202,7 +215,12 @@ PYBIND11_MODULE(_celeris, m) {
         .def_readonly("orders", &Rcwa1DResult::orders, "Diffraction order index m of each entry in de_r and de_t.")
         .def_readonly("de_r", &Rcwa1DResult::de_r, "reflected DE per order")
         .def_readonly("de_t", &Rcwa1DResult::de_t, "transmitted DE per order")
-        .def_readonly("sum_de", &Rcwa1DResult::sum_de, "R+T (==1 if lossless)");
+        .def_readonly("sum_de", &Rcwa1DResult::sum_de, "R+T (==1 if lossless)")
+        .def_readonly("r_amp", &Rcwa1DResult::r_amp,
+                      "Complex reflected amplitude per order (E_y for TE, H_y for TM).")
+        .def_readonly("t_amp", &Rcwa1DResult::t_amp,
+                      "Complex transmitted amplitude per order (E_y for TE, H_y for TM), "
+                      "referenced at the bottom interface.");
 
     m.def("solve_rcwa_1d",
           py::overload_cast<const Material&, const BinaryGrating1D&, const Material&,
