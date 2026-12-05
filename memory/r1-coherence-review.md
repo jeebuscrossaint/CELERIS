@@ -80,4 +80,4 @@ them."**
   the Bloch-mode group index peaks above the bulk group index (waveguide dispersion). Our model captures
   this (TiO₂ prop H1.0: model 6.79, ceiling 6.17, measured 7.05).
 - Same weak spot as before: thin H (TiO₂ prop H0.4: 3.70 measured vs 2.71 model).
-**Claude's recommendation: G1 PASSES.** Author decision pending.
+**G1 PASSED** (Claude recommended; author "yes", 2026-12-05).
