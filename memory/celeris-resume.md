@@ -2,23 +2,32 @@
 
 **Last updated:** 2026-12-05. **HEAD:** run `git log --oneline -25`.
 
-## ▶ CURRENT STATE (2026-12-05) — read this first
-- **Plan:** R1 paper → **Applied Optics** first, then JOSS (PR #59 / #58 merged; CLAUDE.md + ROADMAP §R1-AO
-  updated). The JOSS 12-17 submission is OFF; the JOSS paper is ready and held until R1 is accepted.
-- **The full checklist lives in `ROADMAP.md` §R1-AO; the DATED plan with task IDs, acceptance tests and ✋ gates is
-  `memory/r1-ao-plan.md`** (submit ~2026-01-12). Do not duplicate them here.
-- **Key files:** `memory/ao-venue-research.md` (AO facts: verified vs UNVERIFIED),
-  `memory/r1-coherence-review.md` (Bloch-mode model: RMS 0.50 fs, R² 0.96, 36 libraries; revised
-  must-do list), `memory/r1-literature-check.md` (closest prior: Ren 2022 Eq. 1), **issue #57**
-  (pre-registered predictions + script sha256 hashes; do NOT edit the numbers).
-- **Model scripts** (local, gitignored): `research/r1/out/coherence-2026-12-04/`. Commit UNCHANGED to
-  `research/r1/model/` (the hashes must match #57).
-- **MKL:** `export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib` before using `~/.venvs/celeris/bin/python`.
-- **NEXT SESSION (12-06, exact):** R1.1 + R1.2 from `memory/r1-ao-plan.md`: issue → branch → commit the model
-  scripts UNCHANGED to `research/r1/model/` (check sha256 vs #57) + `DEVIATIONS.md` → PR → merge → tag
-  `r1-prereg-v1`; then the Ren baseline → gate G1 for the author. Next day R1.3 (the 4 (P,w) libraries).
-- **Waiting on the author:** read the bot-blocked Optica pages in a browser (or connect the Chrome extension)
-  before the paper is written.
+## ▶ CURRENT STATE (2026-12-05 evening) — read this first
+- **SPRINT MODE** (author, 12-05): JOSS parked, cadence rule dropped (CLAUDE.md "Process rules"). Research
+  scripts/docs go straight to `main`; PRs only for C++ engine/bindings/CI. Paper honesty rules stay.
+- **COMPUTE ONLY WHEN THE AUTHOR SAYS GO** (or overnight). Do all code/analysis/writing without asking.
+- **The author writes all AO paper text** (Optica bans AI-generated text, confirmed on Optica's site). Claude
+  writes private practice drafts in `paper/ao-practice/` (excluded from git) + critiques the author's text.
+- Dated plan + gates: `memory/r1-ao-plan.md` (submit ~2027-01-12). Venue facts: `memory/ao-venue-research.md`
+  (W0 DONE: AI policy, text recycling, fees ≤10 pages, checklist, 2016 Driggers editorial). Novelty:
+  `memory/r1-literature-check.md` (Khalilian 2611.40198; Poulton 2023 read: group delay only as a future
+  direction — cite as the proposer).
+- **Done 12-05:** R1.1 (model scripts committed unchanged, hashes match #57, tag `r1-prereg-v1`, `DEVIATIONS.md`);
+  **G1** (`research/r1/model/g1_baselines.txt`: Bloch RMS 0.50 / MAPE 8 % vs Khalilian bulk-n_g 0.80 / 23 %,
+  Ren phase-n_eff 2.82 / 53 %; period signs 4/4 vs 0/4; Khalilian's "ceiling" broken by 14/36 — Claude
+  recommends PASS, author not yet explicit); R1.3 + R1.4 CODE (`sweep.py` configs `pw`, `shapes`, kinds
+  `holes`/`cross`; scorer `research/r1/model/test57.py`); R1.5 CODE (power efficiency, 0.45 rad cut, 2 µm D_S
+  grid). All smoke-tested at M=3 (seconds) — no real test library built yet.
+- **Compute queue (author starts):** `research/r1/overnight.sh night1` (~5–6 h: #57 tests pw + shapes → scorer →
+  their coverage → rerun of full/full-M10 into `out/rerun-2026-12/` for power numbers), then
+  `research/r1/overnight.sh night2` (~5 h: 2 µm-grid coverage). After night1: `test57.py` output = gate G2;
+  `sweep.py compare full rerun-2026-12/full` must show ~0 change.
+- **Next non-compute work:** R1.9 external validation vs published numbers (Driggers editorial demands it);
+  R1.6 1D supercell LPA check (C++, PR); R1.8 MKL RPATH (PR); W2 Optica template + practice Methods/Model.
+- Known pre-existing quirk: `coverage.py` PB picker check fails on the tiny `smoke` config (M=3) at D=25 — also
+  on the committed code before 12-05 edits; real configs pass. Not investigated.
+- **MKL:** `export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib` before `~/.venvs/celeris/bin/python`.
+- Author's Helium browser has Claude in Chrome: read bot-walled publisher pages through it.
 
 ## 2026-12-04 (later) — VENUE RETHINK: R1 paper to Applied Optics first (author agreed to A+B+C)
 - JOSS desk-reject data (joss-reviews issues, 2026-01..08): 62% rejected; CELERIS's profile (solo, no outside
