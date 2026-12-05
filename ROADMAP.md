@@ -1,6 +1,13 @@
 # CELERIS — Roadmap
 
-> ## ⚑ CURRENT VENUE DECISION (2026-10-19) — read `memory/celeris-resume.md` first
+> ## ⚑ CURRENT PLAN (2026-12-05): R1 → Applied Optics FIRST, then JOSS. See §R1-AO.
+> JOSS screening data for 2026-01..08 showed 62 % of submissions desk-rejected, and CELERIS's profile (solo, no
+> outside engagement, impact only from its own Zenodo report, Sep-2026 commit gap) matches the
+> rejected cases. So the R1 study goes to **Applied Optics** first (free route). JOSS follows, with that
+> peer-reviewed paper as its research-impact evidence. Evidence and reasoning: `memory/ao-venue-research.md`,
+> `memory/r1-coherence-review.md`, `memory/r1-literature-check.md`, issue #57 (pre-registration).
+>
+> ## (superseded) VENUE DECISION (2026-10-19)
 > The code paper now targets the **Journal of Open Source Software (JOSS)**. CPC was
 > dropped for the code paper: its novelty bar is a stretch for a solo first paper, while
 > JOSS reviews the *software* (scholarly effort, docs, tests, open development), which is
@@ -30,9 +37,9 @@ genuinely different papers. That's how the codebase becomes a factory.
 
 | # | Paper | Venue | Content (why it's distinct) | Author | Status |
 |---|-------|-------|------------------------------|--------|--------|
-| **P1** | **Code paper** | **JOSS** (+ arXiv long-form report) | "Here is CELERIS, the end-to-end pipeline." | **Solo** | Paper drafted; gated on §J (earliest 2026-12-17) |
+| **P1** | **Code paper** | **JOSS** (+ Zenodo long-form report) | "Here is CELERIS, the end-to-end pipeline." | **Solo** | Ready; **held until R1 is accepted** (§R1-AO) |
 | **P2** | **Method paper** | Optics Express / CPC | "A from-scratch **differentiable/adjoint** RCWA." | Solo / +advisor | **Contingent on the adjoint (§3) landing** |
-| **R1** | Results | Optics Express / Nanophotonics | A single-etch achromat pushing the Chen-2018 group-delay limit | +advisor | Needs a new result |
+| **R1** | Results | **Applied Optics** | What limits the single-etch fraction of the achromatic bound: a zero-parameter Bloch-mode group-index model + pre-registered tests | **Solo** | **CURRENT PRIORITY** (§R1-AO) |
 | **R2** | Results | Optics Express / Optica | Wide-FOV doublet / aplanatic design | +advisor | Needs a new result |
 | **R3** | Results | Optics Express / ACS Photonics | An inverse-designed device (rides on the adjoint) | +advisor | Needs adjoint + result |
 
@@ -54,9 +61,62 @@ genuinely different papers. That's how the codebase becomes a factory.
 
 ## ⭐ Milestones
 
-**P1-SUBMITTABLE (JOSS)** = every box in §J ticked, on or after **2026-12-17**.
+**R1-SUBMITTABLE (Applied Optics)** = every box in §R1-AO ticked. Target: ~Feb 2027.
+
+**P1-SUBMITTABLE (JOSS)** = every box in §J ticked, AND R1 accepted (or at least under review) so
+research impact rests on a peer-reviewed use. (Earliest legal date 2026-12-17 is no longer the driver.)
 
 **P2-SUBMITTABLE** = §1 + the adjoint landing (§3d) + §3a–c. Contingent.
+
+---
+
+## R1-AO. The Applied Optics paper (CURRENT PRIORITY, set 2026-12-05; issue #58)
+
+**Claim:** in single-etch, non-resonant libraries the delay span is H·(n_g,peak − n_g,min)/c, the
+group-index contrast of the array's fundamental Bloch mode. A zero-parameter mode calculation predicts it
+within ~8 % (36 libraries so far); the lattice period sets the ceiling, and shape, minimum feature and
+substrate act only through it. Pre-registered predictions: **#57**. Closest prior work, which must be
+cited and tested against: Ren 2022 (Nat. Commun., κ ∝ H·Δn_eff), Buisine 2026, Yang 2026 (AO 65, 11585).
+
+### Code
+- [ ] Commit the model scripts UNCHANGED to `research/r1/model/` (sha256 in #57) + README.
+- [ ] Ren baseline: Bloch-mode PHASE-index span H·Δn_eff/c vs our group-index model (the deciding
+      novelty check; no new RCWA).
+- [ ] `sweep.py` config for the (P, w) test (period + min-feature overrides).
+- [ ] Hole libraries (pillar/background swap in `build_library_from_specs`) + cross shapes; `shapes` config.
+- [ ] Efficiency in power units (|t|², |a×|²) and a 0.45 rad fit-RMS cut row in reports.
+- [ ] Finer D_S grid in `coverage.py`.
+- [ ] Local-periodic-approximation check: 1D supercell RCWA (multi-segment 1D layer in C++, ~1–2 days).
+- [ ] (small) Linux RPATH to pip's MKL, so `import celeris` works without LD_LIBRARY_PATH.
+- Every new public API is documented (Doxygen / docstrings), as always.
+
+### Compute (MKL build, 22 cores, ~2.1–2.6× faster than before)
+- [ ] (P, w) test: 4 TiO₂ prop libraries at M = 10 (+ optional 1 PB) — pass/fail vs #57.
+- [ ] Shape test: holes-only, cross-only and union at P = 300, H = 1.0, + coverage — vs #57.
+- [ ] Power-efficiency + fine-D_S coverage reruns (~6 libraries).
+- [ ] One library matched to Buisine/Yang (GaN 600 nm on sapphire, holes).
+- [ ] Supercell LPA check (minutes) and M = 10 spot checks on new libraries.
+- Total: about one overnight run.
+
+### Paper
+- [ ] Before writing: repeat the targeted literature search (Optics Express, ACS Photonics,
+      Nanophotonics) — `memory/r1-literature-check.md`.
+- [ ] Before writing: read the bot-blocked Optica pages in a browser (submission checklist, suggested
+      reviewers, page limit/overlength fee, AI-disclosure placement, 2016 simulation editorial) —
+      `memory/ao-venue-research.md` "UNVERIFIED".
+- [ ] ≤ 10 pages, Optica template (`opticajnl`). The model is the spine; the tests are reported pass or
+      fail; a design chart (η vs P, w); comparison with Ren/Buisine/Yang; the LPA limitation; the
+      corrected dispersion attribution (Sec. 8 obs. 2 of the Zenodo report was wrong). All text
+      written fresh (no reuse from the Zenodo report).
+- [ ] Back matter: Funding, Disclosures, Data availability (repo + Zenodo DOIs), AI disclosure (Claude
+      Opus 5 then Opus 5.5 via Claude Code, with purposes; no invented switch date).
+- [ ] Cover letter: name the Zenodo report as our preprint, and state what is new.
+- [ ] Post to Optica Open and submit to AO the same day.
+- [ ] (honest housekeeping) Zenodo report v2 correcting Sec. 8 obs. 2.
+
+### Process
+- [ ] Steady cadence: one slice per session through issues + PRs (the R1 work supplies them).
+- [ ] After AO acceptance: update `paper/paper.md` research impact → submit JOSS (§J).
 
 ---
 

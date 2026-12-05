@@ -9,17 +9,15 @@ CELERIS = a from-scratch, GPU-ready **metalens/metasurface design tool via RCWA*
 Engine is C++23, validated. Scope stays in the lane: metalenses + RCWA. NOT general
 ray tracing, NOT FDTD.
 
-**Primary goal (current, changed 2026-10-19): publish the CELERIS code paper in the
-_Journal of Open Source Software_ (JOSS)**, solo (undergrad author), + an arXiv
-long-form report. CPC was dropped for the code paper (novelty bar too high for a solo
-first paper); SciPost bars solo undergrads. `paper/paper.md` is the JOSS paper;
-`paper/longform/` is the arXiv companion (ex-CPC manuscript), NOT a second journal paper.
-**Earliest JOSS submission: 2026-12-17** (repo public 2026-06-16 + >6 months). The real
-blockers are JOSS's desk-reject gates — sustained (not bursty) development, public
-issues/PRs, concrete research impact, API docs — tracked in `ROADMAP.md` §J. Commit real
-work steadily, through issues + PRs; **never fake or backdate history.** Later papers
-(method/adjoint, results) are follow-ons — **one paper per distinct content, never the
-same paper to multiple venues.**
+**Primary goal (current, changed 2026-12-05): publish the R1 study in _Applied Optics_ first, then
+the CELERIS code paper in JOSS.** Both papers are solo (undergrad author). JOSS screening data for 2026
+(62 % desk-rejected; CELERIS's solo, self-cited profile matches the rejected cases) moved JOSS behind a
+peer-reviewed use of CELERIS. The R1 paper: a zero-parameter Bloch-mode group-index model of the single-etch
+achromatic limit, with tests pre-registered in issue #57. Its checklist is `ROADMAP.md` §R1-AO; the venue
+facts are in `memory/ao-venue-research.md`. `paper/paper.md` is the JOSS paper (ready, held);
+`paper/longform/` is the Zenodo long-form report (10.5281/zenodo.24635652), NOT a second journal paper, and
+the AO paper must not reuse its text. Commit real work steadily, through issues + PRs; **never fake or
+backdate history.** **One paper per distinct content, never the same paper to multiple venues.**
 **Read `memory/celeris-resume.md` for the full handoff** (venue rationale, session-scratchpad
 warning, exact next steps). The Zemax/Lumerical *product* is the "PARKED" backlog in
 `ROADMAP.md`, not the driver. CELERIS is **Apache-2.0** (permissive; keeps commercial
