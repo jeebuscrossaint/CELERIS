@@ -1,0 +1,13 @@
+bulk n_g (LS over 470-670 nm): ours 2.849   Khalilian (ALD, at 570 nm) 2.79
+h/c = 2.001 fs
+
+P = 400 nm, fills 0.125-0.850 (165 atoms):
+  model n_g range 1.022 (ellipse 0.12x0.12) .. 3.353 (ellipse 0.53x0.53)
+  model delays at h = 600 nm: 2.05 .. 6.71 fs, span 4.67 fs
+  top-5 n_g atoms: 3.353 ellipse 0.53x0.53, 3.343 ellipse 0.55x0.55, 3.343 ellipse 0.50x0.50, 3.322 ellipse 0.57x0.57, 3.309 rect 0.47x0.47
+P = 300 nm, fills 0.167-0.792 (130 atoms):
+  model n_g range 1.035 (ellipse 0.17x0.17) .. 3.090 (ellipse 0.72x0.72)
+  model delays at h = 600 nm: 2.07 .. 6.18 fs, span 4.11 fs
+  top-5 n_g atoms: 3.090 ellipse 0.72x0.72, 3.088 ellipse 0.69x0.69, 3.083 ellipse 0.74x0.74, 3.075 ellipse 0.67x0.67, 3.070 ellipse 0.77x0.77
+
+Khalilian published (P = 400 nm): longest delays 6.083 / 6.12 / 6.29 fs (n_g 3.04 / 3.06 / 3.14); certified n_g 1.43-3.17; bulk ceiling 3.6 fs span

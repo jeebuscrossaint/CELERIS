@@ -81,3 +81,14 @@ them."**
   this (TiO₂ prop H1.0: model 6.79, ceiling 6.17, measured 7.05).
 - Same weak spot as before: thin H (TiO₂ prop H0.4: 3.70 measured vs 2.71 model).
 **G1 PASSED** (Claude recommended; author "yes", 2026-12-05).
+
+## R1.9 external check vs Khalilian (2026-12-05) — `research/r1/model/r19_external.txt` (exploratory)
+Model at THEIR geometry (TiO₂ h 600 nm, p 400 nm; our TiO₂ dispersion, bulk n_g 2.849 vs their ALD 2.79):
+peak Bloch n_g 3.35 (circle, fill 0.53) → longest delay 6.71 fs. Their published longest certified delays:
+6.083 / 6.12 / 6.29 fs (n_g 3.04–3.14; certified range up to 3.17). **Both exceed their bulk-n_g bound
+(2.0 fs × 2.79 = 5.58 fs)** — the effect our model predicts (Bloch n_g peaks above bulk). Upper end: model
+7 % above their value (material 2 % of that; their certification gates may drop the highest-n_g cells;
+p = 400 nm is not subwavelength on silica at 470 nm). Short ends are NOT comparable (their low end, n_g
+1.43–1.52, is set by PB-conversion/efficiency gates; the bare model goes to 1.02). Period trend agrees: model
+peak n_g 3.09 at p 300 vs 3.35 at p 400. Use in the paper as independent corroboration of the mechanism,
+with the 7 % stated. Still to do: Chen 2018 / Wang 2018 published group-delay ranges (need full texts).
