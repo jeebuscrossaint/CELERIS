@@ -99,3 +99,16 @@ not a sharp test. Chen's intro attributes metasurface chromaticity partly to "di
 periodic lattice" (Fig. S1) — the diffractive lattice of the lens, not a Bloch group-index model; cite, no
 threat. **Wang 2018 (GaN, Nat. Nanotechnol.):** closed access; nature.com returns 406 even in the author's
 browser → skipped. R1.9 = Khalilian (sharp) + Chen (consistency); DONE unless a reviewer asks for more.
+
+## R1.6 LPA check — first look (2026-12-05, NOT converged; `research/r1/lpa_check.py`)
+1D proxy (TiO₂ ridges in air on silica, P 300 nm, H 1.0 µm, fills 0.2–0.8). Extraction validated: identical-
+atom supercell == periodic to 3e-13. 1D TE ridges: delays 8.3–9.9 fs at all fills (span only ~1.5 fs; TE
+1D modes are strongly guided at any fill); TM: 4.2–11 fs with non-linear phase (fit RMS up to 0.7 rad).
+Pre-run (6 atoms, M 8): per-atom |τ_sc − τ_LPA| 0.3–0.9 fs RMS; span error −0.5 fs (TE), up to +2 fs (TM).
+**This is NOT small** vs the model's 0.5 fs RMS. Caveats: unconverged; 1D ridges (continuous walls, TM gap
+fields) likely couple more strongly than 2D pillars. Converged run in night1. If it holds, the paper must
+state the LPA uncertainty as comparable to the model error and frame spans as LPA library quantities
+(which is what every cited prior work also uses). A 2D supercell check would need multi-pillar 2D cells
+(not supported in CELERIS 2D; out of scope unless a reviewer insists).
+Also found + fixed (PR #61): 1D STACK solver propagating-mode branch bug (NaN for index-matched slab,
+ΣDE ~1e30 for wide-period many-order gratings). Never affected R1 (2D solver, separate code).

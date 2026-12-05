@@ -106,6 +106,16 @@ the APC waiver. 2027 is conditional. (Not relevant to AO.)
   published-library group delays (e.g. Chen 2018 GaN, Khalilian TiO₂ spans) → new task R1.9; (c) lead with
   the surprising results: the bulk-n_g "ceiling" is broken by 14/36 libraries; holes/crosses do not widen
   the span; the period, not the shape, sets it.
+- **Templates page (read 12-05):** since **3 Nov 2026** Optica uses a single **"Universal Template"** (Word
+  .docx/.dotx; LaTeX on Overleaf "universal-manuscript-template-for-optica-publishing-group-journals" or ZIP
+  `opg.optica.org/resources/author/templates/latex-universal-template.zip`). "Following the visual styling
+  is optional. Each manuscript will be formatted in a consistent way during production." The Length Check
+  template is now for Letters/Memoranda (OL, Optica) — AO uses the universal template; the fee page still
+  says to estimate AO length "with the appropriate manuscript template". BibTeX style `opticajnl.bst`.
+  LaTeX rules: ONE .tex file (no \\include), standard LaTeX, no custom macros, file-name case must match
+  \\includegraphics callouts, include nonstandard style files, upload as .zip/.tar/.tgz with files at the
+  root (subfolders OK, no nested archives). Prism compiles via Overleaf (free for submission). The older
+  `opticajnl` 2-column template notes above are SUPERSEDED.
 - Since 12-05 the author's own browser passes Optica's bot check; Claude may read Optica pages through Claude
   in Chrome (Helium) when needed. Never via headless automation.
 

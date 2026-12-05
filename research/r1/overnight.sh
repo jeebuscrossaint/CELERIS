@@ -39,6 +39,9 @@ if [ "$B" = night1 ]; then
   # settings; spans must reproduce out/full and out/full-M10 (checked by `compare`).
   step rerun-full        research/r1/sweep.py run --config full --out "$RERUN"      # ~2 h
   step rerun-fullM10     research/r1/sweep.py run --config full --M 10 --only "^prop-tio2" --out "$RERUN"  # ~1 h
+  # R1.6 local-periodic-approximation check (1D supercells; needs PR #61), M convergence.
+  step lpa-M12           research/r1/lpa_check.py --M 12 --json research/r1/out/lpa-M12.json   # ~1 min
+  step lpa-M16           research/r1/lpa_check.py --M 16 --json research/r1/out/lpa-M16.json   # ~3 min
 fi
 
 if [ "$B" = night2 ]; then
