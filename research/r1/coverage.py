@@ -43,7 +43,8 @@ import metric  # noqa: E402
 import sweep  # noqa: E402
 
 C = metric.C_UM_PER_FS
-DIAMETERS_UM = (4, 8, 12, 16, 20, 26.4, 32, 40)
+# 2 um steps (R1.5; was 4, 8, 12, 16, 20, 26.4, 32, 40), plus the Chen-2018 lens (26.4 um).
+DIAMETERS_UM = tuple(sorted(set(range(4, 49, 2)) | {26.4}))
 STREHL_CUT = 0.8  # Marechal criterion
 WEIGHTS = ((0.0, "standard"), (1.0, "achromat"))  # gd_weight of the picker
 
@@ -59,7 +60,7 @@ class Library:
         self.gd = np.array([x.group_delay_fs for x in a])
         self.mamp = np.array([x.mean_amplitude for x in a])
         n_band = len(lib.wavelengths_um)
-        if kind == "prop":
+        if kind != "pb":  # prop, holes, cross: the site field is the transmission
             self.U = np.array([[x.amplitude[j] * np.exp(1j * x.phase_rad[j])
                                 for j in range(n_band)] for x in a])
         else:
@@ -84,7 +85,7 @@ class Library:
         tgd = -sag / C + gd_ref
         dgd = (self.gd[None, :] - tgd[:, None]) * self.dw_half
         cost = gd_weight * dgd**2 + amp_weight * (1 - self.mamp[None, :])**2
-        if self.kind == "prop":
+        if self.kind != "pb":
             tphi = -self.k0 * sag + phi_off
             cost = cost + np.angle(np.exp(1j * (self.ph0[None, :] - tphi[:, None])))**2
         return np.argmin(cost, axis=1)
@@ -104,7 +105,7 @@ class Library:
         r, inside = self.sites(D)
         sag = np.sqrt(r * r + focal * focal) - focal
         req = (math.hypot(D / 2, focal) - focal) / C
-        phis = np.linspace(0, 2 * np.pi, n_phi, endpoint=False) if self.kind == "prop" else [0.0]
+        phis = np.linspace(0, 2 * np.pi, n_phi, endpoint=False) if self.kind != "pb" else [0.0]
         best = None
         for gref in np.linspace(self.gd_min, self.gd_max + req, n_gd):
             for po in phis:
@@ -121,7 +122,7 @@ def check_picker(cel, L: Library, lib, focal: float) -> None:
         sag = np.sqrt(r * r + focal * focal) - focal
         req = (math.hypot(D / 2, focal) - focal) / C
         gref = 0.5 * (L.gd_min + L.gd_max) + 0.5 * req
-        if L.kind == "prop":
+        if L.kind != "pb":
             d = cel.design_achromatic_metalens(lib, focal, D)
         else:
             d = cel.design_pb_achromatic_metalens(lib, focal, D)
@@ -131,13 +132,12 @@ def check_picker(cel, L: Library, lib, focal: float) -> None:
 
 def coverage(cel, cfg: dict, entry: tuple, n_fill=None) -> dict:
     """Build one library and return its Strehl-vs-diameter table and D_S."""
-    mat, sub, height, kind = entry
+    mat, sub, height, kind = entry[:4]
     lam_min, lam_max = cfg["band"]
     _, wc, _ = metric.band(lam_min, lam_max)
     lam_c = 2 * math.pi * C / wc
     pillar, substrate = cel.materials.by_name(mat), cel.materials.by_name(sub)
-    P = sweep.choose_period_um(substrate, lam_min, cfg["period_margin"])
-    fmin, fmax = sweep.fill_range(P, cfg["min_feature_um"], cfg["min_gap_um"])
+    P, fmin, fmax, _, _ = sweep.geometry(cel, cfg, entry)
     band = sweep.wavelengths(lam_min, lam_max, cfg["n_band"])
 
     t0 = time.time()
@@ -153,14 +153,21 @@ def coverage(cel, cfg: dict, entry: tuple, n_fill=None) -> dict:
                focal_um=F, strehl_cut=STREHL_CUT, n_atoms=len(lib.atoms), span_fs=span,
                d_lib_um=metric.achievable_diameter_um(span, F), designs={})
     for gdw, label in WEIGHTS:
-        rows, d_s = [], None
+        rows, d_s, d_s_contig, broken = [], None, None, False
         for D in DIAMETERS_UM:
             req, s = L.best_strehl(D, F, gdw)
             rows.append(dict(diameter_um=D, required_fs=req, strehl_min=float(s.min()),
                              strehl=[float(x) for x in s]))
             if s.min() >= STREHL_CUT:
-                d_s = D
-        out["designs"][label] = dict(gd_weight=gdw, d_s_um=d_s, rows=rows)
+                d_s = D  # largest passing diameter (the original definition)
+                if not broken:
+                    d_s_contig = D
+            else:
+                broken = True
+        # d_s_contig_um: largest D with every smaller grid D also passing (robust to a
+        # lucky pass above a failure on the finer grid).
+        out["designs"][label] = dict(gd_weight=gdw, d_s_um=d_s, d_s_contig_um=d_s_contig,
+                                     rows=rows)
     out["total_s"] = time.time() - t0
     return out
 
@@ -224,12 +231,14 @@ def cmd_report(args) -> int:
     if not files:
         print(f"no results in {out}")
         return 1
-    print(f"{'library':32s} {'span fs':>8s} {'D_lib um':>9s} {'D_S std':>8s} {'D_S achr':>9s}")
+    print(f"{'library':40s} {'span fs':>8s} {'D_lib um':>9s} {'D_S std':>8s} {'D_S achr':>9s} "
+          f"{'contig':>7s}")
     for f in files:
         r = json.loads(f.read_text())
         d = r["designs"]
-        print(f"{f.stem:32s} {r['span_fs']:8.2f} {r['d_lib_um']:9.1f} "
-              f"{str(d['standard']['d_s_um']):>8s} {str(d['achromat']['d_s_um']):>9s}")
+        cg = d["achromat"].get("d_s_contig_um", "n/a")
+        print(f"{f.stem:40s} {r['span_fs']:8.2f} {r['d_lib_um']:9.1f} "
+              f"{str(d['standard']['d_s_um']):>8s} {str(d['achromat']['d_s_um']):>9s} {str(cg):>7s}")
     return 0
 
 
@@ -246,7 +255,7 @@ def main() -> int:
     p.add_argument("material")
     p.add_argument("substrate")
     p.add_argument("height_um", type=float)
-    p.add_argument("--kind", default="prop", choices=("prop", "pb"))
+    p.add_argument("--kind", default="prop", choices=("prop", "pb", "holes", "cross"))
     p.add_argument("--n-fill", type=int, default=None,
                    help="override the config's fill samples (sampling-density control)")
     p.set_defaults(fn=cmd_one)

@@ -46,6 +46,18 @@ FOCAL_UM = 13.2 / math.tan(math.asin(0.20))
 # amplitude is mean |a_cross|; for propagation-phase atoms it is mean |t|.
 THRESHOLDS = (0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90)
 
+# Linear-phase cut: an atom whose unwrapped phase deviates from its linear fit in omega
+# by more than ~0.45 rad RMS cannot act as a pure delay element by itself (Marechal:
+# S >= 0.8 needs ~0.45 rad RMS wavefront error). Reported as an extra span column.
+RMS_CUT_RAD = 0.45
+
+
+def band_power(kind: str, a) -> list[float]:
+    """Per-band-sample power efficiency of one atom: |t|^2 (prop/holes/cross) or |a_cross|^2 (pb)."""
+    if kind == "pb":
+        return [abs(complex(c)) ** 2 for c in a.cross]
+    return [x * x for x in a.amplitude]
+
 # Configs. Fabrication limits are ASSUMED round numbers, not taken from a process;
 # they are recorded in every output file and can be changed per config.
 CONFIGS = {
@@ -176,13 +188,24 @@ def atom_key(kind: str, a) -> tuple:
     return (round(a.fill_x, 9), round(a.fill_y, 9))
 
 
-def span_curve(gd: list[float], amp: list[float]) -> list[dict]:
-    """Delay span among atoms with amplitude >= each threshold (None if < 2 atoms)."""
+def span_curve(gd: list[float], amp: list[float], rms=None, square=False) -> list[dict]:
+    """Delay span among atoms with amplitude >= each threshold (None if < 2 atoms).
+
+    rms: per-atom phase-fit RMS (rad); if given, each row also has span_rms_cut_fs, the span
+    of the atoms that also pass RMS_CUT_RAD. square: compare `amp` against threshold^2
+    (use with per-atom mean power, so row t means power >= t^2).
+    """
     out = []
     for t in THRESHOLDS:
-        sel = [g for g, a in zip(gd, amp) if a >= t]
-        out.append(dict(threshold=t, n_atoms=len(sel),
-                        span_fs=(max(sel) - min(sel)) if len(sel) >= 2 else None))
+        tt = t * t if square else t
+        sel = [g for g, a in zip(gd, amp) if a >= tt]
+        row = dict(threshold=tt, n_atoms=len(sel),
+                   span_fs=(max(sel) - min(sel)) if len(sel) >= 2 else None)
+        if rms is not None:
+            cut = [g for g, a, r in zip(gd, amp, rms) if a >= tt and r <= RMS_CUT_RAD]
+            row.update(n_atoms_rms_cut=len(cut),
+                       span_rms_cut_fs=(max(cut) - min(cut)) if len(cut) >= 2 else None)
+        out.append(row)
     return out
 
 
@@ -222,7 +245,11 @@ def run_library(cel, cfg: dict, entry: tuple, converge: bool) -> dict:
     lib, amp = build(cel, kind, pillar, substrate, period, band, lam_c, fmin, fmax,
                      cfg["n_fill"], height, cfg["M"])
     gd = [a.group_delay_fs for a in lib.atoms]
-    curve = span_curve(gd, amp)
+    rms = [a.phase_fit_rms_rad for a in lib.atoms]
+    pw = [band_power(kind, a) for a in lib.atoms]
+    mpow = [sum(p) / len(p) for p in pw]
+    curve = span_curve(gd, amp, rms)
+    curve_power = span_curve(gd, mpow, rms, square=True)
     t_build = time.time() - t0
 
     conv = None
@@ -243,7 +270,7 @@ def run_library(cel, cfg: dict, entry: tuple, converge: bool) -> dict:
                                     else c2["span_fs"] - c1["span_fs"]
                                     for c1, c2 in zip(curve, curve2)])
 
-    for c in curve:
+    for c in curve + curve_power:
         s = c["span_fs"]
         if s is None:
             continue
@@ -261,10 +288,12 @@ def run_library(cel, cfg: dict, entry: tuple, converge: bool) -> dict:
         delay_line_fs=metric.delay_line_fs(height, n_max, 1.0),
         tucker_bound_fs=metric.tucker_bound_fs(height, n_max, 1.0, lam_min, lam_max),
         n_atoms=len(lib.atoms), refined_samples=sum(a.n_refined_samples for a in lib.atoms),
-        atoms=[dict(gd_fs=a.group_delay_fs, amp=m, fill_x=a.fill_x, fill_y=a.fill_y,
+        atoms=[dict(gd_fs=a.group_delay_fs, amp=m, power=mp, power_band=p,
+                    fill_x=a.fill_x, fill_y=a.fill_y,
+                    shape=str(getattr(a, "shape", "pb")).split(".")[-1],
                     fit_rms_rad=a.phase_fit_rms_rad, n_refined=a.n_refined_samples)
-               for a, m in zip(lib.atoms, amp)],
-        curve=curve, convergence=conv, build_s=t_build, total_s=time.time() - t0,
+               for a, m, mp, p in zip(lib.atoms, amp, mpow, pw)],
+        curve=curve, curve_power=curve_power, convergence=conv, build_s=t_build, total_s=time.time() - t0,
     )
 
 
@@ -322,24 +351,38 @@ def cmd_run(args) -> int:
 
 def cmd_report(args) -> int:
     _, out = config_of(args)
-    rows = [json.loads(p.read_text()) for p in sorted(out.glob("*.json"))]
-    if not rows:
+    files = sorted(out.glob("*.json"))
+    if not files:
         print(f"no results in {out}")
         return 1
-    print(f"{'library':32s} {'P nm':>5s} {'atoms':>5s} {'thr':>4s} {'span fs':>8s} "
-          f"{'eta_DL':>7s} {'eta_PM':>7s} {'D_lib um':>8s} {'dspan(2N-1)':>11s}")
-    for r in rows:
-        name = key_of((r["material"], r["substrate"], r["height_um"], r["kind"]))
+    print(f"{'library':40s} {'P nm':>5s} {'atoms':>5s} {'thr':>4s} {'span fs':>8s} "
+          f"{'eta_DL':>7s} {'eta_PM':>7s} {'D_lib um':>8s} {'dspan(2N-1)':>11s} "
+          f"{'rms<=' + str(RMS_CUT_RAD):>9s}")
+    print("  (thr = mean |t| or |a_cross|; rms column = span of the same atoms with phase-fit "
+          f"RMS <= {RMS_CUT_RAD} rad)")
+    for f in files:
+        r = json.loads(f.read_text())
         conv = r["convergence"]
         for i, c in enumerate(r["curve"]):
             if c["span_fs"] is None:
                 continue
             ds = conv["span_change_fs"][i] if conv else None
+            cut = [a["gd_fs"] for a in r["atoms"]
+                   if a["amp"] >= c["threshold"] and a["fit_rms_rad"] <= RMS_CUT_RAD]
+            sc = f"{max(cut) - min(cut):.2f}" if len(cut) >= 2 else "-"
             flag = "  <-- eta_PM > 1: investigate" if c.get("eta_pm", 0) > 1 else ""
-            print(f"{name if i == 0 else '':32s} {r['period_um']*1000:5.0f} {c['n_atoms']:5d} "
+            print(f"{f.stem if i == 0 else '':40s} {r['period_um']*1000:5.0f} {c['n_atoms']:5d} "
                   f"{c['threshold']:4.2f} {c['span_fs']:8.2f} {c['eta_dl']:7.3f} "
                   f"{c['eta_pm']:7.3f} {c['d_lib_um']:8.1f} "
-                  f"{'' if ds is None else f'{ds:+.2f}':>11s}{flag}")
+                  f"{'' if ds is None else f'{ds:+.2f}':>11s} {sc:>9s}{flag}")
+        if "curve_power" in r:
+            print(f"{'':40s} power efficiency (mean |t|^2 or |a_cross|^2) >= thr:")
+            for c in r["curve_power"]:
+                if c["span_fs"] is not None:
+                    sc = c.get("span_rms_cut_fs")
+                    print(f"{'':40s} {'':5s} {c['n_atoms']:5d} {c['threshold']:4.2f} "
+                          f"{c['span_fs']:8.2f} {c['eta_dl']:7.3f} {c['eta_pm']:7.3f} "
+                          f"{c['d_lib_um']:8.1f} {'':11s} {'-' if sc is None else f'{sc:.2f}':>9s}")
     return 0
 
 
