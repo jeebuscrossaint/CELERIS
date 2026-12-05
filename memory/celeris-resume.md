@@ -1,12 +1,29 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-12-04. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-05. **HEAD:** run `git log --oneline -25`.
+
+## ▶ CURRENT STATE (2026-12-05) — read this first
+- **Plan:** R1 paper → **Applied Optics** first, then JOSS (PR #59 / #58 merged; CLAUDE.md + ROADMAP §R1-AO
+  updated). The JOSS 12-17 submission is OFF; the JOSS paper is ready and held until R1 is accepted.
+- **The full checklist lives in `ROADMAP.md` §R1-AO** (code / compute / paper / process). Do not duplicate it here.
+- **Key files:** `memory/ao-venue-research.md` (AO facts: verified vs UNVERIFIED),
+  `memory/r1-coherence-review.md` (Bloch-mode model: RMS 0.50 fs, R² 0.96, 36 libraries; revised
+  must-do list), `memory/r1-literature-check.md` (closest prior: Ren 2022 Eq. 1), **issue #57**
+  (pre-registered predictions + script sha256 hashes; do NOT edit the numbers).
+- **Model scripts** (local, gitignored): `research/r1/out/coherence-2026-12-04/`. Commit UNCHANGED to
+  `research/r1/model/` (the hashes must match #57).
+- **MKL:** `export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib` before using `~/.venvs/celeris/bin/python`.
+- **NEXT SESSION (exact):** open an issue → commit the model scripts unchanged + add the Ren baseline (Bloch-mode
+  phase-index span vs our group-index span on the 36 libraries). This decides how big the novelty is.
+  Then the (P, w) test config + 4 TiO₂ prop libraries at M = 10 → pass/fail vs #57.
+- **Waiting on the author:** read the bot-blocked Optica pages in a browser (or connect the Chrome extension)
+  before the paper is written.
 
 ## 2026-12-04 (later) — VENUE RETHINK: R1 paper to Applied Optics first (author agreed to A+B+C)
 - JOSS desk-reject data (joss-reviews issues, 2026-01..08): 62% rejected; CELERIS's profile (solo, no outside
   engagement, AI-heavy, impact = own Zenodo report, Sep-2026 commit gap) matches rejected cases (#11620, #11479).
   Recommended: publish R1 in Applied Optics first (free route; voluntary page charges), then JOSS with a
-  peer-reviewed use. **Author has NOT yet said whether the 12-17 JOSS submission is off.** Ask.
+  peer-reviewed use. (Author agreed 12-04: AO first; JOSS 12-17 is off.)
 - New prior art: Yang, Appl. Opt. 65, 11585 (2026-11-06), solo, single-etch GaN achromat via ΔOPL;
   must be cited.
 - R1 extensions agreed (A+B+C): A = more shape families (holes, ring, cross); B = period/fill-range lever;
@@ -54,7 +71,7 @@
   pyproject classifiers 3.9–3.15. Local 3.9.25 venv: install/ex01/materials/docstrings/R1 smoke OK.
   Untracked generated files (celeris_arxiv.tar.gz, celeris_validation.txt, research/r1/compare-M10.txt)
   kept on disk, hidden via .git/info/exclude (local only, 12-04). Tree is clean.
-- **NEXT (12-05):** nightly CI job running all 7 examples (~23 min; schedule only). Then: audit item (5) cmd_reproduce.cpp:109 (12-09),
+- *(SUPERSEDED 12-05 by the Applied Optics plan above)* NEXT (12-05): nightly CI job running all 7 examples (~23 min; schedule only). Then: audit item (5) cmd_reproduce.cpp:109 (12-09),
   final JOSS PDF read (12-11), submission prep (12-14). Submit ≥ 12-17 (author).
   R1 journal paper: maybe spring/summer 2027 (do not raise before submission).
 
