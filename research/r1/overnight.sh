@@ -50,4 +50,5 @@ if [ "$B" = night2 ]; then
   step cov-fullM10       research/r1/coverage.py run --config full --M 10 --only "^prop-tio2" --out "$RERUN"  # ~1.5 h
   step cov-control       research/r1/coverage.py run --config control --out "$RERUN"         # ~20 min
 fi
+step manifest            research/r1/manifest.py   # index every output (sha256 + settings)
 echo "DONE $(date '+%F %T')" >> "$ST"
