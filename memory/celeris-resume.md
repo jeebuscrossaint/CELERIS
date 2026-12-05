@@ -5,7 +5,8 @@
 ## ▶ CURRENT STATE (2026-12-05) — read this first
 - **Plan:** R1 paper → **Applied Optics** first, then JOSS (PR #59 / #58 merged; CLAUDE.md + ROADMAP §R1-AO
   updated). The JOSS 12-17 submission is OFF; the JOSS paper is ready and held until R1 is accepted.
-- **The full checklist lives in `ROADMAP.md` §R1-AO** (code / compute / paper / process). Do not duplicate it here.
+- **The full checklist lives in `ROADMAP.md` §R1-AO; the DATED plan with task IDs, acceptance tests and ✋ gates is
+  `memory/r1-ao-plan.md`** (submit ~2026-01-12). Do not duplicate them here.
 - **Key files:** `memory/ao-venue-research.md` (AO facts: verified vs UNVERIFIED),
   `memory/r1-coherence-review.md` (Bloch-mode model: RMS 0.50 fs, R² 0.96, 36 libraries; revised
   must-do list), `memory/r1-literature-check.md` (closest prior: Ren 2022 Eq. 1), **issue #57**
@@ -13,9 +14,9 @@
 - **Model scripts** (local, gitignored): `research/r1/out/coherence-2026-12-04/`. Commit UNCHANGED to
   `research/r1/model/` (the hashes must match #57).
 - **MKL:** `export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib` before using `~/.venvs/celeris/bin/python`.
-- **NEXT SESSION (exact):** open an issue → commit the model scripts unchanged + add the Ren baseline (Bloch-mode
-  phase-index span vs our group-index span on the 36 libraries). This decides how big the novelty is.
-  Then the (P, w) test config + 4 TiO₂ prop libraries at M = 10 → pass/fail vs #57.
+- **NEXT SESSION (12-06, exact):** R1.1 + R1.2 from `memory/r1-ao-plan.md`: issue → branch → commit the model
+  scripts UNCHANGED to `research/r1/model/` (check sha256 vs #57) + `DEVIATIONS.md` → PR → merge → tag
+  `r1-prereg-v1`; then the Ren baseline → gate G1 for the author. Next day R1.3 (the 4 (P,w) libraries).
 - **Waiting on the author:** read the bot-blocked Optica pages in a browser (or connect the Chrome extension)
   before the paper is written.
 

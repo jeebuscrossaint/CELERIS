@@ -1,0 +1,57 @@
+# R1 → Applied Optics: dated master plan (set 2026-12-05)
+
+Target: **submit ~2026-01-12** (window Jan 5–15), the same day on Optica Open. Solo project. Claude does the
+code, runs, analysis and drafting; **the author decides at every ✋ gate** and must be able to defend every
+number before submission. Checklist mirror: `ROADMAP.md` §R1-AO. Pre-registration: issue **#57**.
+Regimen ideas adapted from `../Stardust` (DEVIATIONS log, prereg tag, task IDs with acceptance tests,
+gates, results manifest).
+
+Unit: **CS** = one Claude session (~2–4 h). Each code task = its own issue → branch → PR → CI green → merge,
+so the cadence stays steady and is never a burst.
+
+## Honesty rules (from 2026-12-06)
+- **`DEVIATIONS.md`** (repo root, created in R1.1): every change to the model, thresholds, filters, configs
+  or analysis made AFTER the #57 predictions is logged there: date, change, why, which results it affects.
+  Results that depend on such a change are labelled **exploratory** in the paper.
+- **Tag `r1-prereg-v1`** on the commit that adds the model scripts (their sha256 must match #57).
+- **Results manifest** `research/r1/RESULTS_MANIFEST.json`: for every output the paper quotes, record path,
+  sha256, config, M, git commit and date. The outputs are gitignored; the manifest is committed. The
+  outputs are archived on Zenodo with the paper (data availability).
+- Every prediction is reported pass or fail. Never edit the numbers in #57.
+
+## Code + compute (week of Dec 6–12)
+| ID | Date | Task | Acceptance test | Dep | Effort | Compute |
+|---|---|---|---|---|---|---|
+| R1.1 | 12-06 | Commit the model scripts UNCHANGED to `research/r1/model/` + README; add `DEVIATIONS.md`; tag `r1-prereg-v1` | `sha256sum` matches #57 exactly; tag pushed | — | 0.5 CS | — |
+| R1.2 | 12-06 | Ren baseline: Bloch-mode phase-index span H·Δn_eff/c vs our group-index model, on the 36 libraries (new script; the hashed ones stay untouched) | Table of RMS/R²/MAPE for both models → **✋ G1** | R1.1 | 0.5–1 CS | L (no RCWA) |
+| R1.3 | 12-07 | `sweep.py` `pw` config (period + min-feature overrides); run 4 TiO₂ prop libraries at M=10 | Each library pass/fail vs #57 [0.85, 1.05] → **✋ G2a** | R1.1 | 1 CS | ~1 h |
+| R1.4 | 12-08 | Hole libraries (pillar/background swap in `build_library_from_specs`) + cross; `shapes` config; run the shape test | Holes/cross/union vs #57; selftest passes; new APIs documented | R1.1 | 1–1.5 CS | ~1–2 h |
+| R1.5 | 12-09 | Efficiency in power units + 0.45 rad fit-RMS cut row in reports; finer D_S grid in `coverage.py` | Report shows both rows; the D_S grid resolves PB vs D_lib | — | 1 CS | ~1–2 h |
+| R1.6 | 12-10→11 | Local-periodic-approximation check: multi-segment 1D layer in C++ (1D supercell RCWA) + selftest case + Doxygen | Supercell vs LPA phase/delay agree to a stated tolerance (or the gap is quantified) | — | 2–3 CS | minutes |
+| R1.7 | 12-12 night | Overnight: coverage reruns, a library matched to Buisine/Yang (GaN 600 nm/sapphire, holes), M=10 spot checks; write the results manifest | Manifest committed → **✋ G3 results freeze** | R1.3–R1.6 | 0.5 CS | one night |
+| R1.8 | any | (small) Linux RPATH to pip MKL | `import celeris` works without LD_LIBRARY_PATH | — | 0.5 CS | — |
+
+## Writing (parallel from Dec 6, main block Dec 13 → Jan 10)
+| ID | Date | Task | Acceptance |
+|---|---|---|---|
+| W0 | by 12-20 | **Author:** read the bot-blocked Optica pages (checklist, suggested reviewers, page limit, AI-disclosure placement, 2016 editorial) → update `memory/ao-venue-research.md` | No UNVERIFIED item left that affects the manuscript |
+| W1 | by 12-20 | Repeat the targeted literature search (Optics Express, ACS Photonics, Nanophotonics) → `memory/r1-literature-check.md` | The novelty claim still stands, or it is reworded |
+| W2 | 12-06→12 | Optica template skeleton (`paper/ao/`), outline, Methods + Model sections (they don't depend on the new results) | Compiles; ≤ 10 pages projected |
+| W3 | 12-13→12-23 | Results: the 36-library fit, the Ren comparison, the #57 tests (pass/fail), shapes, the D_S/LPA check, the design chart (η vs P, w); all figures | Every number traceable to the manifest |
+| W4 | 12-27→01-05 | Intro, prior work (Ren, Buisine, Yang, Moreno, Shastri–Monticone, Chen), discussion, limitations, conclusions; back matter (Funding, Disclosures, Data availability, AI disclosure: Claude Opus 5 then Opus 5.5 via Claude Code, with purposes) | Full draft |
+| W5 | 01-06→01-10 | Polish; fresh-text check against the Zenodo report (no verbatim reuse); cover letter (Zenodo report = our preprint; what is new) | **✋ G4: the author reads it all and can defend every number** |
+| W6 | ~01-12 | Post to Optica Open + submit to AO through Prism, the same day | Submission confirmation saved |
+| W7 | optional | Zenodo report v2 correcting Sec. 8 obs. 2 (the dispersion attribution) | — |
+
+## Gates (the author decides)
+- **G1 (after R1.2):** does our group-index model clearly beat Ren's phase-index form? If yes, the claim is
+  "quantitative and predictive". If not, reframe around the period lever + validation (thinner, still
+  publishable).
+- **G2 (after R1.3/R1.4):** did the pre-registered predictions pass? If they mostly fail, the model is not
+  predictive. Stop and rethink before writing results.
+- **G3 (after R1.7):** freeze the results. What is in, what is cut. Anything run later goes in DEVIATIONS.
+- **G4 (after W5):** submit or not.
+
+## After submission
+AO median received → accepted is 76 d (Crossref, n=114), so expect a decision ~late March to April. Then:
+update `paper/paper.md` research impact → JOSS (ROADMAP §J).
