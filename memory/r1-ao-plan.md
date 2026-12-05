@@ -8,8 +8,9 @@ number before submission. Checklist mirror: `ROADMAP.md` §R1-AO. Pre-registrati
 Regimen ideas adapted from `../Stardust` (DEVIATIONS log, prereg tag, task IDs with acceptance tests,
 gates, results manifest).
 
-Unit: **CS** = one Claude session (~2–4 h). Each code task = its own issue → branch → PR → CI green → merge,
-so the cadence stays steady and is never a burst.
+Unit: **CS** = one Claude session (~2–4 h). **SPRINT MODE (2026-12-05):** do tasks back to back, several per
+session; research scripts go straight to `main`; only C++ engine/bindings/CI changes use a PR (for CI).
+Dates below are now upper bounds, not a cadence.
 
 ## Honesty rules (from 2026-12-06)
 - **`DEVIATIONS.md`** (repo root, created in R1.1): every change to the model, thresholds, filters, configs

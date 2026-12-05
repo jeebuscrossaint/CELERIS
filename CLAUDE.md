@@ -36,17 +36,17 @@ optionality).
 4. **Record**: commit on the branch → PR → CI green → merge (see JOSS process
    rules); update `memory/celeris-resume.md` (state + next), tick the box in `ROADMAP.md`.
 
-## JOSS process rules (EVERY session — these are the submission gates)
-JOSS desk-rejects on *process*, not just code (ROADMAP §J). Each session must leave
-the repo looking like a steadily maintained open project, because it is one.
-- **Steady development, never bursts.** One issue (or one coherent slice of one) per
-  session, a few focused commits. Do not dump a week of work into one day; if a task
-  is big, split it into PRs on different days. **Never backdate, fake, or pad commits**
-  (no empty/"activity" commits) — real work only.
-- **Everything goes through issues + PRs.** Start from a GitHub issue (open one if
-  none fits), work on a branch, open a PR whose body says `Closes #N`, wait for CI
-  green, then merge (`gh pr merge --merge --delete-branch`). No direct pushes to `main`
-  except handoff/memory updates. Label issues (`enhancement`, `bug`, `documentation`).
+## Process rules (SPRINT MODE since 2026-12-05, author decision)
+The field is moving fast (Khalilian arXiv 2611.40198 posted 2026-11-30), so R1 → Applied Optics is a
+**sprint**: speed over JOSS-style cadence. The old "steady development, never bursts / one issue per
+session" rule is **dropped**; JOSS is parked and its process optics no longer drive the work.
+- **Work fast, many tasks per session.** Research scripts, analysis, docs and memory may go straight to
+  `main`. Use a branch + PR only for changes to the C++ engine / bindings / CI, so CI runs before merge.
+- **Still never backdate, fake, or pad commits** — real work only.
+- **Paper honesty rules stay** (they are for AO, not JOSS): pre-registration #57 (never edit its numbers),
+  `DEVIATIONS.md`, tag `r1-prereg-v1`, results manifest, every prediction reported pass/fail.
+- **The author writes all AO paper text** (Optica bans AI-generated text). Claude's practice drafts live
+  only in `paper/ao-practice/` (local, never committed).
 - **API docs are part of "done".** Every public declaration in
   `src/celeris/**/*.hpp` gets a Doxygen `///` comment (`///<` for members); every
   pybind11 `m.def`/`py::class_` gets a docstring. `doxygen docs/Doxyfile` must stay
