@@ -57,7 +57,9 @@ Then: rescore, model-physics checks, rewrite practice paper, mock review #2.
   cross-check; near-unfabricable 18 nm walls).
 - AO 65(12) 4172 (2026, multifocal RGB PB metalens): DESK-REJECT, reject ~30 %, "bottom quartile" —
   yet published.
-- AO 65(18) 6224 (2026, mid-IR achromat, deep learning): [pending]
+- AO 65(18) 6224 (2026, LWIR reflective achromat, MLP+GA): DESK-REJECT, reject ~15 %, "bottom quartile"
+  (5-wavelength only, sub-diffraction spot claims, inconsistent numbers) — yet published.
 - Our practice paper (same rubric, referee 3): major revision ~40 %; all three referees 30–60 %.
-→ These mock referees are harsher than AO's real process; ~40–45 % from them ≈ the level of papers AO
+→ 3/3 published AO papers scored 15–45 % (two desk-rejected, two bottom-quartile). These mock referees
+  are much harsher than AO's real process; ~40–45 % from them ≈ the level of papers AO
   publishes. Our paper is at or above that bar already; the fixes in this file raise it.
