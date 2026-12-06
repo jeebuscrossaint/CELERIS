@@ -87,11 +87,26 @@ def fig1():
         ax.set_xlim(lim); ax.set_ylim(lim); ax.set_aspect("equal")
         ax.set_xlabel("RCWA library span (fs)")
     axs[0].set_ylabel("estimated span (fs)")
+    # Held-out: the #57 pre-registered tests (predictions from test57.py, the single source).
+    import test57 as T
+    held = []
+    for (P, w), (ps, _) in T.PW.items():
+        f = OUT / "pw" / f"prop-tio2-on-sio2-H1.00-P{P}-w{w}.json"
+        if f.exists():
+            held.append((json.loads(f.read_text())["curve"][0]["span_fs"], ps))
+    for fam, ps in T.SHAPES.items():
+        f = OUT / "shapes" / f"{fam}-tio2-on-sio2-H1.00-P300-w60.json"
+        if f.exists():
+            held.append((json.loads(f.read_text())["curve"][0]["span_fs"], ps))
+    for m_, p_ in held:
+        axs[0].scatter(m_, p_, marker="*", s=70, facecolor=INK, edgecolor="white", linewidth=0.6, zorder=4)
     hs = [plt.Line2D([], [], ls="", marker=MAT[m][2], color=MAT[m][1], label=MAT[m][0]) for m in MAT]
     hs += [plt.Line2D([], [], ls="", marker="o", color=INK2, label="propagation phase"),
            plt.Line2D([], [], ls="", marker="o", mfc="white", color=INK2, label="PB"),
-           plt.Line2D([], [], ls="", marker="o", mfc="white", mec=INK, label="substrate swap")]
-    fig.legend(handles=hs, loc="lower center", ncol=6, frameon=False, bbox_to_anchor=(0.5, -0.08))
+           plt.Line2D([], [], ls="", marker="o", mfc="white", mec=INK, label="substrate swap"),
+           plt.Line2D([], [], ls="", marker="*", ms=9, mfc=INK, mec="white", label="pre-registered test")]
+    fig.legend(handles=hs, loc="lower center", ncol=7, frameon=False, bbox_to_anchor=(0.5, -0.08),
+               columnspacing=1.0, handletextpad=0.3)
     save(fig, "fig1_estimates_vs_rcwa")
 
 
