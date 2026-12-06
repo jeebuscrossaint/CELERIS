@@ -34,7 +34,12 @@
   atoms; span misses = single extreme atoms (`model/per_atom.txt`). Design rule (`model/ceiling.txt`):
   substrate → max period → η (TiO₂ silica ≈0.50 vs sapphire 0.44). fig1 shows the held-out tests.
   **Author delegated all research calls to Claude (12-06)**; author writes text + must defend numbers (G4).
-- **Night 2 auto-starts 01:00 2026-12-07** (`research/r1/out/night2.nohup`; cancel: `pkill -f "sleep 37279"`).
+- **MOCK REVIEW #1 (3 Opus referees, 12-06): all MAJOR REVISION (~30–60 %).** Findings + actions:
+  `memory/r1-referee-review-1.md`. Round-2 pre-registration posted (#62, tag r1-prereg-v2). Practice paper:
+  `paper/ao-practice/practice-paper.tex` (local) — rewrite after nights 2–3.
+- **Night 2 auto-starts 01:00 2026-12-07** (REDEFINED: round-2 tests + all libraries at 13 band points);
+  **night 3 auto 01:00 2026-12-08** (D_S on the 13-point libraries). Cancel: pkill -f "overnight.sh night".
+- (old line follows) **Night 2 auto-starts 01:00 2026-12-07** (`research/r1/out/night2.nohup`; cancel: `pkill -f "sleep 37279"`).
   After it: fig5 (D_S), lpa-M12-cut, manifest → **G3 freeze** (Claude decides).
 - `paper/ao/`: skeleton + r1.bib + Optica universal template (author installed texlive-fontsextra/latexextra;
   still needs `texlive-plaingeneric` for binhex.tex). Practice drafts 00/01/03/04/09/10 in paper/ao-practice/.
