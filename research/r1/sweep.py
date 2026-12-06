@@ -126,6 +126,24 @@ CONFIGS = {
         min_gap_um=0.06, period_margin=0.95,
         libraries=[("tio2", "sio2", 1.0, k, 0.30, 0.06) for k in ("holes", "cross")],
     ),
+    # Round-2 pre-registered tests (model/predict2.py, tag r1-prereg-v2), split by Fourier
+    # order (TiO2 prop at M = 10 like every quoted TiO2 prop library; the rest at M = 6).
+    # Measured at 13 band points: run with --n-band 13.
+    "round2m10": dict(
+        band=(0.470, 0.670), n_band=7, M=10, n_fill=12, min_feature_um=0.06,
+        min_gap_um=0.06, period_margin=0.95,
+        libraries=[("tio2", "sio2", 1.0, "prop", 0.25, 0.06),     # R2-1
+                   ("tio2", "al2o3", 1.0, "prop", 0.25, 0.06),    # R2-2
+                   ("tio2", "sio2", 0.6, "prop", 0.30, 0.04)],    # R2-5
+    ),
+    "round2m6": dict(
+        band=(0.470, 0.670), n_band=7, M=6, n_fill=12, min_feature_um=0.06,
+        min_gap_um=0.06, period_margin=0.95,
+        libraries=[("si3n4", "sio2", 1.2, "prop", 0.25, 0.06),    # R2-3
+                   ("gan", "al2o3", 0.8, "prop", 0.20, 0.06),     # R2-4
+                   ("tio2", "sio2", 0.7, "pb", 0.30, 0.06),       # R2-6
+                   ("si3n4", "sio2", 1.3, "pb", 0.30, 0.06)],     # R2-7
+    ),
 }
 
 
@@ -312,6 +330,9 @@ def config_of(args) -> tuple[dict, Path]:
     if getattr(args, "M", None):
         cfg["M"] = args.M
         name = f"{args.config}-M{args.M}"
+    if getattr(args, "n_band", None):
+        cfg["n_band"] = args.n_band
+        name += f"-B{args.n_band}"
     return cfg, Path(args.out) / name
 
 
@@ -416,6 +437,8 @@ def main() -> int:
         p.add_argument("--out", default=str(HERE / "out"))
         p.add_argument("--M", type=int, default=None,
                        help="override the config's Fourier order (results go to <config>-M<M>)")
+        p.add_argument("--n-band", type=int, default=None,
+                       help="override the band samples (results go to <config>[-M<M>]-B<n>)")
         if name == "run":
             p.add_argument("--force", action="store_true", help="recompute existing results")
             p.add_argument("--only", default=None,

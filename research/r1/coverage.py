@@ -205,6 +205,9 @@ def config_of(args) -> tuple[dict, Path]:
     if args.M:
         cfg["M"] = args.M
         name += f"-M{args.M}"
+    if getattr(args, "n_band", None):
+        cfg["n_band"] = args.n_band
+        name += f"-B{args.n_band}"
     return cfg, Path(args.out) / name
 
 
@@ -264,6 +267,8 @@ def main() -> int:
     common.add_argument("--config", default="full", choices=sorted(sweep.CONFIGS))
     common.add_argument("--M", type=int, default=None,
                         help="override the config's Fourier order")
+    common.add_argument("--n-band", type=int, default=None,
+                        help="override the band samples (directory suffix -B<n>)")
     common.add_argument("--out", default=str(HERE / "out"))
 
     p = sub.add_parser("one", parents=[common], help="one library, printed")

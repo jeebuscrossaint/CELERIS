@@ -1,0 +1,11 @@
+Round-2 predictions (fully predictive Bloch estimator; pass: model/RCWA in [0.90, 1.10])
+id    material/substrate kind   H um  P nm  w nm   M  span fs   pass range (RCWA fs)
+R2-1  tio2/sio2        prop   1.00   250    60  10     5.89       5.36 -  6.55
+R2-2  tio2/al2o3       prop   1.00   250    60  10     5.89       5.36 -  6.55
+R2-3  si3n4/sio2       prop   1.20   250    60   6     3.70       3.36 -  4.11
+R2-4  gan/al2o3        prop   0.80   200    60   6     3.23       2.94 -  3.59
+R2-5  tio2/sio2        prop   0.60   300    40  10     4.14       3.76 -  4.60
+R2-6  tio2/sio2        pb     0.70   300    60   6     3.84       3.49 -  4.26
+R2-7  si3n4/sio2       pb     1.30   300    60   6     3.97       3.61 -  4.41
+Substrate test: RCWA spans of R2-1 (silica) and R2-2 (sapphire), same P = 250 nm, w = 60 nm,
+differ by <= 10 % of their mean (model: identical).
