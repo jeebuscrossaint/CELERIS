@@ -29,9 +29,16 @@
   Buisine-matched library dropped (reason in r1-ao-plan.md); figures (`research/r1/figures.py`: fig1–3 done
   from existing data, fig4 LPA after night1, fig5 D_S after night2); `pack_data.py` (Zenodo archive);
   PB picker tie fixed. Practice draft `paper/ao-practice/01-methods-model.tex` (local only).
-- **Remaining:** run night1 → `test57.py` = G2 (author decides) + `sweep.py compare full rerun-2026-12/full` ≈ 0 +
-  read lpa-M12/M16; night2 → fig5, G3 freeze. Then writing (author), W4 back matter, G4, submit.
-  Optica template: download `latex-universal-template.zip` (needs author OK) or use Overleaf.
+- **12-06: night 1 done (all exit 0). G2 PASSED 8/9** (holes fail 0.785; scorecard on #57); rerun reproduces
+  42 libraries to 1e-10 fs; LPA converged (1D: 0.3–0.9 fs per atom). Per-atom model RMS 0.32 fs on 127 test
+  atoms; span misses = single extreme atoms (`model/per_atom.txt`). Design rule (`model/ceiling.txt`):
+  substrate → max period → η (TiO₂ silica ≈0.50 vs sapphire 0.44). fig1 shows the held-out tests.
+  **Author delegated all research calls to Claude (12-06)**; author writes text + must defend numbers (G4).
+- **Night 2 auto-starts 01:00 2026-12-07** (`research/r1/out/night2.nohup`; cancel: `pkill -f "sleep 37279"`).
+  After it: fig5 (D_S), lpa-M12-cut, manifest → **G3 freeze** (Claude decides).
+- `paper/ao/`: skeleton + r1.bib + Optica universal template (author installed texlive-fontsextra/latexextra;
+  still needs `texlive-plaingeneric` for binhex.tex). Practice drafts 00/01/03/04/09/10 in paper/ao-practice/.
+- **Next:** after night 2 → G3; practice Discussion/Abstract; then hand the author the writing order.
 - PB picker "mismatch" on the `smoke` config was an exact tie (a PB rectangle and its transpose, same delay to
   3e-15); the check now accepts equal-cost picks (fixed 12-05).
 - **MKL:** `export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib` before `~/.venvs/celeris/bin/python`.
