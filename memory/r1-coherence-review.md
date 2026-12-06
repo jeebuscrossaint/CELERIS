@@ -112,3 +112,19 @@ state the LPA uncertainty as comparable to the model error and frame spans as LP
 (not supported in CELERIS 2D; out of scope unless a reviewer insists).
 Also found + fixed (PR #61): 1D STACK solver propagating-mode branch bug (NaN for index-matched slab,
 ΣDE ~1e30 for wide-period many-order gratings). Never affected R1 (2D solver, separate code).
+
+## NIGHT 1 RESULTS (2026-12-06, run 01:26–05:43 at e08dc44, all 12 steps exit 0)
+**G2 — #57 scorecard: 8/9 PASS.** B+C (TiO₂ prop, H 1.0, M 10), pred/meas in [0.85, 1.05]:
+P300 w40 6.90/6.86 = 1.006 PASS · P250 w50 6.07/7.01 = 0.866 PASS (near edge) · P300 w100 5.93/6.35 = 0.934
+PASS · P200 w60 4.48/4.41 = 1.016 PASS. Qual 1 (P200 smallest by >20 %): margin 30.5 % PASS. Qual 2 (period
+≫ min feature, ratio ≥ 2): 5.2 (model 2.4) PASS. Test A: holes 1.22/1.55 = 0.785 **FAIL** (model low by
+21 %); cross 4.88/5.62 = 0.868 PASS (near edge); union pillars 7.05 → all 7.18 (+0.12 ≤ 0.3) PASS.
+Pattern: the model UNDERpredicts the non-pillar shapes (holes −21 %, crosses −13 %) and P250 (−13 %); the
+pillar libraries at P300/P200 are within 1–7 %.
+**Reproducibility:** rerun of all 36 `full` + 6 `full-M10` libraries (MKL build, power fields added)
+reproduces every published span to ≤ 1e-10 fs.
+**LPA (1D TiO₂ ridges, 12 atoms, converged M12 = M16 to 0.003 fs):** TE (LPA span 1.71 fs): per-atom RMS
+0.30–0.47 fs, span −0.30…−0.57 fs. TM (span 6.98 fs): per-atom RMS 0.65–0.91 fs (one random order 2.09 fs
+from 2 non-linear-phase outliers), span −2.35…+1.13 fs; lens-like sorted order TM +0.40, TE −0.57 fs.
+Rerun with the 0.45 rad cut queued in night 2. Paper: state LPA as an uncertainty of ~0.3–0.9 fs per atom
+(1D proxy, likely pessimistic for 2D pillars).

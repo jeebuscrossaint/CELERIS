@@ -66,19 +66,21 @@ def run(args):
                n_band=args.n_band, M_cell=args.M, results={})
     for pname, pv in pol.items():
         # LPA: each atom in its own periodic grating.
-        lpa = []
+        lpa, lpa_rms = [], []
         for f in fills:
             t = [cel.solve_rcwa_1d(air, cel.Rcwa1DStack(P, [cel.GratingLayer1D(ridge, air, f, H)]),
                                    sub, l, 0.0, args.M, pv).t_amp[args.M] for l in lams]
-            lpa.append(delay_fs(lams, t)[0])
-        lpa = np.array(lpa)
+            tau, rms = delay_fs(lams, t)
+            lpa.append(tau); lpa_rms.append(rms)
+        lpa, lpa_rms = np.array(lpa), np.array(lpa_rms)
         arrangements = {"sorted": list(np.argsort(lpa)),
                         "alternating": [int(i) for pair in zip(np.argsort(lpa)[:N // 2],
                                                                 np.argsort(lpa)[::-1][:N // 2])
                                         for i in pair]}
         for k in range(args.n_random):
             arrangements[f"random{k}"] = list(rng.permutation(N))
-        res = {"lpa_fs": lpa.tolist(), "lpa_span_fs": float(lpa.max() - lpa.min())}
+        res = {"lpa_fs": lpa.tolist(), "lpa_fit_rms_rad": lpa_rms.tolist(),
+               "lpa_span_fs": float(lpa.max() - lpa.min())}
         L = N * P
         Ms = N * args.M
         m = np.arange(-Ms, Ms + 1)
@@ -93,15 +95,27 @@ def run(args):
                     xc = (-0.5 + (i + 0.5) / N) * L
                     # cell average of E(x) over [xc - P/2, xc + P/2]: the local zero order
                     fields[i, b] = np.sum(t * np.exp(2j * math.pi * m * xc / L) * np.sinc(m * P / L))
-            sc = np.zeros(N)
+            sc, sc_rms, sc_amin = np.zeros(N), np.zeros(N), np.zeros(N)
             for i, j in enumerate(perm):
-                sc[j] = delay_fs(lams, fields[i])[0]
+                sc[j], sc_rms[j] = delay_fs(lams, fields[i])
+                sc_amin[j] = float(np.abs(fields[i]).min())
             err = sc - lpa
+            # Linear-phase cut (same 0.45 rad as the library reports): an atom whose phase
+            # is not linear in omega, periodic OR in the supercell, is not a delay element.
+            ok = (sc_rms <= args.rms_cut) & (lpa_rms <= args.rms_cut)
+            cut = dict(n_atoms=int(ok.sum()))
+            if ok.sum() >= 2:
+                cut.update(rms_err_fs=float(np.sqrt(np.mean(err[ok] ** 2))),
+                           max_err_fs=float(np.abs(err[ok]).max()),
+                           span_fs=float(sc[ok].max() - sc[ok].min()),
+                           span_err_fs=float((sc[ok].max() - sc[ok].min()) - (lpa[ok].max() - lpa[ok].min())))
             res[name] = dict(order=[int(j) for j in perm], sc_fs=sc.tolist(),
+                             sc_fit_rms_rad=sc_rms.tolist(), sc_min_amp=sc_amin.tolist(),
                              rms_err_fs=float(np.sqrt(np.mean(err ** 2))),
                              max_err_fs=float(np.abs(err).max()),
                              span_fs=float(sc.max() - sc.min()),
-                             span_err_fs=float((sc.max() - sc.min()) - (lpa.max() - lpa.min())))
+                             span_err_fs=float((sc.max() - sc.min()) - (lpa.max() - lpa.min())),
+                             rms_cut=cut)
         out["results"][pname] = res
     return out
 
@@ -117,6 +131,8 @@ def main() -> int:
     ap.add_argument("--M", type=int, default=12, help="Fourier half-count per cell (supercell: N*M)")
     ap.add_argument("--n-random", type=int, default=5)
     ap.add_argument("--seed", type=int, default=20261205)
+    ap.add_argument("--rms-cut", type=float, default=0.45,
+                    help="linear-phase cut (rad) for the filtered error rows")
     ap.add_argument("--json", default=None, help="also write the full result here")
     ap.add_argument("--smoke", action="store_true", help="tiny settings: plumbing check in seconds")
     a = ap.parse_args()
@@ -130,8 +146,11 @@ def main() -> int:
         print(f"  {'arrangement':12s} {'RMS err fs':>10s} {'max err fs':>10s} {'span fs':>8s} {'span err':>9s}")
         for name, r in res.items():
             if isinstance(r, dict):
+                c = r["rms_cut"]
+                cs = (f"  | cut<= {a.rms_cut} rad: {c['n_atoms']:2d} atoms RMS {c['rms_err_fs']:.3f} "
+                      f"max {c['max_err_fs']:.3f} span err {c['span_err_fs']:+.3f}") if "rms_err_fs" in c else ""
                 print(f"  {name:12s} {r['rms_err_fs']:10.3f} {r['max_err_fs']:10.3f} "
-                      f"{r['span_fs']:8.3f} {r['span_err_fs']:+9.3f}")
+                      f"{r['span_fs']:8.3f} {r['span_err_fs']:+9.3f}{cs}")
     if a.json:
         Path(a.json).write_text(json.dumps(out, indent=1))
     return 0

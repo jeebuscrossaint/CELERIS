@@ -160,7 +160,8 @@ def fig3():
 
 def fig4():
     """LPA check (R1.6): supercell vs periodic delay per atom, TE and TM."""
-    src = next((OUT / f"lpa-M{m}.json" for m in (16, 12) if (OUT / f"lpa-M{m}.json").exists()), None)
+    src = next((OUT / n for n in ("lpa-M12-cut.json", "lpa-M16.json", "lpa-M12.json")
+                if (OUT / n).exists()), None)
     if src is None:
         print("fig4: no out/lpa-M16.json or lpa-M12.json yet (night1) -- skipped")
         return

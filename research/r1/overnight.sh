@@ -49,6 +49,8 @@ if [ "$B" = night2 ]; then
   step cov-full          research/r1/coverage.py run --config full --out "$RERUN"            # ~3 h
   step cov-fullM10       research/r1/coverage.py run --config full --M 10 --only "^prop-tio2" --out "$RERUN"  # ~1.5 h
   step cov-control       research/r1/coverage.py run --config control --out "$RERUN"         # ~20 min
+  # LPA check again with the 0.45 rad linear-phase cut reported (night1 run predates it)
+  step lpa-M12-cut       research/r1/lpa_check.py --M 12 --json research/r1/out/lpa-M12-cut.json  # ~1 min
 fi
 step figures             research/r1/figures.py    # regenerate every figure that has data
 step manifest            research/r1/manifest.py   # index every output (sha256 + settings)
