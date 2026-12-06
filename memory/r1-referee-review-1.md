@@ -43,3 +43,21 @@ referee ~60 %, editor/generalist ~40 % (would send out for review once [NIGHT 2]
 ## Schedule (revised 12-06)
 Night 2 (auto 01:00 12-07): round 2 + every library at 13 points. Night 3 (auto 01:00 12-08): D_S on them.
 Then: rescore, model-physics checks, rewrite practice paper, mock review #2.
+
+## Follow-ups done 12-06 (no compute)
+- `model/stats_r1.txt`: fully predictive estimator = headline: RMS 0.45 fs (95 % CI 0.32–0.58), R² 0.96,
+  R²(span/H) 0.84, MAPE 10 %; bulk − Bloch RMS 95 % CI [0.20, 0.51] fs (significant). Trivial
+  a(mat,kind)·H: 0.39 fs in-sample but misses the 4 period controls by 0.70–1.27 fs (model 0.17–0.66).
+- `model/fp_model.txt`: single-mode Fabry–Pérot does NOT fix thin H (0.63 → 0.62 fs) → drop the
+  "interface reflections" explanation; cause of thin-H miss unidentified.
+
+## Calibration (12-06): same editor/generalist rubric on published AO papers
+- Yang, AO 65(32) 11585 (2026, solo, simulation, single-etch achromat): major revision, ~45 %,
+  "above median, narrowly" (novelty: renamed group-delay criterion; no P–M bound cited; no RCWA/FEM
+  cross-check; near-unfabricable 18 nm walls).
+- AO 65(12) 4172 (2026, multifocal RGB PB metalens): DESK-REJECT, reject ~30 %, "bottom quartile" —
+  yet published.
+- AO 65(18) 6224 (2026, mid-IR achromat, deep learning): [pending]
+- Our practice paper (same rubric, referee 3): major revision ~40 %; all three referees 30–60 %.
+→ These mock referees are harsher than AO's real process; ~40–45 % from them ≈ the level of papers AO
+  publishes. Our paper is at or above that bar already; the fixes in this file raise it.
