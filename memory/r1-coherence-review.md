@@ -128,3 +128,16 @@ reproduces every published span to ≤ 1e-10 fs.
 from 2 non-linear-phase outliers), span −2.35…+1.13 fs; lens-like sorted order TM +0.40, TE −0.57 fs.
 Rerun with the 0.45 rad cut queued in night 2. Paper: state LPA as an uncertainty of ~0.3–0.9 fs per atom
 (1D proxy, likely pessimistic for 2D pillars).
+
+## Why holes failed (2026-12-06, exploratory; `research/r1/model/per_atom.txt`)
+Per-atom model error on all 127 night-1 test atoms (never used to build the model): **RMS 0.32 fs**, median
+|err| 0.10–0.26 fs per library, 90th pct 0.52 fs, max 1.26 fs. Holes alone: per-atom RMS 0.31 fs. Every span
+miss is ONE extreme atom: holes low end (rect hole f 0.582: RCWA 8.41 vs model 9.53, +1.12), P250 high end
+(ellipse f 0.745, −1.06), cross high end (f 0.655, −0.80). Hole spans are tiny (1.2–1.6 fs), so one 1-fs atom
+= 21 % span error. Mode-count check: outliers and normal atoms alike carry 2–4 modes with ≥2 % zero-order
+content (second-mode content up to 0.45–0.84 even in well-predicted atoms) → the outliers are NOT flagged by a
+simple multimode diagnostic; cause unidentified (likely multi-mode beating/FP at specific H). Paper framing:
+"the model predicts each atom's delay to ~0.3 fs RMS; a span, set by its two extreme atoms, inherits the
+occasional ~1 fs single-atom miss — which is why the small hole span fails the 0.85 bound".
+G2 decision (Claude, delegated by author 12-06): PASS overall (8/9), claim stays "predictive", hole failure
+reported. Scorecard posted on #57 (issuecomment-7463574840). Night 2 auto-starts 01:00 2026-12-07.

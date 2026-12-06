@@ -1,0 +1,7 @@
+prop-tio2-on-sio2-H1.00-P200-w60           n=24 per-atom RMS 0.12 fs, median |err| 0.10 fs, bias +0.10 | span ends: low ellipse 0.300 err +0.02, high rect 0.700 err +0.09
+prop-tio2-on-sio2-H1.00-P250-w50           n=24 per-atom RMS 0.30 fs, median |err| 0.12 fs, bias +0.01 | span ends: low ellipse 0.200 err +0.01, high ellipse 0.745 err -1.06
+prop-tio2-on-sio2-H1.00-P300-w100          n=23 per-atom RMS 0.43 fs, median |err| 0.26 fs, bias +0.27 | span ends: low ellipse 0.333 err +0.10, high rect 0.636 err -0.39
+prop-tio2-on-sio2-H1.00-P300-w40           n=23 per-atom RMS 0.31 fs, median |err| 0.10 fs, bias +0.13 | span ends: low ellipse 0.133 err +0.01, high rect 0.667 err -0.10
+holes-tio2-on-sio2-H1.00-P300-w60          n=22 per-atom RMS 0.31 fs, median |err| 0.16 fs, bias -0.05 | span ends: low hole-rect 0.582 err +1.12, high hole-rect 0.527 err -0.41
+cross-tio2-on-sio2-H1.00-P300-w60          n=11 per-atom RMS 0.39 fs, median |err| 0.15 fs, bias -0.04 | span ends: low cross 0.400 err +0.12, high cross 0.655 err -0.80
+all night-1 test atoms: n=127 RMS 0.32 fs, 90th pct |err| 0.52 fs, max |err| 1.26 fs
