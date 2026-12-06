@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # R1 overnight compute (sprint, from 2026-12-05). Start it ONLY when the author says go.
 #
-#   research/r1/overnight.sh night1   # G2: #57 tests + power-efficiency rerun   (~5-6 h)
-#   research/r1/overnight.sh night2   # finer D_S grid coverage reruns          (~5 h)
+#   research/r1/overnight.sh night1   # G2: #57 tests + power-efficiency rerun   (done 12-06)
+#   research/r1/overnight.sh night2   # round-2 tests (#62) + every library at 13 band points (~9 h)
+#   research/r1/overnight.sh night3   # D_S (2 um grid) on the 13-point libraries + LPA cut
 #
 # Each step runs even if an earlier one fails; research/r1/out/STATUS-<batch> records
 # start/end/exit of every step. Results resume on rerun (existing JSON is skipped).
@@ -12,7 +13,7 @@ cd /home/amarnath/Projects/CELERIS || exit 1
 export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib  # pip MKL (until R1.8 adds an RPATH)
 P=$HOME/.venvs/celeris/bin/python
 B=${1:-}
-case "$B" in night1|night2) ;; *) echo "usage: $0 night1|night2" >&2; exit 2 ;; esac
+case "$B" in night1|night2|night3) ;; *) echo "usage: $0 night1|night2|night3" >&2; exit 2 ;; esac
 ST=research/r1/out/STATUS-$B
 LOG=research/r1/out/logs-$B
 mkdir -p "$LOG"
@@ -45,11 +46,28 @@ if [ "$B" = night1 ]; then
 fi
 
 if [ "$B" = night2 ]; then
-  # Finer D_S grid (2 um steps). New directories; the coarse-grid results stay.
-  step cov-full          research/r1/coverage.py run --config full --out "$RERUN"            # ~3 h
-  step cov-fullM10       research/r1/coverage.py run --config full --M 10 --only "^prop-tio2" --out "$RERUN"  # ~1.5 h
-  step cov-control       research/r1/coverage.py run --config control --out "$RERUN"         # ~20 min
-  # LPA check again with the 0.45 rad linear-phase cut reported (night1 run predates it)
+  # Revised after the referee review (2026-12-06): converged band sampling. Every library at
+  # 13 band points (its built-in convergence check then solves 25). Most important first.
+  step round2-m10        research/r1/sweep.py run --config round2m10 --n-band 13   # ~50 min (#62)
+  step round2-m6         research/r1/sweep.py run --config round2m6 --n-band 13    # ~30 min (#62)
+  step score-round2      research/r1/model/test_round2.py
+  step pw-B13            research/r1/sweep.py run --config pw --n-band 13          # ~70 min
+  step shapes-B13        research/r1/sweep.py run --config shapes --n-band 13      # ~30 min
+  step control-B13       research/r1/sweep.py run --config control --n-band 13     # ~30 min
+  step fullM10-B13       research/r1/sweep.py run --config full --M 10 --only "^prop-tio2" --n-band 13  # ~2 h
+  step full-B13          research/r1/sweep.py run --config full --n-band 13        # ~4 h
+fi
+
+if [ "$B" = night3 ]; then
+  # Strehl-limited aperture on the converged (13-point) libraries, 2 um grid.
+  step cov-pw-B13        research/r1/coverage.py run --config pw --n-band 13
+  step cov-shapes-B13    research/r1/coverage.py run --config shapes --n-band 13
+  step cov-round2m10-B13 research/r1/coverage.py run --config round2m10 --n-band 13
+  step cov-round2m6-B13  research/r1/coverage.py run --config round2m6 --n-band 13
+  step cov-control-B13   research/r1/coverage.py run --config control --n-band 13
+  step cov-fullM10-B13   research/r1/coverage.py run --config full --M 10 --only "^prop-tio2" --n-band 13
+  step cov-full-B13      research/r1/coverage.py run --config full --n-band 13
+  # LPA check with the 0.45 rad linear-phase cut reported
   step lpa-M12-cut       research/r1/lpa_check.py --M 12 --json research/r1/out/lpa-M12-cut.json  # ~1 min
 fi
 step figures             research/r1/figures.py    # regenerate every figure that has data
