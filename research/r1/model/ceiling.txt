@@ -1,0 +1,7 @@
+model estimate of eta_PM at the largest substrate-allowed period (not a strict bound)
+material/substrate  P max  eta w40  eta w60 eta w100  best measured (prop, H>=0.8)
+tio2/sio2            300     0.510    0.502    0.439  0.545 (full-M10/prop-tio2-on-sio2-H1.20)
+si3n4/sio2           300     0.372    0.362    0.307  0.422 (full/prop-si3n4-on-sio2-H0.80)
+gan/al2o3            250     0.417    0.400    0.294  0.445 (full/prop-gan-on-al2o3-H1.00)
+tio2/al2o3           250     0.454    0.436    0.323  0.482 (control/prop-tio2-on-al2o3-H1.00)
+gan/sio2             300     0.470    0.462    0.404  0.493 (control/prop-gan-on-sio2-H1.00)
