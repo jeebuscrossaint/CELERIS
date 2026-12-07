@@ -1,6 +1,6 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-12-05. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-07. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
 - **SPRINT MODE** (author, 12-05): JOSS parked, cadence rule dropped (CLAUDE.md "Process rules"). Research
@@ -37,13 +37,20 @@
 - **MOCK REVIEW #1 (3 Opus referees, 12-06): all MAJOR REVISION (~30–60 %).** Findings + actions:
   `memory/r1-referee-review-1.md`. Round-2 pre-registration posted (#62, tag r1-prereg-v2). Practice paper:
   `paper/ao-practice/practice-paper.tex` (local) — rewrite after nights 2–3.
-- **Night 2 auto-starts 01:00 2026-12-07** (REDEFINED: round-2 tests + all libraries at 13 band points);
-  **night 3 auto 01:00 2026-12-08** (D_S on the 13-point libraries). Cancel: pkill -f "overnight.sh night".
-- (old line follows) **Night 2 auto-starts 01:00 2026-12-07** (`research/r1/out/night2.nohup`; cancel: `pkill -f "sleep 37279"`).
-  After it: fig5 (D_S), lpa-M12-cut, manifest → **G3 freeze** (Claude decides).
+- **NEVER clock-schedule compute** (12-07: an auto-started night 2 hit the author mid-use; killed). Night batches
+  run only when the author says go: `research/r1/overnight.sh night2b|night3` (see the script's header).
+- **12-07: night 2a done (all exit 0, 02:11–05:05).** ROUND 2 (#62): **6/7 pass + substrate test pass**
+  (silica 6.20 vs sapphire 6.33 fs, 2.1 %). R2-6 TiO₂ PB H0.7 FAIL 0.79: span set by resonant atoms (fit RMS
+  0.49/0.74 rad); 25-pt span identical → not aliasing. `model/test_round2.txt`, `model/conv_b13.txt`.
+  7-pt spans biased high (median 5.2 %, max 8.5 %); 13 vs 25 pt median 1.5 % (max 3.6 %, holes excluded).
+  #57 rescored at 13 pt: still 8/9, B+C ratios closer to 1 (1.02/0.92/1.01/1.03). Holes has NO stable span
+  (1.51 fs at 13 pt, 0.34 at 25): resonant atoms. Both pre-registered fails = resonant span-setting atoms.
+- **Next compute (author says go):** night 2b (~6 h: the 36 full + full-M10 TiO₂ prop libraries at 13 pt),
+  then night 3 (D_S coverage on all 13-pt libraries + lpa-M12-cut). Then G3 freeze (Claude decides).
 - `paper/ao/`: skeleton + r1.bib + Optica universal template (author installed texlive-fontsextra/latexextra;
   still needs `texlive-plaingeneric` for binhex.tex). Practice drafts 00/01/03/04/09/10 in paper/ao-practice/.
-- **Next:** after night 2 → G3; practice Discussion/Abstract; then hand the author the writing order.
+- **Next (no compute):** rewrite practice paper with round 2 + resonance-limit framing; missing citations;
+  text errors from review #1; then after nights 2b/3 → G3, mock review #2, hand the author the writing order.
 - PB picker "mismatch" on the `smoke` config was an exact tie (a PB rectangle and its transpose, same delay to
   3e-15); the check now accepts equal-cost picks (fixed 12-05).
 - **MKL:** `export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib` before `~/.venvs/celeris/bin/python`.

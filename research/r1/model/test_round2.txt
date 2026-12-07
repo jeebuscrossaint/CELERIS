@@ -1,0 +1,11 @@
+Round 2 (pre-registered, tag r1-prereg-v2): pass if model/RCWA in [0.90, 1.10]
+id    library                                pred  RCWA13  ratio result  RCWA25  cut.45
+R2-1  prop-tio2-on-sio2-H1.00-P250-w60       5.89    6.20  0.950   PASS    6.34    6.20
+R2-2  prop-tio2-on-al2o3-H1.00-P250-w60      5.89    6.33  0.930   PASS    6.17    6.33
+R2-3  prop-si3n4-on-sio2-H1.20-P250-w60      3.70    3.71  0.997   PASS    3.70    3.71
+R2-4  prop-gan-on-al2o3-H0.80-P200-w60       3.23    3.12  1.035   PASS    3.11    3.12
+R2-5  prop-tio2-on-sio2-H0.60-P300-w40       4.14    4.40  0.942   PASS    4.19    4.19
+R2-6  pb-tio2-on-sio2-H0.70-P300-w60         3.84    4.85  0.792   FAIL    4.86    4.11
+R2-7  pb-si3n4-on-sio2-H1.30-P300-w60        3.97    4.21  0.944   PASS    4.19    4.21
+span predictions: 6/7 pass (of 7 registered)
+substrate test (same P 250 nm): silica 6.20 fs, sapphire 6.33 fs, difference 2.1 % of mean -> PASS (<= 10 %)

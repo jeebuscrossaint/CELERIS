@@ -1,0 +1,31 @@
+Band-sampling convergence (span at amplitude threshold 0.30, fs)
+set          library                                         7pt   13pt   7vs13   25pt  13vs25 13pt cut.45
+pw-B13       prop-tio2-on-sio2-H1.00-P200-w60               4.41   4.37   +1.0%   4.34   -0.6%        4.37
+pw-B13       prop-tio2-on-sio2-H1.00-P250-w50               7.01   6.59   +6.4%   6.49   -1.6%        6.30
+pw-B13       prop-tio2-on-sio2-H1.00-P300-w100              6.35   5.88   +7.9%   5.89   +0.1%        5.73
+pw-B13       prop-tio2-on-sio2-H1.00-P300-w40               6.86   6.77   +1.4%   6.71   -0.8%        6.77
+shapes-B13   cross-tio2-on-sio2-H1.00-P300-w60              5.62   5.24   +7.4%   5.15   -1.7%        5.24
+shapes-B13   holes-tio2-on-sio2-H1.00-P300-w60              1.55   1.51   +3.1%   0.34  -77.7%        1.27
+control-B13  pb-gan-on-sio2-H1.00                           5.92   5.54   +6.8%   5.35   -3.6%        5.24
+control-B13  pb-tio2-on-al2o3-H1.00                         5.04   5.22   -3.3%   5.16   -1.1%        5.22
+control-B13  prop-gan-on-sio2-H1.00                         6.62   6.10   +8.5%   6.01   -1.5%        5.95
+control-B13  prop-tio2-on-al2o3-H1.00                       6.57   6.31   +4.1%   6.15   -2.5%        6.31
+|7pt - 13pt| / 13pt: median 5.2 %, max 8.5 % (10 libraries)
+|25pt - 13pt| / 13pt, holes excluded: median 1.5 %, max 3.6 % (9 libraries)
+holes: no stable span (its extreme atoms have phase-fit RMS 0.4-0.6 rad and move ~1 fs with sampling)
+
+#57 tests rescored with the 13-point pw and shapes builds (unchanged scorer test57.py):
+Test B+C (#57): period P and minimum feature w; TiO2 prop, H = 1.0 um, M = 10
+   P    w  pred fs  meas fs pred/meas pred etaPM meas etaPM  result
+ 300   40     6.90     6.77     1.020      0.510      0.496  PASS
+ 250   50     6.07     6.59     0.921      0.449      0.483  PASS
+ 300  100     5.93     5.88     1.008      0.439      0.432  PASS
+ 200   60     4.48     4.37     1.026      0.332      0.320  PASS
+quantitative: 4/4 pass (of 4 pre-registered)
+qualitative 1 (P = 200 smallest, >20 % below each other): min margin 25.8 % -> PASS
+qualitative 2 (period >> min feature): P300->P200 at w60 = 2.69 fs (P300 w60 from full-M10: 7.05); w40->w100 at P300 = 0.88 fs; ratio 3.0 (model 2.4) -> PASS (ratio >= 2)
+
+Test A (#57): shape families; TiO2 prop, P = 300 nm, w = 60 nm, H = 1.0 um, M = 10
+  holes  predicted  1.22 fs  measured  1.51 fs  pred/meas 0.809  FAIL
+  cross  predicted  4.88 fs  measured  5.24 fs  pred/meas 0.932  PASS
+  union  pillars-only  7.05 fs, pillars+holes+cross  7.05 fs, diff +0.00 fs (model: 6.79 both) -> PASS (|diff| <= 0.3)

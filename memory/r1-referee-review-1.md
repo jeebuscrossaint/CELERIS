@@ -41,7 +41,8 @@ referee ~60 %, editor/generalist ~40 % (would send out for review once [NIGHT 2]
    timings for the "minutes" claim (or drop it); pass window asymmetry stated.
 
 ## Schedule (revised 12-06)
-Night 2 (auto 01:00 12-07): round 2 + every library at 13 points. Night 3 (auto 01:00 12-08): D_S on them.
+Night 2a DONE 12-07 (round 2: 6/7 + substrate pass; R2-6 fail = resonant atoms; see celeris-resume.md).
+Night 2b (36 libraries at 13 pt) and night 3 (D_S) run only when the author says go (no clock scheduling).
 Then: rescore, model-physics checks, rewrite practice paper, mock review #2.
 
 ## Follow-ups done 12-06 (no compute)
