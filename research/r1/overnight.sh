@@ -2,7 +2,8 @@
 # R1 overnight compute (sprint, from 2026-12-05). Start it ONLY when the author says go.
 #
 #   research/r1/overnight.sh night1   # G2: #57 tests + power-efficiency rerun   (done 12-06)
-#   research/r1/overnight.sh night2   # round-2 tests (#62) + every library at 13 band points (~9 h)
+#   research/r1/overnight.sh night2a  # round-2 tests (#62) + test libraries at 13 band points (~3.5 h)
+#   research/r1/overnight.sh night2b  # the 42 published libraries at 13 band points (~6 h)
 #   research/r1/overnight.sh night3   # D_S (2 um grid) on the 13-point libraries + LPA cut
 #
 # Each step runs even if an earlier one fails; research/r1/out/STATUS-<batch> records
@@ -13,7 +14,7 @@ cd /home/amarnath/Projects/CELERIS || exit 1
 export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib  # pip MKL (until R1.8 adds an RPATH)
 P=$HOME/.venvs/celeris/bin/python
 B=${1:-}
-case "$B" in night1|night2|night3) ;; *) echo "usage: $0 night1|night2|night3" >&2; exit 2 ;; esac
+case "$B" in night1|night2a|night2b|night3) ;; *) echo "usage: $0 night1|night2a|night2b|night3" >&2; exit 2 ;; esac
 ST=research/r1/out/STATUS-$B
 LOG=research/r1/out/logs-$B
 mkdir -p "$LOG"
@@ -45,15 +46,18 @@ if [ "$B" = night1 ]; then
   step lpa-M16           research/r1/lpa_check.py --M 16 --json research/r1/out/lpa-M16.json   # ~3 min
 fi
 
-if [ "$B" = night2 ]; then
-  # Revised after the referee review (2026-12-06): converged band sampling. Every library at
-  # 13 band points (its built-in convergence check then solves 25). Most important first.
+if [ "$B" = night2a ]; then
+  # Part A (~3.5 h): round-2 pre-registered tests (#62) + the test libraries at 13 band points.
   step round2-m10        research/r1/sweep.py run --config round2m10 --n-band 13   # ~50 min (#62)
   step round2-m6         research/r1/sweep.py run --config round2m6 --n-band 13    # ~30 min (#62)
   step score-round2      research/r1/model/test_round2.py
   step pw-B13            research/r1/sweep.py run --config pw --n-band 13          # ~70 min
   step shapes-B13        research/r1/sweep.py run --config shapes --n-band 13      # ~30 min
   step control-B13       research/r1/sweep.py run --config control --n-band 13     # ~30 min
+fi
+
+if [ "$B" = night2b ]; then
+  # Part B (~6 h): the published libraries at 13 band points.
   step fullM10-B13       research/r1/sweep.py run --config full --M 10 --only "^prop-tio2" --n-band 13  # ~2 h
   step full-B13          research/r1/sweep.py run --config full --n-band 13        # ~4 h
 fi
