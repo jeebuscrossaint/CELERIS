@@ -1,6 +1,6 @@
 # R1 → Applied Optics: dated master plan (set 2026-12-05)
 
-Target: **submit ~2027-01-12** (window Jan 5–15), the same day on Optica Open. Solo project. Claude does the
+Target: **submit ~2026-12-22** (author compressed 12-07; was 2027-01-12). Plan: night 2b 12-07, night 3 12-08, G3 + mock review #2 12-09, author writes 12-10..20, G4 ~12-21, the same day on Optica Open. Solo project. Claude does the
 code, runs and analysis; **the AUTHOR WRITES ALL PAPER TEXT** (Optica forbids AI-generated text; see
 `memory/ao-venue-research.md` ⚠ 2026-12-05). Claude may outline, edit the author's text, check numbers and
 review. **The author decides at every ✋ gate** and must be able to defend every
@@ -59,7 +59,7 @@ Claude critique → author revision.
 | W3 | 12-13→12-23 | Claude: all figures/tables from scripts + number sheets. **Author** writes the Results text. Results: the 36-library fit, the Ren comparison, the #57 tests (pass/fail), shapes, the D_S/LPA check, the design chart (η vs P, w); all figures | Every number traceable to the manifest |
 | W4 | 12-27→01-05 | **Author writes**: Intro, prior work (Ren, Buisine, Yang, Moreno, Shastri–Monticone, Chen), discussion, limitations, conclusions; back matter (Funding, Disclosures, Data availability, AI disclosure per Optica 2025 policy: tool name, model, version, source, when and how; covers CELERIS + analysis/plot code written with Claude Code (Opus 5 then Opus 5.5); text edited only) | Full draft, every sentence author-written |
 | W5 | 01-06→01-10 | Polish; fresh-text check against the Zenodo report (no verbatim reuse); cover letter (Zenodo report = our preprint; what is new) | **✋ G4: the author reads it all and can defend every number** |
-| W6 | ~01-12 | Post to Optica Open + submit to AO through Prism, the same day | Submission confirmation saved |
+| W6 | ~12-22 | Post to Optica Open + submit to AO through Prism, the same day | Submission confirmation saved |
 | W7 | optional | Zenodo report v2 correcting Sec. 8 obs. 2 (the dispersion attribution) | — |
 
 ## Gates (the author decides)

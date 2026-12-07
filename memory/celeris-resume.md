@@ -8,7 +8,7 @@
 - **COMPUTE ONLY WHEN THE AUTHOR SAYS GO** (or overnight). Do all code/analysis/writing without asking.
 - **The author writes all AO paper text** (Optica bans AI-generated text, confirmed on Optica's site). Claude
   writes private practice drafts in `paper/ao-practice/` (excluded from git) + critiques the author's text.
-- Dated plan + gates: `memory/r1-ao-plan.md` (submit ~2027-01-12). Venue facts: `memory/ao-venue-research.md`
+- Dated plan + gates: `memory/r1-ao-plan.md` (submit ~2026-12-22, compressed 12-07). Venue facts: `memory/ao-venue-research.md`
   (W0 DONE: AI policy, text recycling, fees ≤10 pages, checklist, 2016 Driggers editorial). Novelty:
   `memory/r1-literature-check.md` (Khalilian 2611.40198; Poulton 2023 read: group delay only as a future
   direction — cite as the proposer).
