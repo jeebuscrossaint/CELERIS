@@ -1,0 +1,13 @@
+estimator                           RMS fs     R2 R2(span/H)   MAPE   bias  RMS 95% CI
+Bloch, fully predictive (headline)    0.34   0.98       0.91     8%  -0.15  [0.25, 0.42]
+Bloch, RCWA-kept atoms                0.38   0.98       0.90     6%  -0.25  [0.26, 0.48]
+bulk n_g [Khalilian]                  0.76   0.90       0.60    22%  +0.18  [0.61, 0.89]
+Bloch phase index [Ren]               2.71  -0.25      -1.89    52%  -2.36  [2.22, 3.17]
+phase delay line                      1.25   0.73       0.27    24%  -0.62  [0.88, 1.60]
+RMS(bulk) - RMS(Bloch fully predictive): 95% CI [0.28, 0.55] fs
+a(mat,kind)*H, 6 fitted params        0.33  (in-sample)
+Period controls (out of sample for a*H, which cannot see P): measured vs a*H vs Bloch-free
+  pb-gan/sio2 P300: RCWA 5.54  a*H 4.62  Bloch-free 5.30
+  pb-tio2/al2o3 P250: RCWA 5.22  a*H 6.17  Bloch-free 5.21
+  prop-gan/sio2 P300: RCWA 6.10  a*H 5.58  Bloch-free 6.17
+  prop-tio2/al2o3 P250: RCWA 6.31  a*H 7.20  Bloch-free 5.91

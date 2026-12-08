@@ -1,6 +1,6 @@
 {
- "written": "2026-12-07T21:15:27",
- "git_head_at_write": "ccf4f2b562da67ee1cf91b490c4f6a88ad9760d6",
+ "written": "2026-12-08T09:37:53",
+ "git_head_at_write": "0a6896de2e8ab108a27932e67696758c8b1f0849",
  "note": "Outputs are gitignored and archived on Zenodo with the paper; this file is the index. Overnight batch commits are in 'batches'.",
  "batches": {
   "STATUS": {
@@ -25,9 +25,14 @@
    "start": "START 2026-12-07 02:11:15  HEAD d2a48bb  dirty=0",
    "done": "DONE 2026-12-07 05:05:08",
    "failed_steps": []
+  },
+  "STATUS-night2b": {
+   "start": "START 2026-12-08 00:09:24  HEAD 0a6896d  dirty=0",
+   "done": "DONE 2026-12-08 05:15:27",
+   "failed_steps": []
   }
  },
- "n_files": 233,
+ "n_files": 281,
  "files": [
   {
    "path": "research/r1/model/analyze_M6.txt",
@@ -132,6 +137,12 @@
    "mtime": "2026-12-04T13:12:14"
   },
   {
+   "path": "research/r1/model/stats_b13.txt",
+   "sha256": "3a070c9e222c2ae5c8a0b2e48e7d4efaf7ced4293d4ed39c18b6dfb10df20e52",
+   "bytes": 979,
+   "mtime": "2026-12-08T09:37:52"
+  },
+  {
    "path": "research/r1/model/stats_r1.txt",
    "sha256": "eb0453bd0cb16ee562c3969dc1d0fd955947293c95019c54f67ff4d11bbbeaaf",
    "bytes": 979,
@@ -172,6 +183,12 @@
    "sha256": "1d0b401c8b13f866551a90d4b0e9f8bc846d9cdad954a5bc8b543ec686864384",
    "bytes": 588,
    "mtime": "2026-12-07T05:05:08"
+  },
+  {
+   "path": "research/r1/out/STATUS-night2b",
+   "sha256": "bc09da248fa6b14a5582e32a6ec0591b4d5b743687f42b0d226568f675c262b3",
+   "bytes": 428,
+   "mtime": "2026-12-08T05:15:27"
   },
   {
    "path": "research/r1/out/control/pb-gan-on-sio2-H1.00.json",
@@ -1159,63 +1176,63 @@
   },
   {
    "path": "research/r1/out/figs/fig1_estimates_vs_rcwa.pdf",
-   "sha256": "2cd32afe0f5d4956a40d6c1f74a0be7746181a3f20825daf859899566bba21b7",
+   "sha256": "7183e6ac1a05e98e003f98de00333fd8102e3c1a3ef82111bc836d6125c57f59",
    "bytes": 29032,
-   "mtime": "2026-12-07T05:05:07"
+   "mtime": "2026-12-08T05:15:26"
   },
   {
    "path": "research/r1/out/figs/fig1_estimates_vs_rcwa.png",
    "sha256": "6801e702ec86f4ee203b4ab7bbfcabd1c4e6d4b251d19132a817ebc4efe704b2",
    "bytes": 193720,
-   "mtime": "2026-12-07T05:05:07"
+   "mtime": "2026-12-08T05:15:26"
   },
   {
    "path": "research/r1/out/figs/fig2_ng_vs_fill.pdf",
-   "sha256": "7a6be5349c9d8e9d55008329a4d95c28b7868e71294953e80c65be64207bbed1",
+   "sha256": "ca332febccd0a1896a629ba71129dee693f54a24bae6ab0b460ec6fc7bb338c0",
    "bytes": 21742,
-   "mtime": "2026-12-07T05:05:08"
+   "mtime": "2026-12-08T05:15:26"
   },
   {
    "path": "research/r1/out/figs/fig2_ng_vs_fill.png",
    "sha256": "16f5142b78407b5c124545ccc05ee6c31530fd183a4c90f11ea0e597ccb98289",
    "bytes": 105050,
-   "mtime": "2026-12-07T05:05:08"
+   "mtime": "2026-12-08T05:15:27"
   },
   {
    "path": "research/r1/out/figs/fig3_design_chart.pdf",
-   "sha256": "abbf934cf7a589b10472ca5acb6ef9a7e9ebb9c8790caa679f06609bb5800d6d",
+   "sha256": "f9a118ef74072bb370aaa38e10f2f7f301032e45a044e5ba92b5e4bb624c4b1b",
    "bytes": 18663,
-   "mtime": "2026-12-07T05:05:08"
+   "mtime": "2026-12-08T05:15:27"
   },
   {
    "path": "research/r1/out/figs/fig3_design_chart.png",
    "sha256": "5f53f342a625a96d5660d5e38603cb3fb6767da67cc3a31ef5b1421a13a02818",
    "bytes": 93141,
-   "mtime": "2026-12-07T05:05:08"
+   "mtime": "2026-12-08T05:15:27"
   },
   {
    "path": "research/r1/out/figs/fig4_lpa_check.pdf",
-   "sha256": "f58ada72ddbb0249f8bb2eb313a6fb6d7d4760e8c0042fa3d7d43b74c983f043",
+   "sha256": "317f3766a9ed327f995bf1552148736d8ebd60ab4b4875a4f4cf25949203db86",
    "bytes": 20616,
-   "mtime": "2026-12-07T05:05:08"
+   "mtime": "2026-12-08T05:15:27"
   },
   {
    "path": "research/r1/out/figs/fig4_lpa_check.png",
    "sha256": "0871658fa81348d6c78ee697d33bfbbcdb8b162d3481281600974afe025771b4",
    "bytes": 158791,
-   "mtime": "2026-12-07T05:05:08"
+   "mtime": "2026-12-08T05:15:27"
   },
   {
    "path": "research/r1/out/figs/fig5_ds_vs_dlib.pdf",
-   "sha256": "59d4e57f66a9faaccf6dc25444921ef023dc1f355989e13b948e5f2224e9f401",
+   "sha256": "9d9e11633ca797fd1b0ee99e9304028b4211d474fcb807187dc8851386e20f82",
    "bytes": 23874,
-   "mtime": "2026-12-07T05:05:08"
+   "mtime": "2026-12-08T05:15:27"
   },
   {
    "path": "research/r1/out/figs/fig5_ds_vs_dlib.png",
    "sha256": "b8d188c4f616a53500714de600dbd9f703f9cb217a0cdf0ccb8fcfbbfaa6420c",
    "bytes": 80047,
-   "mtime": "2026-12-07T05:05:08"
+   "mtime": "2026-12-08T05:15:27"
   },
   {
    "path": "research/r1/out/full/pb-gan-on-al2o3-H0.40.json",
@@ -2118,6 +2135,942 @@
    "n_atoms": 17
   },
   {
+   "path": "research/r1/out/full-B13/pb-gan-on-al2o3-H0.40.json",
+   "sha256": "0bcfa62efb4005e0df3d791f11006dd7048983c9d808a6cda40360ed0e5655c8",
+   "bytes": 19482,
+   "mtime": "2026-12-08T04:19:25",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "pb",
+   "height_um": 0.4,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 28
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-gan-on-al2o3-H0.60.json",
+   "sha256": "e42e28d4c4880fdd981455b7e11025d667b2d4b4094570904feafd995e25b58c",
+   "bytes": 36067,
+   "mtime": "2026-12-08T04:30:46",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "pb",
+   "height_um": 0.6,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 56
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-gan-on-al2o3-H0.80.json",
+   "sha256": "b62b8e0d12854f5b13cba0c070eb9e5d15ad4af0c9cd85accb776178cd86f42d",
+   "bytes": 47835,
+   "mtime": "2026-12-08T04:41:43",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "pb",
+   "height_um": 0.8,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 76
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-gan-on-al2o3-H1.00.json",
+   "sha256": "b932242398e26a1881f168840131996be0dc9838909e8edfd7baa9ab26be8cb0",
+   "bytes": 52409,
+   "mtime": "2026-12-08T04:52:53",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "pb",
+   "height_um": 1.0,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 84
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-gan-on-al2o3-H1.20.json",
+   "sha256": "78f52ae78bfccf0959d1d75ff132f1e8b519aa158430d7715cf0971ea184777d",
+   "bytes": 57387,
+   "mtime": "2026-12-08T05:03:55",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "pb",
+   "height_um": 1.2,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 92
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-gan-on-al2o3-H1.50.json",
+   "sha256": "9293912db4835b4b17db52dc0504dfce4bbc47516ad267c17b7a62dfdab1ab46",
+   "bytes": 56261,
+   "mtime": "2026-12-08T05:15:25",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "pb",
+   "height_um": 1.5,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 90
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-si3n4-on-sio2-H0.40.json",
+   "sha256": "3f4ec09d75292df9e8333c395b1b72a58bcb69f8cfb70016a3228de08789d2de",
+   "bytes": 9840,
+   "mtime": "2026-12-08T03:11:55",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 0.4,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 12
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-si3n4-on-sio2-H0.60.json",
+   "sha256": "7410efcd48cd5c09e427e1e104beb4304d0a74f58dedd84a8bcc3837ec78fddf",
+   "bytes": 27753,
+   "mtime": "2026-12-08T03:23:21",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 0.6,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 42
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-si3n4-on-sio2-H0.80.json",
+   "sha256": "97fd44e246ac621b643d24f67a8eddddd2f795eab741169ed46bcd11880c7d1b",
+   "bytes": 38579,
+   "mtime": "2026-12-08T03:34:33",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 0.8,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 60
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-si3n4-on-sio2-H1.00.json",
+   "sha256": "23776b0daed3efdb7e2a6779bce11bfd953082da6b714f917b29f74bd7c9a8b1",
+   "bytes": 46936,
+   "mtime": "2026-12-08T03:45:42",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 74
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-si3n4-on-sio2-H1.20.json",
+   "sha256": "c9575557a6558c014e455e46335a982c917cd3e06e9270f8e06cdc732de54e83",
+   "bytes": 50342,
+   "mtime": "2026-12-08T03:57:01",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.2,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 80
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-si3n4-on-sio2-H1.50.json",
+   "sha256": "f51a8deb4a853d6e259870097458a24332f4d30911571178abba4900673f0076",
+   "bytes": 57219,
+   "mtime": "2026-12-08T04:08:07",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.5,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 92
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-tio2-on-sio2-H0.40.json",
+   "sha256": "65bd06d229d7c948a21fb22774eda8ff1a3d7c2805395819d2dcab1db28776cd",
+   "bytes": 34833,
+   "mtime": "2026-12-08T01:58:46",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 0.4,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 54
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-tio2-on-sio2-H0.60.json",
+   "sha256": "31eec0daf56a7c4c94a039593b928c723738756d80a10979812d2c47f5fed81e",
+   "bytes": 48120,
+   "mtime": "2026-12-08T02:10:57",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 0.6,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 76
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-tio2-on-sio2-H0.80.json",
+   "sha256": "fcccb7e348c3e105de1911ed2885d922fa6049f76b5f1986f491fba7662e2f6b",
+   "bytes": 56091,
+   "mtime": "2026-12-08T02:23:06",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 0.8,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 90
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-tio2-on-sio2-H1.00.json",
+   "sha256": "0ed9fe15c9bda0171e227a412e67edc42956e849d75c910bbe757cf1f75d6f16",
+   "bytes": 58353,
+   "mtime": "2026-12-08T02:35:06",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 94
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-tio2-on-sio2-H1.20.json",
+   "sha256": "cc83093ac9a61b8432094b34d9a86535d3c40635d358da61e52a2b321240ed3b",
+   "bytes": 58469,
+   "mtime": "2026-12-08T02:47:21",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.2,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 94
+  },
+  {
+   "path": "research/r1/out/full-B13/pb-tio2-on-sio2-H1.50.json",
+   "sha256": "573e9a1a90b11acd06c5e8335fec5dcb8101f8fe23575fdcedc962d6229d5d9b",
+   "bytes": 53912,
+   "mtime": "2026-12-08T03:00:30",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.5,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 86
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-gan-on-al2o3-H0.40.json",
+   "sha256": "8b26ffef91f93fbe7efb1c9b2f71a9e53bbd1452531490ac651eaa800c7880a7",
+   "bytes": 17885,
+   "mtime": "2026-12-08T04:08:58",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "prop",
+   "height_um": 0.4,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-gan-on-al2o3-H0.60.json",
+   "sha256": "cd1108a6276f6299312f566bdb3b9a17299873706fcf08c384304e403d229480",
+   "bytes": 17835,
+   "mtime": "2026-12-08T04:20:16",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "prop",
+   "height_um": 0.6,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-gan-on-al2o3-H0.80.json",
+   "sha256": "1e4055de8f6ace8cd73de710175d4681fa105c5615964be8ea5a4b804a83247f",
+   "bytes": 17859,
+   "mtime": "2026-12-08T04:31:38",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "prop",
+   "height_um": 0.8,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-gan-on-al2o3-H1.00.json",
+   "sha256": "a543dd4a9f1c96fac087b82f1cddd0eaec1ae174431789b1d8e07715a7746906",
+   "bytes": 17871,
+   "mtime": "2026-12-08T04:42:36",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-gan-on-al2o3-H1.20.json",
+   "sha256": "109721f846029ab13f011293ac24867a1eb77dd23f37256d66e705481931fe38",
+   "bytes": 17850,
+   "mtime": "2026-12-08T04:53:45",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "prop",
+   "height_um": 1.2,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-gan-on-al2o3-H1.50.json",
+   "sha256": "1fed13c61a00e991923977f1d2de7e53efaf1fc169254926504ba187a6c928d4",
+   "bytes": 17853,
+   "mtime": "2026-12-08T05:04:50",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "prop",
+   "height_um": 1.5,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-si3n4-on-sio2-H0.40.json",
+   "sha256": "0c9c865904d9b20dad93ba20a4380eca2ee33785046f400c15b997d8d3edea9e",
+   "bytes": 17590,
+   "mtime": "2026-12-08T03:01:22",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 0.4,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-si3n4-on-sio2-H0.60.json",
+   "sha256": "3acf75d82aa994e48f0812773cc53d5cad70418edd5f863d5bba91bf451939b1",
+   "bytes": 18142,
+   "mtime": "2026-12-08T03:12:47",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 0.6,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-si3n4-on-sio2-H0.80.json",
+   "sha256": "b8410c3080f31abeb9b2d7df311d11385ab96de171d869f21cb70233eb7bb030",
+   "bytes": 17524,
+   "mtime": "2026-12-08T03:24:12",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 0.8,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-si3n4-on-sio2-H1.00.json",
+   "sha256": "4b90facabb43f7854460d96f7c4024ff31d3f6310dda84acf63af0aea4a6bcd3",
+   "bytes": 18096,
+   "mtime": "2026-12-08T03:35:24",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-si3n4-on-sio2-H1.20.json",
+   "sha256": "99d471936c35d0c4216643d4e9dc0c33291a9cb5f052cefb944ac4f0ae6e4bd2",
+   "bytes": 17540,
+   "mtime": "2026-12-08T03:46:34",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.2,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-si3n4-on-sio2-H1.50.json",
+   "sha256": "bfdccefeb07532c4efb93fd498f6fc1560ea039513184217743736635221666c",
+   "bytes": 17529,
+   "mtime": "2026-12-08T03:57:55",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.5,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-tio2-on-sio2-H0.40.json",
+   "sha256": "3f8b37f9dd32b574c7102ddc78e24c1cc88b072fb37cce6bb6e5bf63c7d17b4a",
+   "bytes": 18123,
+   "mtime": "2026-12-08T01:48:00",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 0.4,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-tio2-on-sio2-H0.60.json",
+   "sha256": "760d7e7d3d3848b6c33a4cf114e0b80ff1bfadd44f6ffafcbca20b67d0453cca",
+   "bytes": 17548,
+   "mtime": "2026-12-08T01:59:42",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 0.6,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-tio2-on-sio2-H0.80.json",
+   "sha256": "172a731da399289e9fcde58f582c8ac46ed71fb44487cd79fee30ad7cd6be3f7",
+   "bytes": 18118,
+   "mtime": "2026-12-08T02:11:51",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 0.8,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-tio2-on-sio2-H1.00.json",
+   "sha256": "af5065be7b83074da0190bb00e366f75de478a6cc39b851e6dd540d2136ea3dd",
+   "bytes": 16958,
+   "mtime": "2026-12-08T02:24:00",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 22
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-tio2-on-sio2-H1.20.json",
+   "sha256": "9ab24c8600bbe811afb9bd0525e6fdb1b9f1a3ae104922de364072c0b6ee4ca7",
+   "bytes": 16379,
+   "mtime": "2026-12-08T02:36:02",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.2,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 21
+  },
+  {
+   "path": "research/r1/out/full-B13/prop-tio2-on-sio2-H1.50.json",
+   "sha256": "75fd8a05bd76ebd1a0ce9878e5f498555c775369b5e92c527f2474035d460c74",
+   "bytes": 15806,
+   "mtime": "2026-12-08T02:48:24",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.5,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 20
+  },
+  {
    "path": "research/r1/out/full-M10/prop-tio2-on-sio2-H0.40.json",
    "sha256": "399063c623cff1cc7a7988e18ae54db065524c5239a4f1b35c41a66c2bd936c0",
    "bytes": 6570,
@@ -2268,6 +3221,162 @@
    "n_atoms": 17
   },
   {
+   "path": "research/r1/out/full-M10-B13/prop-tio2-on-sio2-H0.40.json",
+   "sha256": "46342815f177c832d16255db05ef46347b54e65e11edc2e771af8d5f2f09d19c",
+   "bytes": 17534,
+   "mtime": "2026-12-08T00:25:59",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 0.4,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/full-M10-B13/prop-tio2-on-sio2-H0.60.json",
+   "sha256": "dce8a6f98e6a7063241be328e05cf7d51b768372c7c7c4e847830bd868fe788f",
+   "bytes": 17537,
+   "mtime": "2026-12-08T00:41:05",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 0.6,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/full-M10-B13/prop-tio2-on-sio2-H0.80.json",
+   "sha256": "5340efe9a8bad9b56635fc0e18be4fa6a8e39c9ba8a2e0cd34920cabeb6dbf1b",
+   "bytes": 18107,
+   "mtime": "2026-12-08T00:55:35",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 0.8,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/full-M10-B13/prop-tio2-on-sio2-H1.00.json",
+   "sha256": "da902e123e60b35ee664723388f3da6449205062d1a5491423ae319b552fbb40",
+   "bytes": 16343,
+   "mtime": "2026-12-08T01:10:11",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 21
+  },
+  {
+   "path": "research/r1/out/full-M10-B13/prop-tio2-on-sio2-H1.20.json",
+   "sha256": "28afddb8281535e8b7b566edc4588c764c03150ca91e4cc1587658bf9bdc5396",
+   "bytes": 17530,
+   "mtime": "2026-12-08T01:25:00",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.2,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/full-M10-B13/prop-tio2-on-sio2-H1.50.json",
+   "sha256": "72d6ac868b4837935c1832eadb8285cff079cfb9bd0b218cf37af9628299679c",
+   "bytes": 17573,
+   "mtime": "2026-12-08T01:47:04",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.5,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
    "path": "research/r1/out/logs-night1/cov-pw.log",
    "sha256": "6e492d3161911ee3174d64522df1a576702dbe672838127ddba28e5dafdd389a",
    "bytes": 454,
@@ -2404,6 +3513,30 @@
    "sha256": "6096b5fe12cecf2b1cb9e51ca46bf8f5ade82427f124e8f3348deaa18cc1cbe3",
    "bytes": 206,
    "mtime": "2026-12-07T04:41:53"
+  },
+  {
+   "path": "research/r1/out/logs-night2b/figures.log",
+   "sha256": "ae3253cca505f683480dd9fad6be6de624607b6252c93bdb5d97047864baae1e",
+   "bytes": 428,
+   "mtime": "2026-12-08T05:15:27"
+  },
+  {
+   "path": "research/r1/out/logs-night2b/full-B13.log",
+   "sha256": "60b8e65636a096ae492c2c832cb82be3238713c72beef92691fb18d479d2ab0b",
+   "bytes": 3307,
+   "mtime": "2026-12-08T05:15:25"
+  },
+  {
+   "path": "research/r1/out/logs-night2b/fullM10-B13.log",
+   "sha256": "9a5dded74a1cca7f11874ce785e3a4bde459871dad248a8f202b7c8360acaf49",
+   "bytes": 560,
+   "mtime": "2026-12-08T01:47:04"
+  },
+  {
+   "path": "research/r1/out/logs-night2b/manifest.log",
+   "sha256": "11fa86a2648d7b2ed58bf906274013a02128c47a9471304850fad59b39a1f6bd",
+   "bytes": 51,
+   "mtime": "2026-12-08T05:15:27"
   },
   {
    "path": "research/r1/out/lpa-M12.json",
