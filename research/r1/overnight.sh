@@ -19,6 +19,8 @@ ST=research/r1/out/STATUS-$B
 LOG=research/r1/out/logs-$B
 mkdir -p "$LOG"
 echo "START $(date '+%F %T')  HEAD $(git rev-parse --short HEAD)  dirty=$(git status --porcelain | wc -l)" > "$ST"
+SO=$("$P" -c "import celeris,glob,os;print(glob.glob(os.path.dirname(celeris.__file__)+'/_celeris*.so')[0])")
+echo "ENGINE $(basename "$SO") sha256 $(sha256sum "$SO" | cut -c1-16) installed $(date -r "$SO" '+%F %T')" >> "$ST"
 
 step() {  # step <name> <args...>
   local name=$1; shift
