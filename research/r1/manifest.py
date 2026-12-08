@@ -31,6 +31,7 @@ PATTERNS = [
     "out/pw/*.json", "out/shapes/*.json",
     "out/coverage-full/*.json", "out/coverage-full-M10/*.json", "out/coverage-control/*.json",
     "out/coverage-pw/*.json", "out/coverage-shapes/*.json",
+    "out/*-B13/*.json", "out/coverage-*-B13/*.json", "out/figs/*",
     "out/rerun-2026-12/**/*.json",
     "out/lpa-*.json",
     "out/STATUS*", "out/logs-*/*.log",

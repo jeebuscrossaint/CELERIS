@@ -1,6 +1,6 @@
 {
- "written": "2026-12-07T13:16:26",
- "git_head_at_write": "d2a48bb52d07ddbf25e3d33641b55b1e1d5e7b57",
+ "written": "2026-12-07T21:15:27",
+ "git_head_at_write": "ccf4f2b562da67ee1cf91b490c4f6a88ad9760d6",
  "note": "Outputs are gitignored and archived on Zenodo with the paper; this file is the index. Overnight batch commits are in 'batches'.",
  "batches": {
   "STATUS": {
@@ -27,7 +27,7 @@
    "failed_steps": []
   }
  },
- "n_files": 206,
+ "n_files": 233,
  "files": [
   {
    "path": "research/r1/model/analyze_M6.txt",
@@ -272,6 +272,110 @@
     0.67
    ],
    "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/control-B13/pb-gan-on-sio2-H1.00.json",
+   "sha256": "4cf4434e1faedfaf64d3849e89fbfc7ffa152cfd1877304c5dcfc491e005500d",
+   "bytes": 60711,
+   "mtime": "2026-12-07T05:05:06",
+   "material": "gan",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 98
+  },
+  {
+   "path": "research/r1/out/control-B13/pb-tio2-on-al2o3-H1.00.json",
+   "sha256": "21d02fcbcc7e829cdcb0b1096491083309e1be83f84a1a1eb169f63471ce58f7",
+   "bytes": 53669,
+   "mtime": "2026-12-07T04:53:16",
+   "material": "tio2",
+   "substrate": "al2o3",
+   "kind": "pb",
+   "height_um": 1.0,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 86
+  },
+  {
+   "path": "research/r1/out/control-B13/prop-gan-on-sio2-H1.00.json",
+   "sha256": "d8f8f31709682b7247e39f1c9921f54b8565b650db36eefcd8fc1ba6a6ac9b1b",
+   "bytes": 18118,
+   "mtime": "2026-12-07T04:54:09",
+   "material": "gan",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/control-B13/prop-tio2-on-al2o3-H1.00.json",
+   "sha256": "f3108a7bec7d5427160a46598330e2f104e6dec2b3d1d22b7afe8a568ee99ed6",
+   "bytes": 16696,
+   "mtime": "2026-12-07T04:42:44",
+   "material": "tio2",
+   "substrate": "al2o3",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 22
   },
   {
    "path": "research/r1/out/coverage-control/pb-gan-on-sio2-H1.00.json",
@@ -1052,6 +1156,66 @@
    "n_band": 7,
    "n_fill": 12,
    "n_atoms": 22
+  },
+  {
+   "path": "research/r1/out/figs/fig1_estimates_vs_rcwa.pdf",
+   "sha256": "2cd32afe0f5d4956a40d6c1f74a0be7746181a3f20825daf859899566bba21b7",
+   "bytes": 29032,
+   "mtime": "2026-12-07T05:05:07"
+  },
+  {
+   "path": "research/r1/out/figs/fig1_estimates_vs_rcwa.png",
+   "sha256": "6801e702ec86f4ee203b4ab7bbfcabd1c4e6d4b251d19132a817ebc4efe704b2",
+   "bytes": 193720,
+   "mtime": "2026-12-07T05:05:07"
+  },
+  {
+   "path": "research/r1/out/figs/fig2_ng_vs_fill.pdf",
+   "sha256": "7a6be5349c9d8e9d55008329a4d95c28b7868e71294953e80c65be64207bbed1",
+   "bytes": 21742,
+   "mtime": "2026-12-07T05:05:08"
+  },
+  {
+   "path": "research/r1/out/figs/fig2_ng_vs_fill.png",
+   "sha256": "16f5142b78407b5c124545ccc05ee6c31530fd183a4c90f11ea0e597ccb98289",
+   "bytes": 105050,
+   "mtime": "2026-12-07T05:05:08"
+  },
+  {
+   "path": "research/r1/out/figs/fig3_design_chart.pdf",
+   "sha256": "abbf934cf7a589b10472ca5acb6ef9a7e9ebb9c8790caa679f06609bb5800d6d",
+   "bytes": 18663,
+   "mtime": "2026-12-07T05:05:08"
+  },
+  {
+   "path": "research/r1/out/figs/fig3_design_chart.png",
+   "sha256": "5f53f342a625a96d5660d5e38603cb3fb6767da67cc3a31ef5b1421a13a02818",
+   "bytes": 93141,
+   "mtime": "2026-12-07T05:05:08"
+  },
+  {
+   "path": "research/r1/out/figs/fig4_lpa_check.pdf",
+   "sha256": "f58ada72ddbb0249f8bb2eb313a6fb6d7d4760e8c0042fa3d7d43b74c983f043",
+   "bytes": 20616,
+   "mtime": "2026-12-07T05:05:08"
+  },
+  {
+   "path": "research/r1/out/figs/fig4_lpa_check.png",
+   "sha256": "0871658fa81348d6c78ee697d33bfbbcdb8b162d3481281600974afe025771b4",
+   "bytes": 158791,
+   "mtime": "2026-12-07T05:05:08"
+  },
+  {
+   "path": "research/r1/out/figs/fig5_ds_vs_dlib.pdf",
+   "sha256": "59d4e57f66a9faaccf6dc25444921ef023dc1f355989e13b948e5f2224e9f401",
+   "bytes": 23874,
+   "mtime": "2026-12-07T05:05:08"
+  },
+  {
+   "path": "research/r1/out/figs/fig5_ds_vs_dlib.png",
+   "sha256": "b8d188c4f616a53500714de600dbd9f703f9cb217a0cdf0ccb8fcfbbfaa6420c",
+   "bytes": 80047,
+   "mtime": "2026-12-07T05:05:08"
   },
   {
    "path": "research/r1/out/full/pb-gan-on-al2o3-H0.40.json",
@@ -2643,6 +2807,110 @@
    "n_atoms": 23
   },
   {
+   "path": "research/r1/out/pw-B13/prop-tio2-on-sio2-H1.00-P200-w60.json",
+   "sha256": "6623d9390503879f65933f228596f4291413eb7479a8cc6aeb73a0014ce465a7",
+   "bytes": 18120,
+   "mtime": "2026-12-07T04:20:15",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.2,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.3,
+    0.7
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/pw-B13/prop-tio2-on-sio2-H1.00-P250-w50.json",
+   "sha256": "6050fbf3a002f2745c485160179263fd45b7c8fe08df1a99745111520d274044",
+   "bytes": 18091,
+   "mtime": "2026-12-07T03:47:29",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.25,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.05,
+   "min_gap_um": 0.05,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/pw-B13/prop-tio2-on-sio2-H1.00-P300-w100.json",
+   "sha256": "d3c74ff481fb71000cee59e02ec86fd066aef29090f83acd99e208ea89b35d8e",
+   "bytes": 17659,
+   "mtime": "2026-12-07T04:02:00",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.33333333333333337,
+    0.6666666666666666
+   ],
+   "min_feature_um": 0.1,
+   "min_gap_um": 0.1,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/pw-B13/prop-tio2-on-sio2-H1.00-P300-w40.json",
+   "sha256": "94cb72652cd316c433adcacb111c22ab4bf3f6ead9a95e6945d61abb9c3766cc",
+   "bytes": 17521,
+   "mtime": "2026-12-07T03:33:17",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.13333333333333333,
+    0.8666666666666667
+   ],
+   "min_feature_um": 0.04,
+   "min_gap_um": 0.04,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
    "path": "research/r1/out/rerun-2026-12/full/pb-gan-on-al2o3-H0.40.json",
    "sha256": "002312ed1d6e2fefffe726fc1f72a1921aa941dd14395102b2498fdbba3f7f15",
    "bytes": 15310,
@@ -3735,6 +4003,188 @@
    "n_atoms": 17
   },
   {
+   "path": "research/r1/out/round2m10-B13/prop-tio2-on-al2o3-H1.00-P250-w60.json",
+   "sha256": "cee94202703863e621daab1e5b24218baa2f7baf9c10fe3b1bca8ecb01b6fd21",
+   "bytes": 17263,
+   "mtime": "2026-12-07T02:39:33",
+   "material": "tio2",
+   "substrate": "al2o3",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.25,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/round2m10-B13/prop-tio2-on-sio2-H0.60-P300-w40.json",
+   "sha256": "b4f3d971ab3aa4956cd173ea74500714aa999381b3b9e2b6083fde25a9c385fd",
+   "bytes": 17483,
+   "mtime": "2026-12-07T02:55:54",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 0.6,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.13333333333333333,
+    0.8666666666666667
+   ],
+   "min_feature_um": 0.04,
+   "min_gap_um": 0.04,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/round2m10-B13/prop-tio2-on-sio2-H1.00-P250-w60.json",
+   "sha256": "3e56d6d406e99732c1f5f2bcabde9e85a3f9788d358d710a72e43180965e3eb6",
+   "bytes": 17540,
+   "mtime": "2026-12-07T02:25:38",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.0,
+   "period_um": 0.25,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
+  },
+  {
+   "path": "research/r1/out/round2m6-B13/pb-si3n4-on-sio2-H1.30-P300-w60.json",
+   "sha256": "7d370261a7007a9cfb0e5904a3ef0eeed6cc3e09d805e94cfdef78a359305055",
+   "bytes": 56125,
+   "mtime": "2026-12-07T03:19:15",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.3,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 90
+  },
+  {
+   "path": "research/r1/out/round2m6-B13/pb-tio2-on-sio2-H0.70-P300-w60.json",
+   "sha256": "3bf09e47bb55b0b527215b07c9f585bc02b1cf6cd69452d299128c2ddf0d8997",
+   "bytes": 48092,
+   "mtime": "2026-12-07T03:08:47",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 0.7,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 76
+  },
+  {
+   "path": "research/r1/out/round2m6-B13/prop-gan-on-al2o3-H0.80-P200-w60.json",
+   "sha256": "1aa016d5a840bcc3c6830c3a503662792b94f65f06ecde1eb10c9946b316b794",
+   "bytes": 17883,
+   "mtime": "2026-12-07T02:57:36",
+   "material": "gan",
+   "substrate": "al2o3",
+   "kind": "prop",
+   "height_um": 0.8,
+   "period_um": 0.2,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.3,
+    0.7
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
+   "path": "research/r1/out/round2m6-B13/prop-si3n4-on-sio2-H1.20-P250-w60.json",
+   "sha256": "349e3eebf7ed1aff9d9a7d5f580fef9a5d77eb0c306645dc4c6ed11f65e51e48",
+   "bytes": 18165,
+   "mtime": "2026-12-07T02:56:46",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "prop",
+   "height_um": 1.2,
+   "period_um": 0.25,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.24,
+    0.76
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 24
+  },
+  {
    "path": "research/r1/out/shapes/cross-tio2-on-sio2-H1.00-P300-w60.json",
    "sha256": "decd22fe2cf2f46d1f51677c2fb161f0fa4f3819546e54c1f53bf4df1f65c771",
    "bytes": 8952,
@@ -3785,6 +4235,58 @@
     0.67
    ],
    "n_atoms": 22
+  },
+  {
+   "path": "research/r1/out/shapes-B13/cross-tio2-on-sio2-H1.00-P300-w60.json",
+   "sha256": "361a0d7e544f7a74c006b6652b2cbb5e1a4b94a313c5cb37674fc03454a00287",
+   "bytes": 10511,
+   "mtime": "2026-12-07T04:41:53",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "cross",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.4,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 11
+  },
+  {
+   "path": "research/r1/out/shapes-B13/holes-tio2-on-sio2-H1.00-P300-w60.json",
+   "sha256": "d0e40a15b89dee99e24c358869742e3846c9ae798a7bb904a8f6c3b300bc499e",
+   "bytes": 17286,
+   "mtime": "2026-12-07T04:34:40",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "holes",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 23
   }
  ]
 }
