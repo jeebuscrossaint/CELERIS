@@ -1,0 +1,8 @@
+(a) 36 libraries = 6 height series; cluster bootstrap over series (10000 draws)
+    Bloch fully predictive RMS 0.34 fs, 95 % CI [0.21, 0.45]
+    RMS(bulk) - RMS(Bloch) 0.42 fs, 95 % CI [0.15, 0.65]
+
+(b) held-out: the 13 pre-registered span predictions (registered numbers, 13-point RCWA)
+    RMS 0.39 fs, bias -0.23 fs, MAPE 6.7 %, under-predicted 9/13
+    #57: n 6, RMS 0.29 fs, bias -0.14
+    #62: n 7, RMS 0.45 fs, bias -0.31

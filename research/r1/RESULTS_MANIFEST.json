@@ -1,6 +1,6 @@
 {
- "written": "2026-12-14T10:29:12",
- "git_head_at_write": "054eac055e50b90234ef2c9c12b6c485008928bc",
+ "written": "2026-12-14T10:37:39",
+ "git_head_at_write": "3ce38d86caf27cc2d9080ea585e0186941751d57",
  "note": "Outputs are gitignored and archived on Zenodo with the paper; this file is the index. Overnight batch commits are in 'batches'.",
  "batches": {
   "STATUS": {
@@ -37,7 +37,7 @@
    "failed_steps": []
   }
  },
- "n_files": 358,
+ "n_files": 362,
  "files": [
   {
    "path": "research/r1/model/analyze_M6.txt",
@@ -59,15 +59,21 @@
   },
   {
    "path": "research/r1/model/conv_b13.txt",
-   "sha256": "60fe1c6021a8d91b6d71767e1d1a547f87af6e6810fa299b3fe890ccffcdca5a",
+   "sha256": "226f50ef454d397931feecf3e9e107396d8d19276f9603a264a361ba42572387",
    "bytes": 2622,
-   "mtime": "2026-12-07T13:16:22"
+   "mtime": "2026-12-14T10:35:51"
   },
   {
    "path": "research/r1/model/ds_b13.txt",
    "sha256": "e89a0e42e4ee082cb8b7414acfcf1ee439eacd25f098f650b90932eb3cd2604b",
    "bytes": 6224,
    "mtime": "2026-12-14T10:27:17"
+  },
+  {
+   "path": "research/r1/model/ds_model.txt",
+   "sha256": "238eb5526f3be1c9551dabb74aa8a2f1fae25535d2d9780aa31559bcd6b97b49",
+   "bytes": 5754,
+   "mtime": "2026-12-14T10:32:36"
   },
   {
    "path": "research/r1/model/fp_model.txt",
@@ -122,6 +128,12 @@
    "sha256": "fba5ac4a57489a0757a4a8bc41b2cb2a41d44082767d1465cdfd97eb24cd37a2",
    "bytes": 540025,
    "mtime": "2026-12-04T13:12:14"
+  },
+  {
+   "path": "research/r1/model/oos_baselines.txt",
+   "sha256": "a2dba612ad7877b79087b739b61a68b12e6f542254dea6eb4f65d09cfb18c8b8",
+   "bytes": 1458,
+   "mtime": "2026-12-14T10:32:55"
   },
   {
    "path": "research/r1/model/per_atom.txt",
@@ -184,6 +196,12 @@
    "mtime": "2026-12-08T09:37:52"
   },
   {
+   "path": "research/r1/model/stats_cluster.txt",
+   "sha256": "cb7b4d5ae5964d5f65d78995da4471fed0b524fca61848dc77d91598cbb382c9",
+   "bytes": 429,
+   "mtime": "2026-12-14T10:36:09"
+  },
+  {
    "path": "research/r1/model/stats_r1.txt",
    "sha256": "eb0453bd0cb16ee562c3969dc1d0fd955947293c95019c54f67ff4d11bbbeaaf",
    "bytes": 979,
@@ -200,6 +218,12 @@
    "sha256": "9f52f1b475acbca97532650b85b6d43e9f2e03b43642348b80f6febd1508f48e",
    "bytes": 937,
    "mtime": "2026-12-07T13:16:22"
+  },
+  {
+   "path": "research/r1/model/thr_sensitivity.txt",
+   "sha256": "7ae551bf2a6ccb8e5e5b6d9d325de1f4b469835140a632f7a48f898116c4898e",
+   "bytes": 607,
+   "mtime": "2026-12-14T10:30:25"
   },
   {
    "path": "research/r1/out/STATUS",
@@ -2156,15 +2180,15 @@
   },
   {
    "path": "research/r1/out/figs/fig5_ds_vs_dlib.pdf",
-   "sha256": "7143f204a621e7b5f8a8bbe4afcef1a8621f8cbf87455cec244b60ce5fb73de5",
-   "bytes": 27244,
-   "mtime": "2026-12-14T10:26:47"
+   "sha256": "7970c1114f97b3bb85a041030fecc9bb68f2fefc13636deb84cdf2d06920fd06",
+   "bytes": 30073,
+   "mtime": "2026-12-14T10:36:36"
   },
   {
    "path": "research/r1/out/figs/fig5_ds_vs_dlib.png",
-   "sha256": "dc907986717ff5c829ae55148a9f0a010a3b972193f8f3808c0e976ad0259914",
-   "bytes": 87715,
-   "mtime": "2026-12-14T10:26:47"
+   "sha256": "2b8f3a1eca0ccdd94f40aa5a02360a70a9d264978282b4e4b98ba3c6fd1aa86e",
+   "bytes": 97566,
+   "mtime": "2026-12-14T10:36:36"
   },
   {
    "path": "research/r1/out/full/pb-gan-on-al2o3-H0.40.json",

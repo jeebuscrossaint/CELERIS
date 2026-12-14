@@ -14,7 +14,7 @@ is regenerated from data: no number is typed in here except labels.
   fig3  design chart: model eta_PM vs period for w = 40-100 nm (TiO2 prop, H 1 um),
         with measured libraries (full-M10 P300 w60; the #57 pw libraries when built)
   fig4  LPA check: per-atom delay inside 1D supercells vs periodic (needs night1)
-  fig5  D_S (Strehl >= 0.8, 2 um grid) vs D_lib (needs night3)
+  fig5  D_S (Strehl >= 0.8, 2 um grid) vs the span + tolerance prediction (needs night3)
 
 Data: every figure reads the 13-band-point builds (out/*-B13, out/coverage-*-B13), per the
 headline data rule fixed on 2026-12-07 (DEVIATIONS.md). Set B13 = False to redraw the 7-point
@@ -242,40 +242,44 @@ def fig4():
 
 
 def fig5():
-    """Strehl-achievable aperture D_S vs the span-based D_lib (coverage runs)."""
-    rows = []
-    if B13:
-        dirs = [OUT / f"coverage-{c}-B13" for c in
-                ("full", "control", "pw", "shapes", "round2m10", "round2m6")]
-        m10 = OUT / "coverage-full-M10-B13"
-    else:
-        dirs = [OUT / "rerun-2026-12/coverage-full", OUT / "coverage-pw", OUT / "coverage-shapes"]
-        m10 = OUT / "rerun-2026-12/coverage-full-M10"
-    for dname in dirs:
-        for f in sorted(dname.glob("*.json")):
-            if dname.name.startswith("coverage-full") and f.name.startswith("prop-tio2") \
-                    and (m10 / f.name).exists():
-                f = m10 / f.name  # TiO2 prop quoted at M = 10, as in analyze.load
-            rows.append(json.loads(f.read_text()))
+    """Strehl >= 0.8 aperture D_S (achromatic picker, 2 um grid) vs the aperture predicted from the
+    span plus each library's own no-delay-engineering tolerance (model/ds_model.py). 13-point data only."""
+    if not B13:
+        print("fig5: drawn from the 13-point coverage runs only -- skipped")
+        return
+    import ds_model as DM
+    rows = DM.rows()
     if not rows:
         print("fig5: no 2 um-grid coverage results yet (night3) -- skipped")
         return
-    fig, ax = plt.subplots(figsize=(3.4, 2.7))
-    top = max(max(r["d_lib_um"] for r in rows), 10) * 1.1
-    ax.plot([0, top], [0, top], color=INK2, lw=0.8)
-    for r in rows:
-        ds = r["designs"]["achromat"].get("d_s_contig_um")
-        if ds is None:
-            continue
-        lab, c, mk = MAT[r["material"]]
-        ax.scatter(r["d_lib_um"], ds, marker=mk, s=20, facecolor=c if r["kind"] != "pb" else "white",
-                   edgecolor=c, linewidth=1.0)
-    ax.set_xlim(0, top); ax.set_ylim(0, top)
-    ax.set_xlabel(r"span-based aperture $D_\mathrm{lib}$ ($\mu$m)")
+    MATL = {"tio2": "TiO$_2$", "si3n4": "Si$_3$N$_4$", "gan": "GaN"}
+    fig, ax = plt.subplots(figsize=(3.4, 3.4))
+    lo, top = 8, 46
+    ax.plot([lo, top], [lo, top], color=INK2, lw=0.8, zorder=1)
+    ax.axhline(20, color=GRID, lw=1.2, ls="--", zorder=0)
+    ax.text(lo + 0.5, 20.5, "standard picker (all PB)", color=INK2, fontsize=6, va="bottom")
+    for d in rows:
+        f = d["focal_um"]
+        tol = DM.tau_req(DM.ds(d, "standard"), f)
+        x, y = DM.d_of_tau(d["span_fs"] + tol, f), DM.ds(d, "achromat")
+        _, c, mk = MAT[d["material"]]
+        if d["kind"] in ("holes", "cross"):
+            c, mk = INK2, {"holes": "X", "cross": "P"}[d["kind"]]
+        res = d["kind"] == "pb" and DM.maxrms(d) > DM.RES_RMS
+        ax.scatter(x, y, marker=mk, s=22, facecolor="white" if d["kind"] == "pb" else c,
+                   edgecolor=INK if res else c, linewidth=1.6 if res else 1.0, zorder=3)
+    ax.set_xlim(lo, top); ax.set_ylim(lo, top); ax.set_aspect("equal")
+    ax.set_xlabel(r"predicted from span + tolerance ($\mu$m)")
     ax.set_ylabel(r"Strehl $\geq$ 0.8 aperture $D_S$ ($\mu$m)")
-    hs = [plt.Line2D([], [], ls="", marker=MAT[m][2], color=MAT[m][1], label=MAT[m][0]) for m in MAT]
-    hs += [plt.Line2D([], [], ls="", marker="o", mfc="white", color=INK2, label="PB (open)")]
-    ax.legend(handles=hs, frameon=False, fontsize=6.5, loc="upper left")
+    hs = [plt.Line2D([], [], ls="", marker=MAT[m][2], color=MAT[m][1], label=MATL[m]) for m in MAT]
+    hs += [plt.Line2D([], [], ls="", marker="o", color=INK2, label="propagation phase"),
+           plt.Line2D([], [], ls="", marker="o", mfc="white", color=INK2, label="PB"),
+           plt.Line2D([], [], ls="", marker="o", mfc="white", mec=INK, mew=1.6,
+                      label="PB, atom fit RMS > 0.7 rad"),
+           plt.Line2D([], [], ls="", marker="X", color=INK2, label="holes"),
+           plt.Line2D([], [], ls="", marker="P", color=INK2, label="cross")]
+    ax.legend(handles=hs, frameon=False, fontsize=6, ncol=2, loc="upper center",
+              bbox_to_anchor=(0.5, -0.16), columnspacing=0.8, handletextpad=0.3)
     save(fig, "fig5_ds_vs_dlib")
 
 

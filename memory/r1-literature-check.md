@@ -121,3 +121,29 @@ The novelty is thinner than on 12-04. The defensible claim is now: "**a quantita
 aware (Bloch-mode) theory of the single-etch delay span, validated over 36 libraries, which outperforms the
 waveguide estimates of Ren 2022 (phase n_eff) and Khalilian 2026 (bulk n_g), and identifies the lattice
 period as the lever, confirmed by pre-registered tests**". Gate G1 now compares THREE baselines.
+
+## 2026-12-14 refresh (agent search: arXiv API, PubMed, OpenAlex, Crossref, Semantic Scholar, web)
+Verdict: no HIGH-overlap scoop. Each item was seen by the agent as a search result or opened page; the
+ones marked metadata-only still need reading.
+- **READ FIRST (author, in the browser):** Ye, Zhong, Yang, Zheng, Tang, Li, "Physics-Constrained Device-Level
+  Screening of Single-Layer Visible-Light Broadband Achromatic Metalenses," JOSA B (2026-12-08),
+  doi 10.1364/JOSAB.619255. Metadata only (no public abstract). Possible MEDIUM overlap with the
+  fraction-of-bound / aperture results.
+- Park … Rho, Nat. Nanotechnol. (2026-12-14), doi 10.1038/s41565-026-02346-3: monolithic height-graded
+  achromatic metalens array; "single-layer structures provide limited group delay". LOW; cite as motivation
+  and as a route past single etch. News & Views: Wang & Ding, doi 10.1038/s41565-026-02357-0.
+- Wu … Li, Wu, Infrared Phys. Technol. (~2026-12), doi 10.1016/j.infrared.2026.107082: "decoupled meta-atom
+  lattice … local field tailoring". Metadata only; LOW–MEDIUM; skim.
+- Lee … Rho, Adv. Opt. Mater. (2026-11-24), doi 10.1002/adom.72066: bilayer RGB. LOW.
+- Khalilian arXiv 2611.40198: still v1, no journal.
+- Missed older items a referee will expect: **Lalanne et al., JOSA A 16, 1143 (1999)** (blazed-binary, the
+  fundamental Bloch-mode effective index + period choice: credit it) and "Waveguiding in blazed-binary
+  diffractive elements," JOSA A 16(10) (1999); Sacchi et al., Nano Lett. (2025), doi
+  10.1021/acs.nanolett.5c04960 (low-index meta-optics, Bloch-mode bounds); Chang et al., Nat. Commun. (2024),
+  doi 10.1038/s41467-024-53701-8 (multilayer group delay ~40 fs); Miller & Monticone tutorial, arXiv
+  2605.24738 (§5.9, Fig. 47: metalenses vs delay-bandwidth bound); Engelberg & Levy, Optica 8, 834 (2021);
+  Shrestha et al., Light Sci. Appl. 7, 85 (2018) (phase–group-delay coverage: prior art for "coverage binds").
+- Editor-referee also expects: Lalanne & Chavel LPR 2017; Presutti & Monticone Optica 7, 624 (2020); Wang
+  Nat. Commun. 2017 + Nat. Nanotechnol. 2018; Chen Nat. Nanotechnol. 2018 + Nat. Commun. 2019; Arbabi Optica
+  4, 625 (2017); Khorasaninejad Nano Lett. 17, 1819 (2017); Chung & Miller OE 28, 6945 (2020); Pestourie OE
+  26, 33732 (2018) (LPA validity). Verify every reference against the DOI before it enters r1.bib.

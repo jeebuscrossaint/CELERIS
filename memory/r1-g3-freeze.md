@@ -19,9 +19,16 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
    estimate RMS **0.34 fs** (95 % CI 0.25–0.42), MAPE 8 %, R² 0.98, R²(span/H) 0.91, bias −0.15 fs. Bulk n_g
    (Khalilian) 0.76 fs, MAPE 22 %; Ren phase index 2.71 fs; bulk − Bloch RMS 95 % CI [0.28, 0.55] fs.
    By subset (`g1_baselines_b13.txt`): PB 0.28 fs (n 18); H ≥ 0.8 µm 0.34 fs, MAPE 4 %.
+   **The 36 are the development set** (#57 calls them the fit set) and form 6 height series. Quote the
+   series-cluster CIs (`stats_cluster.txt`): RMS [0.21, 0.45], bulk − Bloch 0.42 fs [0.15, 0.65]. The
+   **primary out-of-sample result** is the held-out row: the 13 pre-registered span predictions, RMS
+   0.39 fs, bias −0.23, MAPE 6.7 %, 9/13 under-predicted (#57 0.29 fs, #62 0.45 fs). Lead with R²(span/H)
+   0.91, not R² 0.98 (dominated by H).
 2. **Pre-registered tests** — every verdict reported:
    - #57 (tag r1-prereg-v1): **8/9 pass** as registered (7-point). Rescored at 13 points with the unchanged
-     scorer: still 8/9 (`conv_b13.txt`). FAIL = holes (0.785 registered; 0.809 at 13 pt).
+     scorer: still 8/9 (`conv_b13.txt`, regenerated 12-14 with the 13-point pillar reference: qualitative 2
+     ratio 2.6, was 3.0; union +0.08 fs). FAIL = holes (0.785 registered; 0.809 at 13 pt). Disclose that the
+     registered passes of P250/w50 (0.866) and cross (0.868) need the asymmetric [0.85, 1.05] window.
    - #62 round 2 (tag r1-prereg-v2, symmetric [0.90, 1.10], 13 points): **6/7 pass** + substrate test pass
      (silica 6.20 vs sapphire 6.33 fs, 2.1 %) (`test_round2.txt`). FAIL = R2-6 TiO₂ PB H 0.7 (0.792).
    - Both fails: the span is set by resonant atoms (phase-fit RMS 0.4–0.74 rad); not band aliasing
@@ -29,24 +36,34 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
 3. **Period lever** (figs 2, 3; `stats_b13.txt` period controls; `g1_baselines_b13.txt`): substrate-swap
    controls change P at fixed material/kind/H. Sign of the span change right 4/4 for Bloch (and Ren), 0/4 for
    bulk n_g and the delay-line estimate (they cannot see P). Magnitude: in-sample a(mat,kind)·H fit misses
-   the 4 controls by 0.52–0.95 fs; the Bloch estimate by 0.01–0.40 fs.
+   the 4 controls by 0.52–0.95 fs; the Bloch estimate by 0.01–0.40 fs. BUT the sign test only beats
+   estimators that cannot see P (Ren also 4/4), and the model roughly doubles the prop period effect
+   (+0.83 vs +0.44 fs; −0.87 vs −0.35 fs). Lead with #57 B+C (the (P, w) tests) for the period lever and
+   report the magnitudes.
 4. **Span vs aperture** (NEW, `model/ds_b13.txt`, fig 5; f = 64.67 µm, Strehl ≥ 0.8 band minimum, 2 µm grid,
    no library at the 48 µm cap):
    - **PB libraries:** D_S tracks the span. Monotonic in H for GaN (24 → 42 µm) and Si₃N₄ (22 → 36 µm);
      median D_S/D_lib 1.33. TiO₂ PB breaks at H ≥ 1.2 µm (D_S 28, 20 µm while the span still grows).
-   - **Propagation-phase libraries:** D_S stuck at 12–20 µm (n 29) whatever the span (corr(span, D_S)
-     −0.27); median D_S/D_lib 0.60, down to 0.29 (TiO₂ H 1.5). Phase and delay are both set by the same fill,
-     so coverage of the phase–delay plane binds, not the span.
-   - The achromatic picker beats the standard one by ×1.6 (PB) and ×1.8 (prop) in median D_S.
+   - **Propagation-phase libraries:** D_S 12–20 µm (n 29), never above the 20 µm the standard picker gives
+     every PB library (a single-atom geometric-phase, i.e. diffractive, lens). Pooled corr(span, D_S) −0.27
+     comes from TiO₂/SiO₂ at P 300; within GaN and Si₃N₄ D_S does rise with span (14 → 20 µm, Spearman
+     0.45 / 0.75). Median D_S/D_lib 0.60, down to 0.29. "Coverage of the phase–delay plane binds" is an
+     INFERENCE (phase and delay share one fill), not measured; a picker/cost-weight limit is not excluded.
+     The PB/prop split was first seen on 12-06 7-point data → exploratory, not a test.
+   - The achromatic picker beats the standard one by ×1.6 (PB) and ×1.8 (prop) in median D_S; for PB that
+     baseline is the diffractive lens.
    - D_S > D_lib is possible because Strehl 0.8 tolerates residual delay error; D_lib assumes none.
    → Paper claim: **the span is necessary; it is the binding limit for PB libraries; prop libraries are
    coverage-limited** at this f. The model predicts the span, so it predicts the PB aperture trend.
 5. **External check** (`r19_external.txt`): at Khalilian's geometry (TiO₂, h 600 nm, P 400 nm) the model's
-   longest delay 6.71 fs vs their published 6.08–6.29 fs; their "bulk ceiling" 3.6 fs span is exceeded by
-   their own data and by the model (4.67 fs).
+   longest delay 6.71 fs is 7–10 % ABOVE their published 6.08–6.29 fs (opposite sign to our in-sample
+   bias; say so; "consistent with", not "agrees"). Their certified n_g 1.43–3.17 gives a 3.48 fs span, BELOW
+   their 3.6 fs bulk estimate; what exceeds bulk is their per-atom n_g (3.17 > bulk 2.79). The model's span
+   there is 4.67 fs. Khalilian's estimate was offered as a scale: never say it was wrong.
 6. **Achievable single-etch fraction** (`ceiling_b13.txt`, exploratory design guideline, NOT a bound): model
-   η_PM at the largest substrate-allowed period; best measured prop library exceeds it by 2–13 % for 4/5
-   material/substrate pairs, and is 1.7 % below it for GaN/silica.
+   η_PM at the largest substrate-allowed period; best measured prop library exceeds the w60 column by
+   5.5–12.7 % for 4/5 material/substrate pairs, and is 1.7 % below it for GaN/silica. Never call it a
+   ceiling or bound.
 
 ## Added after the freeze (12-14, exploratory, in DEVIATIONS; from mock review #2)
 7. **Span → aperture closed for PB** (`model/ds_model.txt`): D_S predicted from span + the tolerance each
@@ -64,7 +81,10 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
   periodic span (all 7 arrangements). TM: per-atom RMS 0.65–2.09 fs; span error −2.35 to +1.13 fs; with the
   0.45 rad cut −0.20 to +1.09 fs. **The LPA error is the same size as the model error or larger**, so the
   paper's claims are about the periodic-library span (the quantity every library-based design uses), and the
-  in-lens span is a stated open problem. 1D ridges couple more than 2D pillars (likely pessimistic): say so,
+  in-lens span is a stated open problem. Quote it relatively: TE in-supercell spans 18–33 % shorter, always
+  the same sign, vs the model's 8 % MAPE. The TM cut row uses only 3–6 of 12 atoms. D_S is itself an LPA
+  calculation, so L1 hurts the aperture/design claims, not "predicts the periodic span". The per-atom delay
+  in a supercell (cell-averaged local zero order) is a definition: state it. 1D ridges couple more than 2D pillars (likely pessimistic): say so,
   but don't claim it as shown.
 - **L2 Resonant atoms:** both pre-registered fails; the model has no resonance term.
 - **L3 Thin-H propagation-phase under-prediction:** prop H ≤ 0.6 µm bias −0.30 fs, MAPE 10 % (`fp_model_b13.txt`).

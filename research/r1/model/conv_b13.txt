@@ -23,9 +23,9 @@ Test B+C (#57): period P and minimum feature w; TiO2 prop, H = 1.0 um, M = 10
  200   60     4.48     4.37     1.026      0.332      0.320  PASS
 quantitative: 4/4 pass (of 4 pre-registered)
 qualitative 1 (P = 200 smallest, >20 % below each other): min margin 25.8 % -> PASS
-qualitative 2 (period >> min feature): P300->P200 at w60 = 2.69 fs (P300 w60 from full-M10: 7.05); w40->w100 at P300 = 0.88 fs; ratio 3.0 (model 2.4) -> PASS (ratio >= 2)
+qualitative 2 (period >> min feature): P300->P200 at w60 = 2.29 fs (P300 w60 from full-M10: 6.66); w40->w100 at P300 = 0.88 fs; ratio 2.6 (model 2.4) -> PASS (ratio >= 2)
 
 Test A (#57): shape families; TiO2 prop, P = 300 nm, w = 60 nm, H = 1.0 um, M = 10
   holes  predicted  1.22 fs  measured  1.51 fs  pred/meas 0.809  FAIL
   cross  predicted  4.88 fs  measured  5.24 fs  pred/meas 0.932  PASS
-  union  pillars-only  7.05 fs, pillars+holes+cross  7.05 fs, diff +0.00 fs (model: 6.79 both) -> PASS (|diff| <= 0.3)
+  union  pillars-only  6.66 fs, pillars+holes+cross  6.74 fs, diff +0.08 fs (model: 6.79 both) -> PASS (|diff| <= 0.3)

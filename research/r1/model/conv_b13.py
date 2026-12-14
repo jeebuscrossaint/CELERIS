@@ -4,7 +4,8 @@ Written 2026-12-07 AFTER night 2a (exploratory; #57 verdicts stay the 7-point on
 For every library rebuilt at 13 band points (pw, shapes, control), prints the 7-, 13- and 25-point
 spans (threshold 0.30), then runs the unchanged #57 scorer (`test57.py`) on a temporary view of the
 results directory whose `pw` and `shapes` point at the 13-point builds. The pillars-only reference
-(`full-M10`) is still the 7-point build until night 2b rebuilds it.
+(`full-M10`) was the 7-point build until night 2b; since 2026-12-14 (mock review #2) the 13-point
+`full-M10-B13` is used when it exists.
 
     python research/r1/model/conv_b13.py [--out research/r1/out]
 """
@@ -59,7 +60,8 @@ def main() -> int:
         t = Path(t)
         (t / "pw").symlink_to(out / "pw-B13")
         (t / "shapes").symlink_to(out / "shapes-B13")
-        (t / "full-M10").symlink_to(out / "full-M10")
+        ref = out / "full-M10-B13"
+        (t / "full-M10").symlink_to(ref if ref.exists() else out / "full-M10")
         r = subprocess.run([sys.executable, str(Path(__file__).with_name("test57.py")), "--out", str(t)])
     return r.returncode
 
