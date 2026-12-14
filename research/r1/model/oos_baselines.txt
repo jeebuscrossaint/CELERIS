@@ -1,0 +1,22 @@
+test           library                                   RCWA  Bloch    a*H   bulk
+#57 P300 w40   prop-tio2-on-sio2-H1.00-P300-w40          6.77   6.90   7.20   6.17
+#57 P250 w50   prop-tio2-on-sio2-H1.00-P250-w50          6.59   6.07   7.20   6.17
+#57 P300 w100  prop-tio2-on-sio2-H1.00-P300-w100         5.88   5.93   7.20   6.17
+#57 P200 w60   prop-tio2-on-sio2-H1.00-P200-w60          4.37   4.48   7.20   6.17
+#57 cross      cross-tio2-on-sio2-H1.00-P300-w60         5.24   4.88   7.20   6.17
+R2-1           prop-tio2-on-sio2-H1.00-P250-w60          6.20   5.89   7.20   6.17
+R2-2           prop-tio2-on-al2o3-H1.00-P250-w60         6.33   5.89   7.20   6.17
+R2-3           prop-si3n4-on-sio2-H1.20-P250-w60         3.71   3.70   4.49   4.63
+R2-4           prop-gan-on-al2o3-H0.80-P200-w60          3.12   3.23   4.47   4.47
+R2-5           prop-tio2-on-sio2-H0.60-P300-w40          4.40   4.14   4.32   3.70
+R2-6           pb-tio2-on-sio2-H0.70-P300-w60            4.85   3.84   4.32   4.32
+R2-7           pb-si3n4-on-sio2-H1.30-P300-w60           4.21   3.97   3.84   5.02
+
+n = 12 out-of-sample test libraries (holes excluded: no a*H class)
+  Bloch  RMS 0.39 fs  bias -0.23  max |err| 1.01
+  a*H    RMS 1.25 fs  bias +0.85  max |err| 2.84
+  bulk   RMS 0.86 fs  bias +0.30  max |err| 1.80
+  the four #57 (P, w) libraries alone (same material and H; a*H and bulk give one value each):
+    Bloch  RMS 0.28 fs
+    a*H    RMS 1.61 fs
+    bulk   RMS 0.98 fs

@@ -48,6 +48,16 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
    η_PM at the largest substrate-allowed period; best measured prop library exceeds it by 2–13 % for 4/5
    material/substrate pairs, and is 1.7 % below it for GaN/silica.
 
+## Added after the freeze (12-14, exploratory, in DEVIATIONS; from mock review #2)
+7. **Span → aperture closed for PB** (`model/ds_model.txt`): D_S predicted from span + the tolerance each
+   library shows with no delay engineering (standard picker), zero parameters fitted to the achromatic
+   results. Non-resonant PB (n 19; post-hoc cut: no atom with phase-fit RMS > 0.7 rad, which removes the
+   two misses and R2-6): RMS 1.7 µm, range −0.8 to +2.7 µm (2 µm grid), corr 0.98. All 22 PB: RMS 6.0 µm.
+   Prop: fails, as coverage-limited libraries should. So for PB: model → span → aperture, end to end.
+8. **Out-of-sample baselines** (`model/oos_baselines.txt`): 12 pre-registered test libraries: Bloch (the
+   registered numbers) 0.39 fs RMS, a·H 1.25 fs, bulk n_g 0.86 fs; the 4 (P, w) libraries 0.28 / 1.61 /
+   0.98 fs. Answers "a 6-parameter a·H fit does as well in-sample (0.33 fs)".
+
 ## IN — as stated limitations
 - **L1 LPA (night 3, `out/lpa-M12-cut.json`, fig 4):** 1D TiO₂ ridge supercells, 12 atoms, 13 points, M 12.
   TE: per-atom delay error RMS 0.30–0.47 fs; the in-supercell span is 0.30–0.57 fs SHORTER than the
