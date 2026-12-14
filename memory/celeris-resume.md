@@ -47,6 +47,16 @@
   (1.51 fs at 13 pt, 0.34 at 25): resonant atoms. Both pre-registered fails = resonant span-setting atoms.
 - **Next compute (author says go):** night 2b (~6 h: the 36 full + full-M10 TiO₂ prop libraries at 13 pt),
   then night 3 (D_S coverage on all 13-pt libraries + lpa-M12-cut). Then G3 freeze (Claude decides).
+- **12-14 (day): G3 FROZEN + mock review #2 done** (HEAD after this: see git log). Read, in order:
+  `memory/r1-g3-freeze.md` (what is in/out, every number + source file), `memory/r1-referee-review-2.md`
+  (~50 % → 60–65 % acceptance; open items 1–7), `memory/r1-writing-order.md` (the author's section order).
+  New results (exploratory, DEVIATIONS): PB aperture = span + tolerance (1.7 µm RMS, n 19); out-of-sample
+  Bloch 0.39 vs a·H 1.25 vs bulk 0.86 fs; held-out 13 registered spans 0.39 fs; cluster CI [0.21, 0.45];
+  threshold insensitive 0.5–10 %. figures.py now reads 13-point data (it read 7-point before: fixed).
+  **Next (Claude, no compute):** review-2 open items 1–4 (a-priori resonance flag first).
+  **Ask the author:** go for item 5 (oracle picker / coverage metric / 2nd f, ~1 h numpy) and item 6
+  (1D cylindrical-lens full-wave check, ~1–3 h). **Author:** read JOSA B 10.1364/JOSAB.619255; start writing
+  Methods per `r1-writing-order.md`.
 - **12-14: night 3 done (all exit 0, 00:09–03:43, engine 266ad930, HEAD bd2918d).** D_S (2 um grid) on all
   13-pt libraries: pw, shapes, round2m10/m6, control, full-M10, full; figs 2-5 regenerated; manifest 352 files.
   LPA M12 with the 0.45 rad cut: per-supercell span error still up to +0.995 fs (random2), so the cut does NOT
