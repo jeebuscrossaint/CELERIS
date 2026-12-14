@@ -14,7 +14,11 @@ is regenerated from data: no number is typed in here except labels.
   fig3  design chart: model eta_PM vs period for w = 40-100 nm (TiO2 prop, H 1 um),
         with measured libraries (full-M10 P300 w60; the #57 pw libraries when built)
   fig4  LPA check: per-atom delay inside 1D supercells vs periodic (needs night1)
-  fig5  D_S (Strehl >= 0.8, 2 um grid) vs D_lib (needs night2)
+  fig5  D_S (Strehl >= 0.8, 2 um grid) vs D_lib (needs night3)
+
+Data: every figure reads the 13-band-point builds (out/*-B13, out/coverage-*-B13), per the
+headline data rule fixed on 2026-12-07 (DEVIATIONS.md). Set B13 = False to redraw the 7-point
+sensitivity versions.
 
 Colours: validated categorical slots 1-3 (dataviz skill palette; orange/aqua are below
 3:1 on white, so each material also has its own marker and a legend). Sequential
@@ -34,6 +38,30 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "model"))
 OUT = HERE / "out"
 FIGS = OUT / "figs"
+B13 = True  # 2026-12-07 rule: figures use the 13-band-point builds
+
+
+def res(name):
+    """Result directory for a config name, following the B13 switch."""
+    return OUT / (f"{name}-B13" if B13 else name)
+
+
+_VIEW = None
+
+
+def analyze_view():
+    """Point analyze.OUT at a view whose full/full-M10/control/pw/shapes are the B13 builds
+    (as model/stats_b13.py does), so g1_baselines.records() reads the 13-point data."""
+    global _VIEW
+    import tempfile
+    import analyze as A
+    if not B13:
+        return
+    if _VIEW is None:
+        _VIEW = tempfile.TemporaryDirectory()
+        for a in ("full", "full-M10", "control", "pw", "shapes"):
+            (Path(_VIEW.name) / a).symlink_to(OUT / f"{a}-B13")
+    A.OUT = Path(_VIEW.name)
 
 MAT = {  # material -> (label, colour, marker)
     "tio2": ("TiO$_2$/SiO$_2$", "#257de0", "o"),
@@ -62,8 +90,9 @@ def save(fig, name):
 
 def fig1():
     import g1_baselines as G
+    analyze_view()
     rec = G.records()
-    panels = [("BLOCH", "Bloch group index (this work)"),
+    panels = [("BLOCHf", "Bloch group index (this work)"),
               ("KHAL", "Bulk group index [Khalilian 2026]"),
               ("REN", "Bloch phase index [Ren 2022]")]
     lim = (0, 11.5)
@@ -87,15 +116,21 @@ def fig1():
         ax.set_xlim(lim); ax.set_ylim(lim); ax.set_aspect("equal")
         ax.set_xlabel("RCWA library span (fs)")
     axs[0].set_ylabel("estimated span (fs)")
-    # Held-out: the #57 pre-registered tests (predictions from test57.py, the single source).
+    # Held-out: the pre-registered tests, #57 (test57.py) and round 2 #62 (test_round2.py),
+    # predictions from the scorers (the single source), spans from the 13-point builds.
     import test57 as T
+    import test_round2 as T2
     held = []
     for (P, w), (ps, _) in T.PW.items():
-        f = OUT / "pw" / f"prop-tio2-on-sio2-H1.00-P{P}-w{w}.json"
+        f = res("pw") / f"prop-tio2-on-sio2-H1.00-P{P}-w{w}.json"
         if f.exists():
             held.append((json.loads(f.read_text())["curve"][0]["span_fs"], ps))
     for fam, ps in T.SHAPES.items():
-        f = OUT / "shapes" / f"{fam}-tio2-on-sio2-H1.00-P300-w60.json"
+        f = res("shapes") / f"{fam}-tio2-on-sio2-H1.00-P300-w60.json"
+        if f.exists():
+            held.append((json.loads(f.read_text())["curve"][0]["span_fs"], ps))
+    for dname, stem, ps in T2.PRED.values():
+        f = OUT / dname / f"{stem}.json"
         if f.exists():
             held.append((json.loads(f.read_text())["curve"][0]["span_fs"], ps))
     for m_, p_ in held:
@@ -153,10 +188,10 @@ def fig3():
             eta.append(FBW * (b - a) / (n_c - 1))
         ax.plot(Ps * 1000, eta, color=BLUE[i + 1], marker="o", ms=4, label=f"w = {w*1000:.0f} nm")
     meas = []
-    ref = OUT / "full-M10" / "prop-tio2-on-sio2-H1.00.json"
+    ref = res("full-M10") / "prop-tio2-on-sio2-H1.00.json"
     if ref.exists():
         meas.append((300, 60, json.loads(ref.read_text())))
-    for f in sorted((OUT / "pw").glob("*.json")):
+    for f in sorted(res("pw").glob("*.json")):
         d = json.loads(f.read_text())
         meas.append((round(d["period_um"] * 1000), round(d["min_feature_um"] * 1000), d))
     for P, w, d in meas:
@@ -209,12 +244,21 @@ def fig4():
 def fig5():
     """Strehl-achievable aperture D_S vs the span-based D_lib (coverage runs)."""
     rows = []
-    for dname in ("rerun-2026-12/coverage-full", "rerun-2026-12/coverage-full-M10",
-                  "coverage-pw", "coverage-shapes"):
-        for f in sorted((OUT / dname).glob("*.json")):
+    if B13:
+        dirs = [OUT / f"coverage-{c}-B13" for c in
+                ("full", "control", "pw", "shapes", "round2m10", "round2m6")]
+        m10 = OUT / "coverage-full-M10-B13"
+    else:
+        dirs = [OUT / "rerun-2026-12/coverage-full", OUT / "coverage-pw", OUT / "coverage-shapes"]
+        m10 = OUT / "rerun-2026-12/coverage-full-M10"
+    for dname in dirs:
+        for f in sorted(dname.glob("*.json")):
+            if dname.name.startswith("coverage-full") and f.name.startswith("prop-tio2") \
+                    and (m10 / f.name).exists():
+                f = m10 / f.name  # TiO2 prop quoted at M = 10, as in analyze.load
             rows.append(json.loads(f.read_text()))
     if not rows:
-        print("fig5: no 2 um-grid coverage results yet (night2) -- skipped")
+        print("fig5: no 2 um-grid coverage results yet (night3) -- skipped")
         return
     fig, ax = plt.subplots(figsize=(3.4, 2.7))
     top = max(max(r["d_lib_um"] for r in rows), 10) * 1.1

@@ -79,23 +79,23 @@ substrate act only through it. Pre-registered predictions: **#57**. Closest prio
 cited and tested against: Ren 2022 (Nat. Commun., κ ∝ H·Δn_eff), Buisine 2026, Yang 2026 (AO 65, 11585).
 
 ### Code
-- [ ] Commit the model scripts UNCHANGED to `research/r1/model/` (sha256 in #57) + README.
-- [ ] Ren baseline: Bloch-mode PHASE-index span H·Δn_eff/c vs our group-index model (the deciding
+- [x] Commit the model scripts UNCHANGED to `research/r1/model/` (sha256 in #57) + README.
+- [x] Ren baseline: Bloch-mode PHASE-index span H·Δn_eff/c vs our group-index model (the deciding
       novelty check; no new RCWA).
-- [ ] `sweep.py` config for the (P, w) test (period + min-feature overrides).
-- [ ] Hole libraries (pillar/background swap in `build_library_from_specs`) + cross shapes; `shapes` config.
-- [ ] Efficiency in power units (|t|², |a×|²) and a 0.45 rad fit-RMS cut row in reports.
-- [ ] Finer D_S grid in `coverage.py`.
-- [ ] Local-periodic-approximation check: 1D supercell RCWA (multi-segment 1D layer in C++, ~1–2 days).
+- [x] `sweep.py` config for the (P, w) test (period + min-feature overrides).
+- [x] Hole libraries (pillar/background swap in `build_library_from_specs`) + cross shapes; `shapes` config.
+- [x] Efficiency in power units (|t|², |a×|²) and a 0.45 rad fit-RMS cut row in reports.
+- [x] Finer D_S grid in `coverage.py`.
+- [x] Local-periodic-approximation check: 1D supercell RCWA (multi-segment 1D layer in C++, ~1–2 days).
 - [ ] (small) Linux RPATH to pip's MKL, so `import celeris` works without LD_LIBRARY_PATH.
 - Every new public API is documented (Doxygen / docstrings), as always.
 
 ### Compute (MKL build, 22 cores, ~2.1–2.6× faster than before)
-- [ ] (P, w) test: 4 TiO₂ prop libraries at M = 10 (+ optional 1 PB) — pass/fail vs #57.
-- [ ] Shape test: holes-only, cross-only and union at P = 300, H = 1.0, + coverage — vs #57.
-- [ ] Power-efficiency + fine-D_S coverage reruns (~6 libraries).
-- [ ] One library matched to Buisine/Yang (GaN 600 nm on sapphire, holes).
-- [ ] Supercell LPA check (minutes) and M = 10 spot checks on new libraries.
+- [x] (P, w) test: 4 TiO₂ prop libraries at M = 10 (+ optional 1 PB) — pass/fail vs #57.
+- [x] Shape test: holes-only, cross-only and union at P = 300, H = 1.0, + coverage — vs #57.
+- [x] Power-efficiency + fine-D_S coverage reruns (~6 libraries). Then all libraries at 13 band points (nights 2a/2b) and D_S on all of them (night 3, 2026-12-14). **G3 freeze 2026-12-14** (`memory/r1-g3-freeze.md`).
+- [~] One library matched to Buisine/Yang — DROPPED 12-05 (Buisine's 30 nm free-form pixels are below our 60 nm rule; Yang is abstract-only). Khalilian external check instead (`model/r19_external.txt`).
+- [x] Supercell LPA check (minutes) and M = 10 spot checks on new libraries.
 - Total: about one overnight run.
 
 ### Paper
@@ -115,7 +115,7 @@ cited and tested against: Ren 2022 (Nat. Commun., κ ∝ H·Δn_eff), Buisine 20
 - [ ] (honest housekeeping) Zenodo report v2 correcting Sec. 8 obs. 2.
 
 ### Process
-- [ ] Steady cadence: one slice per session through issues + PRs (the R1 work supplies them).
+- [~] ~~Steady cadence: one slice per session~~ dropped 12-05 (sprint mode) through issues + PRs (the R1 work supplies them).
 - [ ] After AO acceptance: update `paper/paper.md` research impact → submit JOSS (§J).
 
 ---

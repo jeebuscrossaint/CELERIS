@@ -1,0 +1,66 @@
+set       library                                     M  span D_lib DS_std DS_ach ach/lib ach/std
+full      pb-gan-on-al2o3-H0.40                       6  1.11  13.1     20     24    1.83    1.20
+full      pb-gan-on-al2o3-H0.60                       6  2.59  20.1     20     28    1.39    1.40
+full      pb-gan-on-al2o3-H0.80                       6  3.47  23.3     20     32    1.37    1.60
+full      pb-gan-on-al2o3-H1.00                       6  4.81  27.5     20     36    1.31    1.80
+full      pb-gan-on-al2o3-H1.20                       6  5.36  29.0     20     38    1.31    1.90
+full      pb-gan-on-al2o3-H1.50                       6  7.34  34.0     20     42    1.23    2.10
+full      pb-si3n4-on-sio2-H0.40                      6  0.53   9.1     20     22    2.43    1.10
+full      pb-si3n4-on-sio2-H0.60                      6  1.42  14.9     20     26    1.78    1.32
+full      pb-si3n4-on-sio2-H0.80                      6  2.46  19.6     20     28    1.43    1.40
+full      pb-si3n4-on-sio2-H1.00                      6  2.91  21.3     20     32    1.50    1.60
+full      pb-si3n4-on-sio2-H1.20                      6  3.70  24.1     20     34    1.41    1.70
+full      pb-si3n4-on-sio2-H1.50                      6  4.60  26.8     20     36    1.34    1.80
+full      pb-tio2-on-sio2-H0.40                       6  2.20  18.5     20     30    1.62    1.50
+full      pb-tio2-on-sio2-H0.60                       6  3.00  21.7     20     30    1.39    1.50
+full      pb-tio2-on-sio2-H0.80                       6  5.10  28.3     20     34    1.20    1.70
+full      pb-tio2-on-sio2-H1.00                       6  5.74  30.0     20     38    1.27    1.90
+full      pb-tio2-on-sio2-H1.20                       6  8.11  35.8     20     28    0.78    1.40
+full      pb-tio2-on-sio2-H1.50                       6  9.26  38.3     20     20    0.52    1.00
+full      prop-gan-on-al2o3-H0.40                     6  2.21  18.6     16     16    0.86    1.00
+full      prop-gan-on-al2o3-H0.60                     6  3.81  24.4     12     18    0.74    1.50
+full      prop-gan-on-al2o3-H0.80                     6  4.51  26.6     12     18    0.68    1.50
+full      prop-gan-on-al2o3-H1.00                     6  5.67  29.8      8     18    0.60    2.25
+full      prop-gan-on-al2o3-H1.20                     6  6.47  31.9      4     20    0.63    5.00
+full      prop-gan-on-al2o3-H1.50                     6  8.30  36.2      6     20    0.55    3.33
+full      prop-si3n4-on-sio2-H0.40                    6  1.72  16.4     14     14    0.86    1.00
+full      prop-si3n4-on-sio2-H0.60                    6  2.24  18.7     16     16    0.86    1.00
+full      prop-si3n4-on-sio2-H0.80                    6  3.24  22.5     16     18    0.80    1.12
+full      prop-si3n4-on-sio2-H1.00                    6  3.73  24.2     12     20    0.83    1.67
+full      prop-si3n4-on-sio2-H1.20                    6  4.35  26.1     10     18    0.69    1.80
+full      prop-si3n4-on-sio2-H1.50                    6  5.55  29.5      6     20    0.68    3.33
+full      prop-tio2-on-sio2-H0.40                    10  3.41  23.1      8     14    0.61    1.75
+full      prop-tio2-on-sio2-H0.60                    10  4.13  25.4      6     14    0.55    2.33
+full      prop-tio2-on-sio2-H0.80                    10  6.17  31.2      8     12    0.39    1.50
+full      prop-tio2-on-sio2-H1.00                    10  6.66  32.4      6     12    0.37    2.00
+full      prop-tio2-on-sio2-H1.20                    10  8.67  37.0      6     12    0.32    2.00
+full      prop-tio2-on-sio2-H1.50                    10 10.86  41.6      4     12    0.29    3.00
+control   pb-gan-on-sio2-H1.00                        6  5.54  29.5     20     38    1.29    1.90
+control   pb-tio2-on-al2o3-H1.00                      6  5.22  28.6     20     36    1.26    1.80
+control   prop-gan-on-sio2-H1.00                      6  6.10  31.0      6     12    0.39    2.00
+control   prop-tio2-on-al2o3-H1.00                    6  6.31  31.5     10     18    0.57    1.80
+pw        prop-tio2-on-sio2-H1.00-P200-w60           10  4.37  26.2     12     18    0.69    1.50
+pw        prop-tio2-on-sio2-H1.00-P250-w50           10  6.59  32.2      4     16    0.50    4.00
+pw        prop-tio2-on-sio2-H1.00-P300-w100          10  5.88  30.4     12     14    0.46    1.17
+pw        prop-tio2-on-sio2-H1.00-P300-w40           10  6.77  32.6      8     12    0.37    1.50
+shapes    cross-tio2-on-sio2-H1.00-P300-w60          10  5.24  28.7     10     12    0.42    1.20
+shapes    holes-tio2-on-sio2-H1.00-P300-w60          10  1.51  15.3     14     14    0.91    1.00
+round2m10 prop-tio2-on-al2o3-H1.00-P250-w60          10  6.33  31.6      8     18    0.57    2.25
+round2m10 prop-tio2-on-sio2-H0.60-P300-w40           10  4.40  26.2      6     14    0.53    2.33
+round2m10 prop-tio2-on-sio2-H1.00-P250-w60           10  6.20  31.2      8     18    0.58    2.25
+round2m6  pb-si3n4-on-sio2-H1.30-P300-w60             6  4.21  25.7     20     34    1.32    1.70
+round2m6  pb-tio2-on-sio2-H0.70-P300-w60              6  4.85  27.6     20     32    1.16    1.60
+round2m6  prop-gan-on-al2o3-H0.80-P200-w60            6  3.12  22.1     14     18    0.82    1.29
+round2m6  prop-si3n4-on-sio2-H1.20-P250-w60           6  3.71  24.1     14     20    0.83    1.43
+
+libraries at the 48 um grid cap (D_S is a lower bound): none
+
+Summary (achromatic picker; D_S contiguous; median [min, max]):
+  prop  n=29  D_S   18 um [12, 20]  D_lib 29.5 [16.4, 41.6]  D_S/D_lib 0.60 [0.29, 0.86]  achromat/standard 1.80  corr(span, D_S) -0.27
+  pb    n=22  D_S   32 um [20, 42]  D_lib 26.3 [9.1, 38.3]  D_S/D_lib 1.33 [0.52, 2.43]  achromat/standard 1.60  corr(span, D_S) +0.33
+  holes n= 1  D_S   14 um [14, 14]  D_lib 15.3 [15.3, 15.3]  D_S/D_lib 0.91 [0.91, 0.91]  achromat/standard 1.00  corr(span, D_S) +nan
+  cross n= 1  D_S   12 um [12, 12]  D_lib 28.7 [28.7, 28.7]  D_S/D_lib 0.42 [0.42, 0.42]  achromat/standard 1.20  corr(span, D_S) +nan
+
+Reading: D_S/D_lib < 1 means the span is not what limits the aperture (coverage of the
+phase-delay plane binds); D_S/D_lib >= 1 means the span limit is reached (D_S can exceed D_lib
+because Strehl >= 0.8 tolerates residual delay error, while D_lib assumes none).
