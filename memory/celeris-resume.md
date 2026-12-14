@@ -54,8 +54,8 @@
   Bloch 0.39 vs a·H 1.25 vs bulk 0.86 fs; held-out 13 registered spans 0.39 fs; cluster CI [0.21, 0.45];
   threshold insensitive 0.5–10 %. figures.py now reads 13-point data (it read 7-point before: fixed).
   **Next (Claude, no compute):** review-2 open items 1–4 (a-priori resonance flag first).
-  **Ask the author:** go for item 5 (oracle picker / coverage metric / 2nd f, ~1 h numpy) and item 6
-  (1D cylindrical-lens full-wave check, ~1–3 h). **Author:** read JOSA B 10.1364/JOSAB.619255; start writing
+  **Night 4 READY, not run** (items 5 + 6; author said "prob tonight", wait for their go):
+  `research/r1/overnight.sh night4` (~1.5–2 h; reading rules fixed in DEVIATIONS before running). **Author:** read JOSA B 10.1364/JOSAB.619255; start writing
   Methods per `r1-writing-order.md`.
 - **12-14: night 3 done (all exit 0, 00:09–03:43, engine 266ad930, HEAD bd2918d).** D_S (2 um grid) on all
   13-pt libraries: pw, shapes, round2m10/m6, control, full-M10, full; figs 2-5 regenerated; manifest 352 files.
