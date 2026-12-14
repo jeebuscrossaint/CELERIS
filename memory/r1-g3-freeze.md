@@ -73,7 +73,7 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
   (period lever; span binds PB, coverage binds prop).
 
 ## Open before the author writes (no compute)
-- **Mode-selection threshold sensitivity** (review #1 item 7; model uses 2 % zero-order content). Doable from
-  `neff_cache_M6.json` (stores the top modes with their x/y zero-order content), no new mode solves. A post-
-  freeze robustness check: DEVIATIONS entry; does not change any frozen number.
+- ~~Mode-selection threshold sensitivity~~ DONE 12-14 after the freeze (`model/thr_sensitivity.txt`, from the
+  cached top-6 modes, no new solves): thresholds 0.5–10 % change none of 6300 selections (RMS 0.34 fs);
+  20 % flips 4 and RMS goes to 0.99 fs. Quote as "insensitive over 0.5–10 %".
 - Mock review #2 on this freeze (results level, since the author writes the text).

@@ -1,0 +1,9 @@
+fully predictive Bloch estimate vs mode-selection threshold (13-point libraries, n = 36;
+6300 geometry x wavelength x polarisation selections in the cache)
+   thr  changed unresolved  RMS fs   bias  MAPE max ctrl err
+ 0.005        0          0    0.34  -0.15    8%         0.40
+ 0.010        0          0    0.34  -0.15    8%         0.40
+ 0.020        0          0    0.34  -0.15    8%         0.40  <- model as registered
+ 0.050        0          0    0.34  -0.15    8%         0.40
+ 0.100        0          0    0.34  -0.15    8%         0.40
+ 0.200        4          0    0.99  +0.27   11%         0.40
