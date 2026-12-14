@@ -34,6 +34,8 @@ PATTERNS = [
     "out/*-B13/*.json", "out/coverage-*-B13/*.json", "out/figs/*",
     "out/rerun-2026-12/**/*.json",
     "out/lpa-*.json",
+    "out/lens1d-*.json",
+    "out/prop-limit*.json",
     "out/STATUS*", "out/logs-*/*.log",
     "model/*.txt", "model/*.json",
 ]

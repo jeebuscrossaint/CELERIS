@@ -4,7 +4,9 @@
 #   research/r1/overnight.sh night1   # G2: #57 tests + power-efficiency rerun   (done 12-06)
 #   research/r1/overnight.sh night2a  # round-2 tests (#62) + test libraries at 13 band points (~3.5 h)
 #   research/r1/overnight.sh night2b  # the 42 published libraries at 13 band points (~6 h)
-#   research/r1/overnight.sh night3   # D_S (2 um grid) on the 13-point libraries + LPA cut
+#   research/r1/overnight.sh night3   # D_S (2 um grid) on the 13-point libraries + LPA cut   (done 12-14)
+#   research/r1/overnight.sh night4   # after G3 (mock review #2 items 5, 6): oracle picker / coverage /
+#                                     # 2nd focal length (~0.5-1 h) + full-wave 1D lens vs LPA (~1 h)
 #
 # Each step runs even if an earlier one fails; research/r1/out/STATUS-<batch> records
 # start/end/exit of every step. Results resume on rerun (existing JSON is skipped).
@@ -14,7 +16,7 @@ cd /home/amarnath/Projects/CELERIS || exit 1
 export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib  # pip MKL (until R1.8 adds an RPATH)
 P=$HOME/.venvs/celeris/bin/python
 B=${1:-}
-case "$B" in night1|night2a|night2b|night3) ;; *) echo "usage: $0 night1|night2a|night2b|night3" >&2; exit 2 ;; esac
+case "$B" in night1|night2a|night2b|night3|night4) ;; *) echo "usage: $0 night1|night2a|night2b|night3|night4" >&2; exit 2 ;; esac
 ST=research/r1/out/STATUS-$B
 LOG=research/r1/out/logs-$B
 mkdir -p "$LOG"
@@ -75,6 +77,13 @@ if [ "$B" = night3 ]; then
   step cov-full-B13      research/r1/coverage.py run --config full --n-band 13
   # LPA check with the 0.45 rad linear-phase cut reported
   step lpa-M12-cut       research/r1/lpa_check.py --M 12 --json research/r1/out/lpa-M12-cut.json  # ~1 min
+fi
+if [ "$B" = night4 ]; then
+  # Post-freeze checks (exploratory, DEVIATIONS): is the prop aperture limit the picker or the library?
+  step prop-limit        research/r1/prop_limit.py --json research/r1/out/prop-limit.json          # ~0.5-1 h
+  # Full-wave 1D cylindrical lens vs the LPA (TiO2 ridges, TE/TM), then the harmonic-count check.
+  step lens1d-M8         research/r1/lens1d_check.py --apertures 12 18 24 --M 8 --json research/r1/out/lens1d-M8.json  # ~50 min
+  step lens1d-M6         research/r1/lens1d_check.py --apertures 12 --M 6 --json research/r1/out/lens1d-M6.json         # ~5 min
 fi
 step figures             research/r1/figures.py    # regenerate every figure that has data
 step manifest            research/r1/manifest.py   # index every output (sha256 + settings)
