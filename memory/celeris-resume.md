@@ -1,6 +1,6 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-12-07. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-14. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
 - **SPRINT MODE** (author, 12-05): JOSS parked, cadence rule dropped (CLAUDE.md "Process rules"). Research
@@ -47,6 +47,11 @@
   (1.51 fs at 13 pt, 0.34 at 25): resonant atoms. Both pre-registered fails = resonant span-setting atoms.
 - **Next compute (author says go):** night 2b (~6 h: the 36 full + full-M10 TiO₂ prop libraries at 13 pt),
   then night 3 (D_S coverage on all 13-pt libraries + lpa-M12-cut). Then G3 freeze (Claude decides).
+- **12-14: night 3 done (all exit 0, 00:09–03:43, engine 266ad930, HEAD bd2918d).** D_S (2 um grid) on all
+  13-pt libraries: pw, shapes, round2m10/m6, control, full-M10, full; figs 2-5 regenerated; manifest 352 files.
+  LPA M12 with the 0.45 rad cut: per-supercell span error still up to +0.995 fs (random2), so the cut does NOT
+  remove the LPA span error. Logs: research/r1/out/logs-night3/. **All planned R1 compute is done.**
+  **Next (no compute):** G3 freeze (Claude decides, record why), mock review #2, writing order for the author.
 - `paper/ao/`: skeleton + r1.bib + Optica universal template (author installed texlive-fontsextra/latexextra;
   still needs `texlive-plaingeneric` for binhex.tex). Practice drafts 00/01/03/04/09/10 in paper/ao-practice/.
 - **Next (no compute):** rewrite practice paper with round 2 + resonance-limit framing; missing citations;
