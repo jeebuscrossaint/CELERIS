@@ -151,6 +151,23 @@ CONFIGS = {
                    ("tio2", "sio2", 0.7, "pb", 0.30, 0.06),       # R2-6
                    ("si3n4", "sio2", 1.3, "pb", 0.30, 0.06)],     # R2-7
     ),
+    # Round-3 pre-registered tests (model/predict3.py, tag r1-prereg-v3), measured at 13 band
+    # points (run with --n-band 13). Breaks the dev set's material-period-substrate tie.
+    "round3m6": dict(
+        band=(0.470, 0.670), n_band=7, M=6, n_fill=12, min_feature_um=0.06,
+        min_gap_um=0.06, period_margin=0.95,
+        libraries=[("gan", "sio2", 1.2, "prop", 0.30, 0.06),      # R3-1
+                   ("si3n4", "sio2", 1.0, "prop", 0.20, 0.06),    # R3-2
+                   ("gan", "sio2", 0.8, "pb", 0.30, 0.06),        # R3-3
+                   ("tio2", "sio2", 1.0, "pb", 0.25, 0.06),       # R3-4
+                   ("tio2", "sio2", 0.9, "pb", 0.30, 0.06),       # R3-5
+                   ("tio2", "sio2", 1.1, "pb", 0.30, 0.06)],      # R3-6
+    ),
+    "round3m10": dict(
+        band=(0.470, 0.670), n_band=7, M=10, n_fill=12, min_feature_um=0.06,
+        min_gap_um=0.06, period_margin=0.95,
+        libraries=[("tio2", "sio2", 1.2, "prop", 0.25, 0.06)],    # R3-7
+    ),
 }
 
 

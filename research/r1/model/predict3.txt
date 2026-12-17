@@ -1,0 +1,37 @@
+ROUND 3 (pre-registered 2026-12-17). T1 pass: model/RCWA span in [0.90, 1.10]; T2/T4 pass: |D_S - D_pred| <= 4 um; T3 flag: fraction(s >= 0.45) >= 0.25
+T2 tolerance fixed from the 22 dev PB libraries (all D_S,std = 20 um): tau_tol = 2.564 fs
+
+id    material/sub kind    H    P   w   M   span T1 RCWA range flagfr      T3 D_pred  T2 range
+R3-1  gan/sio2     prop 1.20  300  60   6   7.42   6.74-8.24     0.12   clear 
+R3-2  si3n4/sio2   prop 1.00  200  60   6   2.19   1.99-2.43     0.00   clear 
+R3-3  gan/sio2     pb   0.80  300  60   6   4.21   3.83-4.68     0.00   clear     32   28-36  
+R3-4  tio2/sio2    pb   1.00  250  60   6   5.21   4.74-5.79     0.00   clear     34   30-38  
+R3-5  tio2/sio2    pb   0.90  300  60   6   5.23   4.76-5.81     0.00   clear     34   30-38  
+R3-6  tio2/sio2    pb   1.10  300  60   6   6.39   5.81-7.10     0.25    FLAG     36   32-40  
+R3-7  tio2/sio2    prop 1.20  250  60  10   7.07   6.43-7.86     0.00   clear 
+
+T4: PB D_S at f/2 = 32.335 um (development libraries; RCWA span and own tolerance at f)
+library                                       span DS_std(f) tau_tol D_pred(f/2)     range flagfr
+f:pb-gan-on-al2o3-H0.40                       1.11      20.0    2.56          16   12-20     0.00
+f:pb-gan-on-al2o3-H0.60                       2.59      20.0    2.56          20   16-24     0.00
+f:pb-gan-on-al2o3-H0.80                       3.47      20.0    2.56          20   16-24     0.00
+f:pb-gan-on-al2o3-H1.00                       4.81      20.0    2.56          24   20-28     0.00
+f:pb-gan-on-al2o3-H1.20                       5.36      20.0    2.56          24   20-28     0.00
+f:pb-gan-on-al2o3-H1.50                       7.34      20.0    2.56          28   24-32     0.02
+f:pb-si3n4-on-sio2-H0.40                      0.53      20.0    2.56          14   10-18     0.00
+f:pb-si3n4-on-sio2-H0.60                      1.42      20.0    2.56          16   12-20     0.00
+f:pb-si3n4-on-sio2-H0.80                      2.46      20.0    2.56          18   14-22     0.00
+f:pb-si3n4-on-sio2-H1.00                      2.91      20.0    2.56          20   16-24     0.00
+f:pb-si3n4-on-sio2-H1.20                      3.70      20.0    2.56          22   18-26     0.00
+f:pb-si3n4-on-sio2-H1.50                      4.60      20.0    2.56          22   18-26     0.00
+f:pb-tio2-on-sio2-H0.40                       2.20      20.0    2.56          18   14-22     0.00
+f:pb-tio2-on-sio2-H0.60                       3.00      20.0    2.56          20   16-24     0.00
+f:pb-tio2-on-sio2-H0.80                       5.10      20.0    2.56          24   20-28     0.02
+f:pb-tio2-on-sio2-H1.00                       5.74      20.0    2.56          24   20-28     0.02
+f:pb-tio2-on-sio2-H1.20                       8.11      20.0    2.56          28   24-32     0.47  FLAG
+f:pb-tio2-on-sio2-H1.50                       9.26      20.0    2.56          30   26-34     0.63  FLAG
+c:pb-gan-on-sio2-H1.00                        5.54      20.0    2.56          24   20-28     0.02
+c:pb-tio2-on-al2o3-H1.00                      5.22      20.0    2.56          24   20-28     0.00
+r:pb-si3n4-on-sio2-H1.30-P300-w60             4.21      20.0    2.56          22   18-26     0.00
+r:pb-tio2-on-sio2-H0.70-P300-w60              4.85      20.0    2.56          24   20-28     0.00
+(22 libraries)
