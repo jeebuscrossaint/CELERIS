@@ -147,3 +147,23 @@ ones marked metadata-only still need reading.
   Nat. Commun. 2017 + Nat. Nanotechnol. 2018; Chen Nat. Nanotechnol. 2018 + Nat. Commun. 2019; Arbabi Optica
   4, 625 (2017); Khorasaninejad Nano Lett. 17, 1819 (2017); Chung & Miller OE 28, 6945 (2020); Pestourie OE
   26, 33732 (2018) (LPA validity). Verify every reference against the DOI before it enters r1.bib.
+
+## 2026-12-17 — Buisine et al. arXiv:2610.08047 read in full (HTML; PDF text not retrievable; HTML chars ~80k–140k summarized only)
+"Beyond Group Delay: Fundamental Limits of Achromatic Metasurfaces" — R. Buisine, N. Kossowski (equal), A. Patoux,
+P. Genevet, R. Colom, S. Khadir (Université Côte d'Azur, CNRS-CRHEA; Genevet also Colorado School of Mines).
+- What they do: GaN pixelated C4 atoms (10×10 of 30 nm pixels, 2^15 atoms), h 1 µm, Al₂O₃, **P fixed 350 nm**, FDTD
+  (Lumerical) 400–800 nm; ~4000 atoms after |t|min ≥ 0.9; phase/GD/GDD correlation shown visually (Fig. 3b), no
+  coverage metric. Span is SAMPLED, not predicted; only analytic span = "first approximation" Δτ ≈ (n_mat − 1)h/c
+  (= our bulk baseline family). No PB, no period sweep.
+- **Their Eq. 15 is our D_lib / span → aperture formula**: D = 2f√([1 + (c/f)Δβ]² − 1). CITE IT as the source of the
+  perfect-regime size bound; our D_pred adds a measured Strehl-0.8 tolerance term (span + τ_tol) — that addition and
+  the PB/prop split are ours. Quasi-achromatic regime: their Eq. 14 (Strehl expansion, V_mn variances/covariances).
+- Their conclusion: aperture "exactly determined by the range of group delay" (achromatic/quasi boundary); GD range
+  "necessary but not sufficient", atoms "must share the same effective index dispersion" = the coverage idea.
+  So "coverage binds prop" CONFIRMS Buisine/Shrestha inside our mechanism split; not a discovery.
+- What stays ours: zero-parameter Bloch-mode span predictor (beats the bulk-index family out of sample), the period
+  lever, pre-registered tests, PB span-limited vs prop coverage-limited split with measured coverage, the tolerance term.
+- Also cite: Dong & Yan, npj Nanophotonics 3, 28 (2026-05-22), review: GD span "fundamentally limited by the structure
+  height and its group index" (qualitative law, no model) — https://www.nature.com/articles/s44310-026-00127-3.
+- Presutti & **Monticone**, Optica 7, 624 (2020) (not Capasso): map D_lib onto their delay-bandwidth bound (physics referee).
+- Ye et al. JOSA B 10.1364/JOSAB.619255: still unread (author must read in browser).
