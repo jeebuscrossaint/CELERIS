@@ -1,0 +1,26 @@
+Dev set: the 36 published 13-point libraries (TiO2 prop at M 10), iid bootstrap 95 % CI
+ thr 0.30  (measured span changed vs 0.30 in 0/18 prop, 0/18 PB libraries; 0 libraries have < 2 atoms at thr)
+   Bloch fully predictive  n 36  RMS 0.34 fs [0.25, 0.42]  bias -0.15  MAPE  7.7 %
+   Bloch RCWA-kept atoms   n 36  RMS 0.38 fs [0.26, 0.48]  bias -0.25  MAPE  6.2 %
+     prop fully predictive n 18  RMS 0.38 fs [0.26, 0.49]  bias -0.28  MAPE  6.6 %
+     pb   fully predictive n 18  RMS 0.28 fs [0.16, 0.40]  bias -0.02  MAPE  8.8 %
+ thr 0.40  (measured span changed vs 0.30 in 0/18 prop, 18/18 PB libraries; 1 libraries have < 2 atoms at thr)
+   Bloch fully predictive  n 35  RMS 0.38 fs [0.30, 0.47]  bias -0.08  MAPE 20.1 %
+   Bloch RCWA-kept atoms   n 35  RMS 0.36 fs [0.25, 0.45]  bias -0.23  MAPE  6.2 %
+     prop fully predictive n 18  RMS 0.38 fs [0.26, 0.49]  bias -0.28  MAPE  6.6 %
+     pb   fully predictive n 17  RMS 0.38 fs [0.25, 0.52]  bias +0.15  MAPE 34.4 %
+ thr 0.50  (measured span changed vs 0.30 in 0/18 prop, 18/18 PB libraries; 3 libraries have < 2 atoms at thr)
+   Bloch fully predictive  n 33  RMS 0.41 fs [0.33, 0.49]  bias -0.07  MAPE  9.4 %
+   Bloch RCWA-kept atoms   n 33  RMS 0.37 fs [0.27, 0.46]  bias -0.24  MAPE  6.7 %
+     prop fully predictive n 18  RMS 0.38 fs [0.26, 0.49]  bias -0.28  MAPE  6.6 %
+     pb   fully predictive n 15  RMS 0.44 fs [0.32, 0.56]  bias +0.19  MAPE 12.8 %
+
+Held-out: the 13 registered span predictions (made at thr 0.30) vs RCWA span at thr
+ thr 0.30  registered numbers          n 13  RMS 0.39 fs [0.21, 0.56]  bias -0.23  MAPE  6.7 %
+            PB model recomputed at thr  n 13  RMS 0.39 fs [0.22, 0.56]  bias -0.23  MAPE  6.7 %  (PB predictions: tio2 H0.7: 3.84, si3n4 H1.3: 3.97)
+ thr 0.40  registered numbers          n 13  RMS 0.26 fs [0.17, 0.34]  bias -0.13  MAPE  5.0 %
+            PB model recomputed at thr  n 13  RMS 0.26 fs [0.17, 0.34]  bias -0.14  MAPE  5.1 %  (PB predictions: tio2 H0.7: 3.80, si3n4 H1.3: 3.84)
+ thr 0.50  registered numbers          n 13  RMS 0.29 fs [0.20, 0.37]  bias -0.09  MAPE  6.0 %
+            PB model recomputed at thr  n 13  RMS 0.27 fs [0.19, 0.35]  bias -0.14  MAPE  5.6 %  (PB predictions: tio2 H0.7: 3.58, si3n4 H1.3: 3.59)
+
+(thr < 0.30, e.g. 0.20: not computable from stored JSON; atoms below 0.30 are not stored.)

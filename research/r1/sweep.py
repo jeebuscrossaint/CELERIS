@@ -105,6 +105,13 @@ CONFIGS = {
                    for (m, s) in [("tio2", "al2o3"), ("gan", "sio2")]
                    for k in ("prop", "pb")],
     ),
+    # M-convergence of the worst PB libraries (mock review #3, physics referee; exploratory):
+    # run with --M 10 at 7 band points and compare against "full" (M = 6, 7 points), as mcheck.
+    "mcheck2": dict(
+        band=(0.470, 0.670), n_band=7, M=6, n_fill=12, min_feature_um=0.06,
+        min_gap_um=0.06, period_margin=0.95,
+        libraries=[("tio2", "sio2", 1.2, "pb"), ("tio2", "sio2", 1.5, "pb"), ("gan", "al2o3", 1.5, "pb")],
+    ),
     # Pre-registered test B+C (#57): period P and minimum feature w as levers.
     # TiO2 prop on fused silica, H = 1.0, M = 10. Each entry carries (P, w) as an
     # override: the period is NOT chosen by the period rule, and w is both the

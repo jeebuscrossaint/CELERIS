@@ -1,0 +1,50 @@
+test           RCWA13 RCWA25  Bloch   bulk    a*H  lookA  lookB
+#57 P300 w40     6.77   6.71   6.90   6.17   7.20   6.66   6.66
+#57 P250 w50     6.59   6.49   6.07   6.17   7.20   6.66    nan
+#57 P300 w100    5.88   5.89   5.93   6.17   7.20   6.66   6.66
+#57 P200 w60     4.37   4.34   4.48   6.17   7.20   6.66    nan
+#57 holes        1.51   0.34   1.22    nan    nan    nan    nan
+#57 cross        5.24   5.15   4.88   6.17   7.20   6.66    nan
+R2-1             6.20   6.34   5.89   6.17   7.20   6.66    nan
+R2-2             6.33   6.17   5.89   6.17   7.20   6.66    nan
+R2-3             3.71   3.70   3.70   4.63   4.49   4.35    nan
+R2-4             3.12   3.11   3.23   4.47   4.47   4.51    nan
+R2-5             4.40   4.19   4.14   3.70   4.32   4.13   4.13
+R2-6             4.85   4.86   3.84   4.32   4.32   4.05   4.05
+R2-7             4.21   4.19   3.97   5.02   3.84   4.00   4.00
+
+(a)+(d) Bloch, all 13 registered span predictions; 95 % bootstrap CI (10 000 resamples, seed 20261217)
+  holes at 13 points (registered protocol): n 13
+    RMS  0.39 fs  [0.22, 0.56]
+    bias -0.23 fs  [-0.41, -0.07]   under-predicted 9/13 (two-sided sign test p 0.27)
+    MAPE 6.7 %  [3.7, 10.4]
+  holes at 25 points (others at 13): n 13
+    RMS  0.45 fs  [0.24, 0.62]
+    bias -0.14 fs  [-0.37, +0.10]   under-predicted 8/13 (two-sided sign test p 0.58)
+    MAPE 25.5 %  [3.8, 66.3]
+
+(b) paired RMS(baseline) - RMS(Bloch) on the libraries where the baseline is defined (13-point spans)
+  bulk     n 12  RMS 0.86 vs Bloch 0.39  diff +0.46 fs [+0.07, +0.87]  (all but holes)
+  aH       n 12  RMS 1.25 vs Bloch 0.39  diff +0.86 fs [+0.27, +1.40]  (all but holes)
+  lookupA  n 12  RMS 0.97 vs Bloch 0.39  diff +0.58 fs [+0.08, +1.05]  (all but holes)
+  lookupB  n  5  RMS 0.52 vs Bloch 0.48  diff +0.04 fs [-0.16, +0.46]  (#57 P300 w40, #57 P300 w100, R2-5, R2-6, R2-7)
+      #57 P300 w40   RCWA 6.77  lookupB err -0.11  Bloch err +0.13
+      #57 P300 w100  RCWA 5.88  lookupB err +0.78  Bloch err +0.05
+      R2-5           RCWA 4.40  lookupB err -0.27  Bloch err -0.26
+      R2-6           RCWA 4.85  lookupB err -0.80  Bloch err -1.01
+      R2-7           RCWA 4.21  lookupB err -0.20  Bloch err -0.24
+
+(c) pass rates under the registered windows (pred/RCWA13: #57 [0.85, 1.05], #62 [0.90, 1.10]); Wilson 95 % CI
+  Bloch    all defined     11/13  [0.58, 0.96]
+  Bloch    12 (holes out)  11/12  [0.65, 0.99]
+  bulk     all defined      5/12  [0.19, 0.68]
+  aH       all defined      2/12  [0.05, 0.45]
+  lookupA  all defined      6/12  [0.25, 0.75]
+  lookupB  all defined      3/ 5  [0.23, 0.88]
+  #57 B+C (4 (P, w) spans) alone: Bloch 4/4, bulk 3/4, aH 0/4, lookupA 2/4
+  Non-span registered tests:
+    #57 qualitative 1 (P 200 span > 20 % below each other (P, w)) and qualitative 2 (period effect >= 2x
+    the w effect) need a predictor that sees P and w: bulk, a*H and lookupA give one value for all four
+    (P, w) libraries, so they fail both. #57 union (pillars+holes+cross within 0.3 fs of pillars) and
+    #62 substrate (silica vs sapphire within 10 %) are scored on RCWA alone: any predictor that ignores
+    shape family or substrate 'passes' them, so they do not discriminate between predictors.
