@@ -1,8 +1,16 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-12-16. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-17. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
+- **12-17 (overnight, author: "work with agents, run any compute they recommend, until I wake"):** review-2 items 1–4 done;
+  FP unwrap bug fixed (FP neutral); **mock review #3** (4 agents) → `memory/r1-referee-review-3.md` (all MAJOR, ~55 % → ~70 %
+  with round 3). **Round 3 PRE-REGISTERED: issue #63, tag r1-prereg-v3** (predict3.txt; scorer `model/test_round3.py`).
+  Running/queued (check `research/r1/out/STATUS-*`): `mcheck2` (M10 on pb-tio2 H1.2/1.5, pb-gan H1.5, 7 pts, compare vs
+  out/full), `night5` (round 3 + f/2 + PB rotation + oblique), `night6` chained after night5 (prop oracle coverage on 32
+  prop libs + audit reruns). **Next:** score round 3 → comment on #63 (pass/fail, never edit numbers) → DEVIATIONS +
+  freeze; read mcheck2/rotation/oblique/prop-limit-all; figures per editor list (review-3 file); confirm/explore ledger.
+  Buisine read in full: their Eq. 15 = our span→aperture formula (cite); see r1-literature-check.md.
 - **12-16: NIGHT 4 DONE (22:53–23:51, all exit 0, engine 266ad930). ALL planned R1 compute is now done.**
   Read with the pre-fixed rules: `research/r1/model/night4_readout.txt`, DEVIATIONS row 2026-12-16.
   (i) LIBRARY BINDS in all 5 libraries at f and 2f; prop coverage at D_S 0.40–0.82 (measured now), PB 0.93–1.00;
