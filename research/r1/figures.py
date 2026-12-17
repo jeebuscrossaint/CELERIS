@@ -31,7 +31,8 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
+import matplotlib.colors as mcolors  # noqa: E402
 import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -104,9 +105,12 @@ def fig1():
         for r in rec:
             lab, c, mk = MAT[r["mat"]]
             filled = r["kind"] == "prop"
-            ax.scatter(r["meas"], r[col], s=22 if r["cfg"] == "full" else 30, marker=mk,
-                       facecolor=c if filled else "white", edgecolor=c if r["cfg"] == "full" else INK,
-                       linewidth=1.0, zorder=3)
+            swap = r["cfg"] != "full"  # substrate swap: drawn above the held-out stars
+            ax.scatter(r["meas"], r[col], s=30 if swap else 22, marker=mk,
+                       facecolor=(mcolors.to_rgba(c, 0.45) if swap else c) if filled
+                       else ("none" if swap else "white"),
+                       edgecolor=INK if swap else c, linewidth=1.2 if swap else 1.0,
+                       zorder=5 if swap else 3)
         y = np.array([r["meas"] for r in rec if r["cfg"] == "full"])
         p = np.array([r[col] for r in rec if r["cfg"] == "full"])
         rms = np.sqrt(np.mean((p - y) ** 2)); mape = 100 * np.mean(np.abs(p - y) / y)
@@ -134,12 +138,12 @@ def fig1():
         if f.exists():
             held.append((json.loads(f.read_text())["curve"][0]["span_fs"], ps))
     for m_, p_ in held:
-        axs[0].scatter(m_, p_, marker="*", s=70, facecolor=INK, edgecolor="white", linewidth=0.6, zorder=4)
+        axs[0].scatter(m_, p_, marker="*", s=34, facecolor=INK, edgecolor="white", linewidth=0.4, zorder=4)
     hs = [plt.Line2D([], [], ls="", marker=MAT[m][2], color=MAT[m][1], label=MAT[m][0]) for m in MAT]
     hs += [plt.Line2D([], [], ls="", marker="o", color=INK2, label="propagation phase"),
            plt.Line2D([], [], ls="", marker="o", mfc="white", color=INK2, label="PB"),
-           plt.Line2D([], [], ls="", marker="o", mfc="white", mec=INK, label="substrate swap"),
-           plt.Line2D([], [], ls="", marker="*", ms=9, mfc=INK, mec="white", label="pre-registered test")]
+           plt.Line2D([], [], ls="", marker="o", mfc="none", mec=INK, mew=1.2, label="substrate swap"),
+           plt.Line2D([], [], ls="", marker="*", ms=7, mfc=INK, mec="white", label="pre-registered test")]
     fig.legend(handles=hs, loc="lower center", ncol=7, frameon=False, bbox_to_anchor=(0.5, -0.08),
                columnspacing=1.0, handletextpad=0.3)
     save(fig, "fig1_estimates_vs_rcwa")
@@ -195,10 +199,13 @@ def fig3():
         d = json.loads(f.read_text())
         meas.append((round(d["period_um"] * 1000), round(d["min_feature_um"] * 1000), d))
     for P, w, d in meas:
-        ax.scatter(P, d["curve"][0]["eta_pm"], marker="D", s=26, facecolor="white",
-                   edgecolor=INK, linewidth=1.2, zorder=4)
-        ax.annotate(f"w{w}", (P, d["curve"][0]["eta_pm"]), textcoords="offset points",
-                    xytext=(5, -3), fontsize=6, color=INK2)
+        y = d["curve"][0]["eta_pm"]
+        ax.scatter(P, y, marker="D", s=26, facecolor="white", edgecolor=INK, linewidth=1.2, zorder=4)
+        # Points closer than 0.03 at the same period: the upper label goes up, the lower one down.
+        near = [d2["curve"][0]["eta_pm"] for P2, w2, d2 in meas
+                if P2 == P and w2 != w and abs(d2["curve"][0]["eta_pm"] - y) < 0.03]
+        dy = -3 if not near else (2 if y >= max(near) else -9)
+        ax.annotate(f"w{w}", (P, y), textcoords="offset points", xytext=(5, dy), fontsize=6, color=INK2)
     ax.set_xlabel("lattice period P (nm)")
     ax.set_ylabel(r"$\eta_\mathrm{PM}$ (fraction of bound)")
     ax.set_xticks(Ps * 1000)
@@ -236,7 +243,8 @@ def fig4():
         ax.set_xlabel("periodic (LPA) delay (fs)")
         ax.set_ylabel("delay inside supercell (fs)")
     axs[0].legend(frameon=False, fontsize=6.5, loc="upper left")
-    fig.suptitle(f"{d['material']} ridges, P = {d['period_um']*1000:.0f} nm, H = {d['height_um']} um, "
+    matl = {"tio2": "TiO$_2$", "si3n4": "Si$_3$N$_4$", "gan": "GaN"}.get(d["material"], d["material"])
+    fig.suptitle(f"{matl} ridges, P = {d['period_um']*1000:.0f} nm, H = {d['height_um']} $\\mu$m, "
                  f"{d['n_atoms']} atoms, M = {d['M_cell']}/cell", fontsize=7, color=INK2, y=1.02)
     save(fig, "fig4_lpa_check")
 
