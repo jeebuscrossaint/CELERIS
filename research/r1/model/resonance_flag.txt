@@ -1,0 +1,65 @@
+53 libraries, 2342 atoms, 774 geometries
+
+(a) per atom: n 2342, RCWA phase-fit RMS > 0.7 rad: 17
+    AUC of s = 0.848  -> SUCCESS (rule: >= 0.80)
+    flag s >= 0.45: flagged 127, sensitivity 0.65, specificity 0.95, PPV 0.09
+    prop: n  712, bad   3, AUC 0.836, sens 0.33, spec 0.97
+    pb  : n 1630, bad  14, AUC 0.848, sens 0.71, spec 0.94
+    Spearman(s, RCWA phase-fit RMS) = 0.831
+
+(b) per library: flagged fraction (s >= 0.45), RCWA bad fraction (> 0.7 rad), max s
+  * pb-tio2-on-sio2-H1.50                        n  86  flagged 0.63  bad 0.12  max s 0.75
+    prop-tio2-on-sio2-H1.50                      n  23  flagged 0.48  bad 0.09  max s 0.98
+  * pb-tio2-on-sio2-H1.20                        n  94  flagged 0.47  bad 0.02  max s 0.70
+    prop-tio2-on-sio2-H1.20                      n  23  flagged 0.26  bad 0.04  max s 0.66
+    prop-tio2-on-sio2-H1.00-P300-w100            n  23  flagged 0.09  bad 0.00  max s 0.54
+    prop-tio2-on-sio2-H0.80                      n  24  flagged 0.04  bad 0.00  max s 0.52
+    prop-gan-on-al2o3-H1.50                      n  24  flagged 0.04  bad 0.00  max s 0.48
+    pb-tio2-on-sio2-H0.80                        n  90  flagged 0.02  bad 0.00  max s 0.48
+    pb-gan-on-al2o3-H1.50                        n  90  flagged 0.02  bad 0.00  max s 0.45
+    pb-tio2-on-sio2-H1.00                        n  94  flagged 0.02  bad 0.00  max s 0.46
+    control/pb-gan-on-sio2-H1.00                 n  98  flagged 0.02  bad 0.00  max s 0.46
+  * pb-tio2-on-sio2-H0.70-P300-w60               n  76  flagged 0.00  bad 0.03  max s 0.42
+    cross-tio2-on-sio2-H1.00-P300-w60            n  11  flagged 0.00  bad 0.00  max s 0.43
+    prop-tio2-on-sio2-H1.00-P250-w60             n  23  flagged 0.00  bad 0.00  max s 0.43
+    prop-tio2-on-al2o3-H1.00-P250-w60            n  23  flagged 0.00  bad 0.00  max s 0.43
+    prop-tio2-on-sio2-H0.60                      n  23  flagged 0.00  bad 0.00  max s 0.43
+    control/pb-tio2-on-al2o3-H1.00               n  86  flagged 0.00  bad 0.00  max s 0.40
+    prop-tio2-on-sio2-H1.00                      n  21  flagged 0.00  bad 0.00  max s 0.40
+    pb-gan-on-al2o3-H1.20                        n  92  flagged 0.00  bad 0.00  max s 0.39
+    prop-tio2-on-sio2-H1.00-P300-w40             n  23  flagged 0.00  bad 0.00  max s 0.39
+    prop-gan-on-al2o3-H1.20                      n  24  flagged 0.00  bad 0.00  max s 0.39
+    prop-tio2-on-sio2-H1.00-P250-w50             n  24  flagged 0.00  bad 0.00  max s 0.38
+    control/prop-tio2-on-al2o3-H1.00             n  22  flagged 0.00  bad 0.00  max s 0.37
+    pb-tio2-on-sio2-H0.60                        n  76  flagged 0.00  bad 0.00  max s 0.35
+  * holes-tio2-on-sio2-H1.00-P300-w60            n  23  flagged 0.00  bad 0.00  max s 0.33
+    prop-gan-on-al2o3-H1.00                      n  24  flagged 0.00  bad 0.00  max s 0.33
+    prop-si3n4-on-sio2-H1.50                     n  23  flagged 0.00  bad 0.00  max s 0.33
+    pb-gan-on-al2o3-H1.00                        n  84  flagged 0.00  bad 0.00  max s 0.32
+    control/prop-gan-on-sio2-H1.00               n  24  flagged 0.00  bad 0.00  max s 0.32
+    pb-gan-on-al2o3-H0.80                        n  76  flagged 0.00  bad 0.00  max s 0.29
+    prop-gan-on-al2o3-H0.60                      n  24  flagged 0.00  bad 0.00  max s 0.28
+    prop-tio2-on-sio2-H0.60-P300-w40             n  23  flagged 0.00  bad 0.00  max s 0.28
+    prop-tio2-on-sio2-H0.40                      n  23  flagged 0.00  bad 0.00  max s 0.27
+    pb-si3n4-on-sio2-H1.50                       n  92  flagged 0.00  bad 0.00  max s 0.26
+    pb-si3n4-on-sio2-H1.30-P300-w60              n  90  flagged 0.00  bad 0.00  max s 0.24
+    prop-tio2-on-sio2-H1.00-P200-w60             n  24  flagged 0.00  bad 0.00  max s 0.24
+    pb-si3n4-on-sio2-H1.20                       n  80  flagged 0.00  bad 0.00  max s 0.23
+    pb-gan-on-al2o3-H0.60                        n  56  flagged 0.00  bad 0.00  max s 0.23
+    pb-tio2-on-sio2-H0.40                        n  54  flagged 0.00  bad 0.00  max s 0.23
+    prop-gan-on-al2o3-H0.80                      n  24  flagged 0.00  bad 0.00  max s 0.23
+    prop-si3n4-on-sio2-H1.20                     n  23  flagged 0.00  bad 0.00  max s 0.22
+    pb-si3n4-on-sio2-H0.80                       n  60  flagged 0.00  bad 0.00  max s 0.21
+    prop-si3n4-on-sio2-H0.80                     n  23  flagged 0.00  bad 0.00  max s 0.19
+    prop-si3n4-on-sio2-H0.60                     n  24  flagged 0.00  bad 0.00  max s 0.16
+    prop-si3n4-on-sio2-H0.40                     n  23  flagged 0.00  bad 0.00  max s 0.15
+    prop-gan-on-al2o3-H0.80-P200-w60             n  24  flagged 0.00  bad 0.00  max s 0.15
+    pb-si3n4-on-sio2-H1.00                       n  74  flagged 0.00  bad 0.00  max s 0.15
+    prop-si3n4-on-sio2-H1.00                     n  24  flagged 0.00  bad 0.00  max s 0.14
+    pb-si3n4-on-sio2-H0.60                       n  42  flagged 0.00  bad 0.00  max s 0.13
+    prop-si3n4-on-sio2-H1.20-P250-w60            n  24  flagged 0.00  bad 0.00  max s 0.12
+    prop-gan-on-al2o3-H0.40                      n  24  flagged 0.00  bad 0.00  max s 0.11
+    pb-gan-on-al2o3-H0.40                        n  28  flagged 0.00  bad 0.00  max s 0.10
+    pb-si3n4-on-sio2-H0.40                       n  12  flagged 0.00  bad 0.00  max s 0.08
+
+    problem libraries flagged fraction min 0.00 vs others max 0.48 -> separates: NO

@@ -18,16 +18,16 @@ reference; ceiling "2–13 %" → 5.5–12.7 %; Khalilian "3.6 fs exceeded by th
   20 µm diffractive baseline; "coverage binds" is inferred), period magnitudes, LPA relative numbers.
 
 ## Open — Claude, no compute (next session, in this order)
-1. **A-priori resonance flag** to replace the post-hoc 0.7 rad cut: e.g. zero-order content of the 2nd
+1. **DONE 12-17 (`model/resonance_flag.txt`): per-atom AUC 0.848 PASS; library test NO — explains TiO₂ PB H≥1.2 D_S misses, not holes/R2-6.** **A-priori resonance flag** to replace the post-hoc 0.7 rad cut: e.g. zero-order content of the 2nd
    Bloch mode, or mode-count, from `neff_cache_M6.json`; test whether it flags holes, R2-6 and TiO₂ PB
    H1.2/H1.5 and NOT the passing libraries. If it works, the two fails and the two D_S misses get one
    predictive explanation. (rigour #4)
-2. PB delay definition check: τ = (τx + τy)/2 vs the group delay of arg(a_cross) when |tx| ≠ |ty|
+2. **DONE 12-17 (`model/pb_delay_def.txt`): engine already uses arg(a_cross); model-side gap ≤ 0.03 fs RMS in 20/22, TiO₂ PB H1.2/H1.5 0.7/1.0 fs.** PB delay definition check: τ = (τx + τy)/2 vs the group delay of arg(a_cross) when |tx| ≠ |ty|
    (existing library data). (review #1 item 7, still open)
-3. Figure polish: fig 1 stars hide the substrate-swap rings (draw stars smaller / rings on top);
+3. **DONE 12-17 (e9aa17d).** Figure polish: fig 1 stars hide the substrate-swap rings (draw stars smaller / rings on top);
    fig 3 w40/w60 labels overlap, and the w50 RCWA point (0.483) sits above every model curve (state it);
    fig 4 title says lowercase "tio2".
-4. Per-atom accuracy on all 36 libraries (only the test libraries have it, `per_atom_b13.txt`).
+4. **DONE 12-17 (`model/per_atom_all.txt`): pooled 0.40 fs RMS (prop 0.20, PB 0.45; TiO₂ PB H1.2/1.5 0.86/1.31).** Per-atom accuracy on all 36 libraries (only the test libraries have it, `per_atom_b13.txt`).
 
 ## Open — needs the author's go (long runs / compute)
 5. **DONE 12-16 (night 4, `model/night4_readout.txt`): library binds in all 5; prop coverage 0.40–0.82 at D_S, PB 0.93–1.00.** Prop "coverage binds" measured, not inferred: an oracle picker (per site, minimise band phase error) +
