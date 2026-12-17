@@ -126,7 +126,12 @@ EXPLORATORY (everything else; development set = the 36 libraries the model was b
   Cause unknown. The single-mode Fabry–Pérot variant does NOT fix it (0.39 → 0.39 fs). **CORRECTED 12-17:** the
   old "FP is worse at H ≥ 0.8 (1.57 vs 0.34 fs)" was a 2π unwrap slip in `fp_model.py` (fixed); FP is NEUTRAL
   everywhere (all 0.34 → 0.33, H ≥ 0.8 0.34 → 0.33 fs). Never attribute thin-H to interface reflections; never
-  say FP makes the model worse.
+  say FP makes the model worse. WHY neutral (physics referee, check numbers yourself): FP fringe spacing in ω is
+  Δω ≈ πc/(n_g H) ≈ 0.31 rad/fs for n_g 3, H 1 µm; the band 470–670 nm spans ω 2.81–4.01 rad/fs (1.2 rad/fs), i.e. ~4
+  fringes, which average out of a least-squares slope. Thin H has fewer fringes, but FP still did not fix thin H.
+- **Fig 2 physics (for the author):** n_g,Bloch > bulk n_g of the material at intermediate fill (e.g. 3.05 vs 2.85) is
+  waveguide dispersion (the mode's field moves into the pillar as ω rises, adding to material dispersion); the
+  turnover at high fill is the mode becoming bulk-like. Explain both where Fig 2 is described.
 - **L4 Scope:** one band (470–670 nm), one f (64.67 µm; 2f checked on 5 libraries, item 9), lens in air, square-lattice pillars, single etch;
   D_S depends on the picker (CELERIS's, documented).
 
