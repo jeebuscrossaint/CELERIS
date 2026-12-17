@@ -1,0 +1,61 @@
+library                          n drop   RMS RMS-off med|e|   bias | span ends (atom, err fs, phase-fit RMS rad)
+pb-gan-on-al2o3-H0.40           28    0  0.10    0.02   0.10  +0.10 | low pb 0.713x0.240 +0.06 (0.02), high pb 0.760x0.476 +0.08 (0.11)
+pb-gan-on-al2o3-H0.60           56    0  0.10    0.09   0.08  +0.05 | low pb 0.240x0.571 +0.05 (0.03), high pb 0.524x0.760 -0.33 (0.30)
+pb-gan-on-al2o3-H0.80           76    0  0.12    0.05   0.12  +0.11 | low pb 0.240x0.524 +0.11 (0.05), high pb 0.760x0.618 +0.07 (0.33)
+pb-gan-on-al2o3-H1.00           84    0  0.15    0.11   0.14  +0.10 | low pb 0.240x0.476 +0.10 (0.05), high pb 0.760x0.618 -0.25 (0.25)
+pb-gan-on-al2o3-H1.20           92    0  0.17    0.06   0.17  +0.16 | low pb 0.240x0.476 +0.12 (0.05), high pb 0.618x0.760 +0.11 (0.17)
+pb-gan-on-al2o3-H1.50           90    0  0.21    0.12   0.20  +0.17 | low pb 0.429x0.240 +0.14 (0.05), high pb 0.760x0.665 -0.12 (0.26)
+pb-si3n4-on-sio2-H0.40          12    0  0.02    0.01   0.02  +0.02 | low pb 0.800x0.255 +0.02 (0.02), high pb 0.800x0.418 +0.00 (0.06)
+pb-si3n4-on-sio2-H0.60          42    0  0.07    0.06   0.04  +0.02 | low pb 0.691x0.200 +0.02 (0.02), high pb 0.800x0.527 +0.05 (0.06)
+pb-si3n4-on-sio2-H0.80          60    0  0.11    0.11   0.06  +0.00 | low pb 0.200x0.582 +0.06 (0.03), high pb 0.582x0.800 -0.19 (0.12)
+pb-si3n4-on-sio2-H1.00          74    0  0.11    0.06   0.08  +0.10 | low pb 0.527x0.200 +0.05 (0.02), high pb 0.582x0.800 +0.00 (0.09)
+pb-si3n4-on-sio2-H1.20          80    0  0.09    0.07   0.08  +0.06 | low pb 0.200x0.527 +0.07 (0.03), high pb 0.636x0.800 -0.09 (0.30)
+pb-si3n4-on-sio2-H1.50          92    0  0.12    0.07   0.11  +0.10 | low pb 0.200x0.473 +0.09 (0.03), high pb 0.800x0.636 +0.07 (0.15)
+pb-tio2-on-sio2-H0.40           54    0  0.17    0.12   0.07  -0.12 | low pb 0.200x0.636 -0.00 (0.08), high pb 0.527x0.800 -0.37 (0.23)
+pb-tio2-on-sio2-H0.60           76    0  0.31    0.22   0.15  +0.22 | low pb 0.200x0.527 +0.10 (0.07), high pb 0.527x0.745 +0.17 (0.48)
+pb-tio2-on-sio2-H0.80           90    0  0.29    0.28   0.17  -0.03 | low pb 0.200x0.473 +0.15 (0.07), high pb 0.582x0.745 -0.56 (0.60)
+pb-tio2-on-sio2-H1.00           94    0  0.35    0.21   0.22  +0.28 | low pb 0.200x0.418 +0.14 (0.06), high pb 0.636x0.800 +0.11 (0.49)
+pb-tio2-on-sio2-H1.20           94    0  0.86    0.80   0.36  +0.32 | low pb 0.200x0.418 +0.17 (0.07), high pb 0.691x0.582 -0.96 (0.54)
+pb-tio2-on-sio2-H1.50           86    0  1.31    1.09   0.34  +0.72 | low pb 0.364x0.200 +0.17 (0.06), high pb 0.527x0.745 -0.16 (0.61)
+prop-gan-on-al2o3-H0.40         24    0  0.09    0.07   0.04  +0.05 | low ellipse 0.240 -0.01 (0.00), high rect 0.760 -0.08 (0.07)
+prop-gan-on-al2o3-H0.60         24    0  0.19    0.18   0.10  +0.02 | low ellipse 0.240 -0.00 (0.01), high ellipse 0.760 -0.61 (0.35)
+prop-gan-on-al2o3-H0.80         24    0  0.12    0.10   0.09  +0.05 | low ellipse 0.240 +0.00 (0.01), high ellipse 0.760 -0.23 (0.32)
+prop-gan-on-al2o3-H1.00         24    0  0.16    0.15   0.11  +0.06 | low ellipse 0.240 -0.00 (0.00), high rect 0.665 -0.47 (0.42)
+prop-gan-on-al2o3-H1.20         24    0  0.16    0.12   0.10  +0.10 | low ellipse 0.240 +0.00 (0.01), high ellipse 0.760 -0.05 (0.23)
+prop-gan-on-al2o3-H1.50         24    0  0.18    0.17   0.12  +0.07 | low ellipse 0.240 +0.00 (0.01), high rect 0.713 -0.30 (0.35)
+prop-si3n4-on-sio2-H0.40        23    0  0.11    0.10   0.02  -0.02 | low ellipse 0.200 -0.00 (0.00), high rect 0.691 -0.32 (0.28)
+prop-si3n4-on-sio2-H0.60        24    0  0.11    0.10   0.06  +0.04 | low ellipse 0.200 -0.00 (0.00), high ellipse 0.745 -0.14 (0.20)
+prop-si3n4-on-sio2-H0.80        23    0  0.13    0.12   0.06  -0.02 | low ellipse 0.200 +0.00 (0.00), high rect 0.745 -0.38 (0.24)
+prop-si3n4-on-sio2-H1.00        24    0  0.07    0.06   0.04  +0.04 | low ellipse 0.200 -0.00 (0.00), high rect 0.800 -0.16 (0.16)
+prop-si3n4-on-sio2-H1.20        23    0  0.08    0.06   0.05  +0.05 | low ellipse 0.200 +0.00 (0.00), high rect 0.691 -0.14 (0.17)
+prop-si3n4-on-sio2-H1.50        23    0  0.13    0.13   0.06  +0.02 | low ellipse 0.200 +0.00 (0.00), high rect 0.691 -0.29 (0.36)
+prop-tio2-on-sio2-H0.40         23    0  0.24    0.23   0.13  -0.07 | low ellipse 0.200 +0.00 (0.00), high rect 0.691 -0.76 (0.51)
+prop-tio2-on-sio2-H0.60         23    0  0.26    0.22   0.12  +0.15 | low ellipse 0.200 +0.01 (0.00), high ellipse 0.745 -0.06 (0.45)
+prop-tio2-on-sio2-H0.80         24    0  0.27    0.26   0.18  -0.08 | low ellipse 0.200 +0.01 (0.00), high ellipse 0.691 -0.73 (0.43)
+prop-tio2-on-sio2-H1.00         21    0  0.25    0.18   0.19  +0.17 | low ellipse 0.200 +0.01 (0.00), high rect 0.745 -0.18 (0.40)
+prop-tio2-on-sio2-H1.20         23    0  0.30    0.30   0.22  -0.04 | low ellipse 0.200 +0.02 (0.01), high ellipse 0.691 -0.51 (0.35)
+prop-tio2-on-sio2-H1.50         23    0  0.40    0.33   0.29  +0.22 | low ellipse 0.200 +0.02 (0.01), high ellipse 0.691 -0.66 (0.57)
+
+Pooled per-atom error (all atoms with amp >= 0.30):
+  all 36                     n 1701  RMS 0.40  med|e| 0.12  bias +0.13  90th |e| 0.37  max |e| 4.00 fs
+  prop                       n  421  RMS 0.20  med|e| 0.08  bias +0.05  90th |e| 0.32  max |e| 0.87 fs
+  pb                         n 1280  RMS 0.45  med|e| 0.13  bias +0.16  90th |e| 0.39  max |e| 4.00 fs
+  tio2                       n  631  RMS 0.64  med|e| 0.20  bias +0.21  90th |e| 0.66  max |e| 4.00 fs
+  si3n4                      n  500  RMS 0.10  med|e| 0.07  bias +0.05  90th |e| 0.15  max |e| 0.44 fs
+  gan                        n  570  RMS 0.16  med|e| 0.13  bias +0.11  90th |e| 0.24  max |e| 0.61 fs
+  prop tio2                  n  137  RMS 0.29  med|e| 0.17  bias +0.06  90th |e| 0.51  max |e| 0.87 fs
+  prop si3n4                 n  140  RMS 0.11  med|e| 0.05  bias +0.02  90th |e| 0.15  max |e| 0.44 fs
+  prop gan                   n  144  RMS 0.15  med|e| 0.10  bias +0.06  90th |e| 0.24  max |e| 0.61 fs
+  pb tio2                    n  494  RMS 0.70  med|e| 0.21  bias +0.26  90th |e| 0.80  max |e| 4.00 fs
+  pb si3n4                   n  360  RMS 0.10  med|e| 0.08  bias +0.06  90th |e| 0.15  max |e| 0.37 fs
+  pb gan                     n  426  RMS 0.16  med|e| 0.14  bias +0.13  90th |e| 0.24  max |e| 0.41 fs
+  H >= 0.8                   n 1292  RMS 0.45  med|e| 0.14  bias +0.16  90th |e| 0.41  max |e| 4.00 fs
+  H < 0.8                    n  409  RMS 0.19  med|e| 0.08  bias +0.05  90th |e| 0.28  max |e| 1.11 fs
+
+Span-end atoms vs interior atoms:
+  all   ends n  72 RMS 0.26 med 0.09 | interior n 1629 RMS 0.41 med 0.13 fs | ends with |e| > interior 90th pct (0.36): 10/72
+  prop  ends n  36 RMS 0.29 med 0.04 | interior n  385 RMS 0.19 med 0.09 fs | ends with |e| > interior 90th pct (0.30): 9/36
+  pb    ends n  36 RMS 0.23 med 0.10 | interior n 1244 RMS 0.45 med 0.14 fs | ends with |e| > interior 90th pct (0.41): 2/36
+  phase-fit RMS (rad): ends median 0.071, interior median 0.149; ends > 0.7 rad: 0/72, interior > 0.7 rad: 15/1629
+
+Kept-atom model span - RCWA span (amp >= 0.30 atoms): RMS 0.38 fs, bias -0.25 fs (n 36). Low-end err median +0.02, high-end err median -0.17 fs.
