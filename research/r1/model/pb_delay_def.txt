@@ -29,6 +29,7 @@ round2m6-B13/pb-tio2-on-sio2-H0.70-P300-w60   76   0.012   0.040     3.80     3.
 All 22 PB libraries: per-atom RMS difference median 0.010 fs, max 0.955 fs; worst single atom 3.375 fs.
 Span change |dSpan|: median 0.012 fs, max 0.276 fs; libraries with |dSpan| > 0.1 fs: 1.
 
+--- NOTES BELOW ARE HAND-WRITTEN (2026-12-17), NOT SCRIPT OUTPUT ---
 Reading: the frozen RCWA spans (memory/r1-g3-freeze.md) already use the arg(a_cross) definition (pb_achromatic.cpp:140), so they cannot change. What this bounds is the model-side mismatch: how much (tau_x + tau_y)/2 differs from what the library measures when |t_x| != |t_y|. Interface reflections are the only amplitude asymmetry in this estimate; multimode/resonant amplitude asymmetry is not captured (it would need t_x, t_y from RCWA: see the cost note in pb_delay_def.txt).
 
 Where the large differences come from (TiO2 PB H1.2, H1.5; 12 atoms each with |diff| > 0.1 fs): all are
@@ -51,4 +52,4 @@ TiO2 H1.2/H1.5 libraries alone. Not run (no engine compute in this check).
 Side finding: fp_model.py tau_fp uses np.unwrap(arg t) on the 7-point band; for n H >~ 1.6 um (e.g. GaN/TiO2
 H >= 1.0-1.2) the phase step between the first two band points exceeds pi and the unwrap slips by 2 pi
 (found here: before the fix this script showed 1.9-3.0 fs "differences" in GaN H1.2/1.5 and TiO2 H1.0+).
-fp_model_b13.txt / fp_model.txt high-H rows may carry that slip. Not edited here.
+fp_model_b13.txt / fp_model.txt high-H rows carried that slip; FIXED in 13d304c (2026-12-17), FP is neutral.

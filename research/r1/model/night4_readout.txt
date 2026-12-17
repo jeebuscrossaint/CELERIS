@@ -1,3 +1,4 @@
+HAND-WRITTEN readout (not script output); every number traces to out/prop-limit.json, out/lens1d-*.json, out/logs-night4/.
 Night 4 readout (2026-12-16 22:53-23:51, engine 266ad930, HEAD a3eeb57, all 5 steps exit 0).
 Exploratory, post-G3-freeze (DEVIATIONS 2026-12-14 "Night 4 prepared"). Reading rules were fixed
 before any data; applied here unchanged. Raw logs: research/r1/out/logs-night4/ (gitignored),

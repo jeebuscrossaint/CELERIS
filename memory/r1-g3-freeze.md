@@ -47,7 +47,8 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
    - **Propagation-phase libraries:** D_S 12–20 µm (n 29), never above the 20 µm the standard picker gives
      every PB library (a single-atom geometric-phase, i.e. diffractive, lens). Pooled corr(span, D_S) −0.27
      comes from TiO₂/SiO₂ at P 300; within GaN and Si₃N₄ D_S does rise with span (14 → 20 µm, Spearman
-     0.45 / 0.75). Median D_S/D_lib 0.60, down to 0.29. "Coverage of the phase–delay plane binds" is an
+     0.93 / 0.85 over the 6 heights, 0.55 / 0.77 with control + round 2; `model/prop_ds_rank.txt`, average
+     ranks — the old "0.45 / 0.75" used tie-broken ranks, corrected 12-17 after the audit). Median D_S/D_lib 0.60, down to 0.29. "Coverage of the phase–delay plane binds" is an
      INFERENCE (phase and delay share one fill), not measured; a picker/cost-weight limit is not excluded.
      The PB/prop split was first seen on 12-06 7-point data → exploratory, not a test.
    - The achromatic picker beats the standard one by ×1.6 (PB) and ×1.8 (prop) in median D_S; for PB that
@@ -84,7 +85,7 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
 10. **Lens-level LPA check** (`night4_readout.txt` (ii)): whole 1D TiO₂ ridge lens in RCWA vs LPA, f 64.67 µm:
    full − LPA band-min Strehl TE −0.027 / −0.042 / −0.024 (D 12/18/24 µm), TM −0.012 / −0.082 / −0.010; rule
    (|Δ| ≤ 0.10 where LPA ≥ 0.8) PASSES; full-wave never higher; M6 = M8 to 0.001. Reconciles L1: per-atom
-   in-supercell span errors (18–33 %) cost little focal Strehl at these apertures.
+   in-supercell span errors (17–33 %) cost little focal Strehl at these apertures.
 11. **Per-atom accuracy, all 36** (`model/per_atom_all.txt`): 1701 atoms, RMS 0.40 fs, median |err| 0.12; prop 0.20,
    PB 0.45 (median 0.13); TiO₂ PB H1.2/H1.5 0.86/1.31, every other library 0.02–0.40. Prop high-fill span end
    under-predicted (median −0.17 fs).
@@ -99,7 +100,7 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
   periodic span (all 7 arrangements). TM: per-atom RMS 0.65–2.09 fs; span error −2.35 to +1.13 fs; with the
   0.45 rad cut −0.20 to +1.09 fs. **The LPA error is the same size as the model error or larger**, so the
   paper's claims are about the periodic-library span (the quantity every library-based design uses), and the
-  in-lens span is a stated open problem. Quote it relatively: TE in-supercell spans 18–33 % shorter, always
+  in-lens span is a stated open problem. Quote it relatively: TE in-supercell spans 17–33 % shorter (17.5–33.1 %), always
   the same sign, vs the model's 8 % MAPE. The TM cut row uses only 3–6 of 12 atoms. D_S is itself an LPA
   calculation, so L1 hurts the aperture/design claims, not "predicts the periodic span". The per-atom delay
   in a supercell (cell-averaged local zero order) is a definition: state it. 1D ridges couple more than 2D pillars (likely pessimistic): say so,

@@ -26,7 +26,7 @@ Template: `paper/ao/r1-ao.tex` (Optica universal, ≤ 10 pages). Target submissi
    "estimate, not a bound"; the w50 point sits above the curves.
 5. **Span → aperture** (§6) + **Fig 5**: PB span-limited (span + tolerance → D_S, 1.7 µm RMS, n 19, post-hoc
    cut labelled; all 22: 6.0 µm); prop never above 20 µm (inferred coverage limit; Shrestha 2018 prior art).
-6. **Limitations** (§7) + **Fig 4** (half column or supplement): LPA (TE spans 18–33 % shorter in a
+6. **Limitations** (§7) + **Fig 4** (half column or supplement): LPA (TE spans 17–33 % shorter in a
    supercell), resonant atoms, thin-H prop bias (FP does not explain it), scope (one band, one f).
 7. **Conclusion + design guidelines** (§8): choose P near the substrate limit; PB to use the span;
    achievable-fraction table (`ceiling_b13.txt`, an estimate, never a "ceiling").

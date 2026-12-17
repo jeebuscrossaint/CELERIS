@@ -1,0 +1,4 @@
+gan    6 full heights           n 6  Spearman(span, D_S,ach) +0.93  D_S 16-20 um
+si3n4  6 full heights           n 6  Spearman(span, D_S,ach) +0.85  D_S 14-20 um
+gan    with control + round 2   n 8  Spearman(span, D_S,ach) +0.55  D_S 12-20 um
+si3n4  with control + round 2   n 7  Spearman(span, D_S,ach) +0.77  D_S 14-20 um
