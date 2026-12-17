@@ -94,6 +94,20 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
 13. **A-priori resonance flag** (`model/resonance_flag.txt`, rule fixed first): per-atom AUC 0.848 PASS (17 bad atoms
    only; PPV 0.09); library separation NO (see L2).
 
+## LEDGER — confirmatory vs exploratory (12-17, stats referee item 4). Quote each result with its label.
+CONFIRMATORY (registered before data, scored by a hashed scorer, verdict reported whatever it was):
+- #57 (r1-prereg-v1): 8/9 pass (holes FAIL). #62 (r1-prereg-v2): 6/7 + substrate test pass (R2-6 FAIL).
+- #63 (r1-prereg-v3, 12-17): T1 spans, T2 a-priori PB D_S, T3 resonance rule, T4 PB D_S at f/2 — PENDING (night 5).
+- Resonance flag per-atom AUC ≥ 0.80 (rule fixed in DEVIATIONS before computing, 12-17): PASS 0.848; library test NO.
+- Night-4 reading rules (fixed in DEVIATIONS 12-14 before running): library binds (5/5); LPA adequate (pass).
+EXPLORATORY (everything else; development set = the 36 libraries the model was built on):
+- Dev-set RMS 0.34 fs and all fit-set statistics; period lever on dev data; PB/prop aperture split; span+tolerance → D_S
+  (1.7 µm, post-hoc 0.7 rad cut); η_PM plateau; FP variant; thr sensitivity; amp threshold; robust span; endcorr;
+  modes_li; per_atom_all; pb_delay_def; designer map; heldout_stats CIs (computed post hoc ON registered numbers).
+- **Per series** (`model/per_series.txt`, dev set): Bloch RMS GaN PB 0.19, GaN prop 0.32, Si₃N₄ PB 0.17, Si₃N₄ prop 0.20,
+  TiO₂ PB 0.41, TiO₂ prop 0.55 fs. **Bulk n_g ties or beats Bloch on GaN prop (0.22) and Si₃N₄ prop (0.19)**; Bloch's
+  dev-set advantage comes from PB (bulk 0.95–1.03) and TiO₂ prop (bulk 1.08). Never claim "Bloch beats bulk everywhere".
+
 ## IN — as stated limitations
 - **L1 LPA (night 3, `out/lpa-M12-cut.json`, fig 4):** 1D TiO₂ ridge supercells, 12 atoms, 13 points, M 12.
   TE: per-atom delay error RMS 0.30–0.47 fs; the in-supercell span is 0.30–0.57 fs SHORTER than the
