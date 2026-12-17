@@ -1,0 +1,54 @@
+PB delay-definition check (exploratory, 2026-12-17; mock review #2 item 2 = review #1 item 7).
+Per-atom delay difference tau_crs - tau_avg in the single-mode FP slab model, on each library's kept atoms.
+span_* = model span of the same atoms under each definition; dSpan = span_crs - span_avg; r = |t_y|/|t_x| range over atoms and band.
+
+library                                        n  RMS fs  max fs span_avg span_crs  dSpan     r range |a|<.05 RCWA span
+full-B13/pb-gan-on-al2o3-H0.40                28   0.018   0.024     1.13     1.11  -0.02  0.96-1.04       0      1.11
+full-B13/pb-gan-on-al2o3-H0.60                56   0.017   0.026     2.19     2.16  -0.03  0.96-1.04       0      2.59
+full-B13/pb-gan-on-al2o3-H0.80                76   0.009   0.018     3.43     3.43  +0.01  0.96-1.04       0      3.47
+full-B13/pb-gan-on-al2o3-H1.00                84   0.007   0.016     4.46     4.47  +0.01  0.96-1.04       0      4.81
+full-B13/pb-gan-on-al2o3-H1.20                92   0.010   0.024     5.35     5.32  -0.02  0.96-1.04       0      5.36
+full-B13/pb-gan-on-al2o3-H1.50                90   0.010   0.030     7.07     7.06  -0.01  0.96-1.04       0      7.34
+full-B13/pb-si3n4-on-sio2-H0.40               12   0.009   0.011     0.50     0.50  -0.00  0.98-1.02       0      0.53
+full-B13/pb-si3n4-on-sio2-H0.60               42   0.009   0.013     1.45     1.44  -0.01  0.98-1.02       0      1.42
+full-B13/pb-si3n4-on-sio2-H0.80               60   0.005   0.009     2.21     2.20  -0.01  0.98-1.03       0      2.46
+full-B13/pb-si3n4-on-sio2-H1.00               74   0.004   0.011     2.86     2.86  -0.00  0.97-1.03       0      2.91
+full-B13/pb-si3n4-on-sio2-H1.20               80   0.006   0.021     3.54     3.51  -0.03  0.97-1.03       0      3.70
+full-B13/pb-si3n4-on-sio2-H1.50               92   0.005   0.015     4.58     4.57  -0.01  0.97-1.03       0      4.60
+full-B13/pb-tio2-on-sio2-H0.40                54   0.016   0.042     1.83     1.83  +0.00  0.90-1.11       0      2.20
+full-B13/pb-tio2-on-sio2-H0.60                76   0.014   0.041     3.08     3.11  +0.03  0.90-1.11       0      3.00
+full-B13/pb-tio2-on-sio2-H0.80                90   0.018   0.056     4.41     4.46  +0.05  0.90-1.11       0      5.10
+full-B13/pb-tio2-on-sio2-H1.00                94   0.024   0.090     5.75     5.83  +0.08  0.90-1.11       0      5.74
+full-B13/pb-tio2-on-sio2-H1.20                94   0.710   2.600     6.99     7.27  +0.28  0.90-1.11       2      8.11
+full-B13/pb-tio2-on-sio2-H1.50                86   0.955   3.375     9.06     9.09  +0.03  0.89-1.12       6      9.26
+control-B13/pb-gan-on-sio2-H1.00              98   0.024   0.081     5.29     5.27  -0.02  0.91-1.10       0      5.54
+control-B13/pb-tio2-on-al2o3-H1.00            86   0.007   0.019     4.92     4.92  -0.00  0.96-1.04       0      5.22
+round2m6-B13/pb-si3n4-on-sio2-H1.30-P300-w60  90   0.004   0.015     3.97     3.97  -0.00  0.96-1.04       0      4.21
+round2m6-B13/pb-tio2-on-sio2-H0.70-P300-w60   76   0.012   0.040     3.80     3.81  +0.01  0.92-1.09       0      4.85
+
+All 22 PB libraries: per-atom RMS difference median 0.010 fs, max 0.955 fs; worst single atom 3.375 fs.
+Span change |dSpan|: median 0.012 fs, max 0.276 fs; libraries with |dSpan| > 0.1 fs: 1.
+
+Reading: the frozen RCWA spans (memory/r1-g3-freeze.md) already use the arg(a_cross) definition (pb_achromatic.cpp:140), so they cannot change. What this bounds is the model-side mismatch: how much (tau_x + tau_y)/2 differs from what the library measures when |t_x| != |t_y|. Interface reflections are the only amplitude asymmetry in this estimate; multimode/resonant amplitude asymmetry is not captured (it would need t_x, t_y from RCWA: see the cost note in pb_delay_def.txt).
+
+Where the large differences come from (TiO2 PB H1.2, H1.5; 12 atoms each with |diff| > 0.1 fs): all are
+atoms whose model |a_cross| dips toward a retardance zero inside the band (band-min |a_cross| median 0.11-0.13
+vs 0.39-0.40 for the rest; all 2-mode atoms in the model). There (1 - r^2)/(2|1 - r e^{-iD}|^2) is large, so
+a few % amplitude asymmetry moves the cross-pol delay by up to 3.4 fs. Only TiO2 PB H1.2 changes its span by
+more than 0.1 fs (+0.28 fs of 6.99); TiO2 H1.5 atoms of this kind sit inside the span (+0.03 fs).
+
+VERDICT: away from retardance zeros, (tau_x + tau_y)/2 and the arg(a_cross) group delay agree to 0.01 fs
+(median per-atom RMS 0.010 fs; 20 of 22 libraries <= 0.03 fs RMS, the 2 others are TiO2 PB H1.2/H1.5 at 0.71/0.96 fs). Model spans change by <= 0.1 fs in 21 of 22
+PB libraries (median 0.012 fs); the exception is TiO2 PB H1.2 (+0.28 fs), one of the two D_S misses.
+The frozen RCWA spans in memory/r1-g3-freeze.md do NOT change: the library already uses arg(a_cross).
+
+Limits + cost of the direct check: complex t_x, t_y per wavelength are not stored, so the RCWA-side split
+was not possible from existing data. A direct check would solve the kept atoms (~12-98 per library) at the
+13 band points in both polarisations (cel.solve_jones / solve_rcwa_2d, or expose t_x, t_y on
+DispersivePbAtom: a C++ + binding change). Estimate from the night-4 rebuild times (PB H1.0 library 227-239 s
+incl. the 144-atom grid): ~1-3 min per library, ~0.5-1 h for all 22 on the MKL build; ~10 min for the two
+TiO2 H1.2/H1.5 libraries alone. Not run (no engine compute in this check).
+Side finding: fp_model.py tau_fp uses np.unwrap(arg t) on the 7-point band; for n H >~ 1.6 um (e.g. GaN/TiO2
+H >= 1.0-1.2) the phase step between the first two band points exceeds pi and the unwrap slips by 2 pi
+(found here: before the fix this script showed 1.9-3.0 fs "differences" in GaN H1.2/1.5 and TiO2 H1.0+).
+fp_model_b13.txt / fp_model.txt high-H rows may carry that slip. Not edited here.
