@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""R1 mock review #3 (physics referee B, action 4): does an atom's group delay hold off normal incidence?
+
+Every library atom is characterised at normal incidence (Gamma). A lens of NA 0.2 at f = 64.67 um sees
+the edge sites lit at sin(theta) up to ~0.2-0.3. This re-solves ~15 kept atoms (amp >= 0.30) spanning the
+stored 13-point library's delay range at sin(theta) = 0, 0.15, 0.30 (incidence in air, plane of incidence
+phi = 0, and for PB also phi = 90 deg), 13 band points, and compares each atom's group delay with its
+normal-incidence value:
+
+  prop TiO2 H 1.0 on SiO2 (full-M10-B13, M 10): TE (E along y, t = ty0) and TM (tangential E along x,
+      t = tx0), each its own delay.
+  PB GaN H 1.0 on Al2O3 (full-B13, M 6), fin at rotation 0: Jones matrix from the two tangential inputs,
+      cross-circular component as celeris.verify_pb_phase forms it (RCP in), at phi = 0 and 90 deg.
+
+Reported per library and case: dtau = tau(theta) - tau(0) per atom (raw RMS / max), the same after
+removing the across-atom mean (a uniform delay shift does not change a lens's achromatic behaviour,
+only the span does), and the span of the picked atoms. Oblique incidence can open substrate diffraction
+orders (P 300 nm on SiO2 at 470 nm: the -1 order propagates in the substrate once sin(theta) > ~0.11):
+that is physics at the lens edge, not an error; the zero-order amplitude is recorded.
+
+    python research/r1/oblique_check.py --smoke                            # seconds: plumbing only
+    python research/r1/oblique_check.py --estimate                         # time one atom, extrapolate
+    python research/r1/oblique_check.py --json research/r1/out/oblique.json   # the real run
+"""
+import argparse
+import json
+import math
+import os
+import sys
+import time
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from pb_rotation import ls_slope, pick_atoms, unwrap_refined  # noqa: E402
+
+OUT = HERE / "out"
+C = 0.299792458  # um/fs
+LIBS = (("tio2", "sio2", "prop", OUT / "full-M10-B13" / "prop-tio2-on-sio2-H1.00.json"),
+        ("gan", "al2o3", "pb", OUT / "full-B13" / "pb-gan-on-al2o3-H1.00.json"))
+SIN_THETA = (0.0, 0.15, 0.30)
+SHAPES = {"Rectangle": "Rectangle", "Ellipse": "Ellipse", "pb": "Rectangle"}
+
+
+def cases(kind):
+    """(label, phi_rad) channels; for prop each has a polarisation, for PB a plane."""
+    if kind == "prop":
+        return [("TE", 0.0), ("TM", 0.0)]
+    return [("phi0", 0.0), ("phi90", math.pi / 2)]
+
+
+def field(cel, inc, stack, sub, lam, th, phi, kind, label, M):
+    """Complex zero-order transmission of the channel."""
+    if kind == "prop":
+        if label == "TE":
+            return cel.solve_rcwa_2d(inc, stack, sub, lam, th, phi, 0j, 1 + 0j, M, M).ty0
+        return cel.solve_rcwa_2d(inc, stack, sub, lam, th, phi, 1 + 0j, 0j, M, M).tx0
+    rx = cel.solve_rcwa_2d(inc, stack, sub, lam, th, phi, 1 + 0j, 0j, M, M)
+    ry = cel.solve_rcwa_2d(inc, stack, sub, lam, th, phi, 0j, 1 + 0j, M, M)
+    jxx, jyx, jxy, jyy = rx.tx0, rx.ty0, ry.tx0, ry.ty0
+    s = 1 / math.sqrt(2)
+    ex, ey = (jxx - 1j * jxy) * s, (jyx - 1j * jyy) * s
+    return (ex - 1j * ey) * s  # cross-circular, as celeris circular_components
+
+
+def job(a):
+    import celeris as cel
+    mat, sub, kind, P, H, M, lams, at = a
+    pillar, substrate, air = cel.materials.by_name(mat), cel.materials.by_name(sub), cel.materials.air()
+    shape = getattr(cel.MetaShape, SHAPES[at["shape"]])
+    stack = cel.Rcwa2DStack(P, P, [cel.RectCell2D(pillar, air, at["fill_x"], at["fill_y"], H, shape, 0.5)])
+    chans = [(lab, phi, math.asin(s)) for lab, phi in cases(kind) for s in SIN_THETA]
+    amp = {}
+
+    def phase_at(lam):
+        t = np.array([field(cel, air, stack, substrate, lam, th, phi, kind, lab, M) for lab, phi, th in chans])
+        amp[lam] = np.abs(t)
+        return np.angle(t)
+
+    t0 = time.time()
+    ph, extra = unwrap_refined(lams, phase_at)
+    rel = np.unwrap(np.angle(np.exp(1j * (ph - ph[:, :1]))), axis=0)
+    ph = ph[:, :1] + rel
+    om = [2 * math.pi * C / l for l in lams]
+    taus = {}
+    for k, (lab, phi, th) in enumerate(chans):
+        taus.setdefault(lab, []).append(ls_slope(om, ph[:, k]))
+    mean_amp = {}
+    for k, (lab, _, _) in enumerate(chans):
+        mean_amp.setdefault(lab, []).append(float(np.mean([amp[l][k] for l in lams])))
+    return dict(shape=at["shape"], fill_x=at["fill_x"], fill_y=at["fill_y"], gd_stored_fs=at["gd_fs"],
+                amp_stored=at["amp"], sin_theta=list(SIN_THETA), tau_fs=taus, mean_amp=mean_amp,
+                n_extra_lams=extra, seconds=time.time() - t0)
+
+
+def summarise(rows, kind):
+    out = {}
+    for lab, _ in cases(kind):
+        T = np.array([r["tau_fs"][lab] for r in rows])  # [atom, sin_theta]
+        cs = dict(theta0_vs_stored_max_abs_fs=float(np.max(np.abs(T[:, 0] - [r["gd_stored_fs"] for r in rows]))))
+        for k, s in enumerate(SIN_THETA):
+            d = T[:, k] - T[:, 0]
+            dc = d - d.mean()
+            cs[str(s)] = dict(dtau_rms_fs=float(np.sqrt(np.mean(d ** 2))), dtau_max_abs_fs=float(np.max(np.abs(d))),
+                              dtau_mean_fs=float(d.mean()),
+                              dtau_rms_common_removed_fs=float(np.sqrt(np.mean(dc ** 2))),
+                              span_fs=float(T[:, k].max() - T[:, k].min()))
+        out[lab] = cs
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--n-atoms", type=int, default=15)
+    ap.add_argument("--procs", type=int, default=16)
+    ap.add_argument("--json", default=None)
+    ap.add_argument("--smoke", action="store_true", help="2 atoms, 3 wavelengths, M 3")
+    ap.add_argument("--estimate", action="store_true",
+                    help="time one full-settings atom at one wavelength and extrapolate, then exit")
+    args = ap.parse_args()
+    os.environ.setdefault("MKL_NUM_THREADS", "1")
+
+    res = dict(script="oblique_check.py", sin_theta=list(SIN_THETA), libraries=[])
+    for mat, sub, kind, path in LIBS:
+        d = json.loads(path.read_text())
+        P, H, M = d["period_um"], d["height_um"], d["M"]
+        lo, hi = d["band_um"]
+        n = 3 if args.smoke else d["n_band"]
+        lams = [lo + (hi - lo) * i / (n - 1) for i in range(n)]
+        atoms = pick_atoms(d["atoms"], 2 if args.smoke else args.n_atoms)
+        Mu = 3 if args.smoke else M
+        if args.estimate:
+            import celeris as cel
+            at = atoms[len(atoms) // 2]
+            pillar, substrate, air = (cel.materials.by_name(mat), cel.materials.by_name(sub),
+                                      cel.materials.air())
+            stack = cel.Rcwa2DStack(P, P, [cel.RectCell2D(pillar, air, at["fill_x"], at["fill_y"], H,
+                                                          getattr(cel.MetaShape, SHAPES[at["shape"]]), 0.5)])
+            t0 = time.time()
+            for lab, phi in cases(kind):
+                for s in SIN_THETA:
+                    field(cel, air, stack, substrate, lams[0], math.asin(s), phi, kind, lab, M)
+            dt = time.time() - t0
+            per_atom = dt * n * 1.2
+            print(f"{path.stem}: M {M}: one wavelength, all channels {dt:.1f} s (MKL threads as set) -> "
+                  f"~{per_atom:.0f} s/atom, {len(atoms)} atoms ~{per_atom * len(atoms) / 60:.1f} min serial, "
+                  f"~{per_atom * len(atoms) / 60 / min(args.procs, len(atoms)):.1f} min on "
+                  f"{min(args.procs, len(atoms))} procs (if single-thread timing)")
+            continue
+        t0 = time.time()
+        with Pool(min(args.procs, len(atoms))) as pool:
+            rows = pool.map(job, [(mat, sub, kind, P, H, Mu, lams, at) for at in atoms])
+        lib = dict(library=path.stem, kind=kind, material=mat, substrate=sub, period_um=P, height_um=H, M=Mu,
+                   n_band=n, atoms=rows, seconds=time.time() - t0)
+        lib["summary"] = summarise(rows, kind)
+        res["libraries"].append(lib)
+        print(f"{path.stem}  M {Mu}  {len(rows)} atoms  [{lib['seconds']:.0f} s]")
+        for lab, cs in lib["summary"].items():
+            print(f"   {lab}: theta0 vs stored max |d| {cs['theta0_vs_stored_max_abs_fs']:.3g} fs")
+            for s in SIN_THETA:
+                v = cs[str(s)]
+                print(f"      sin {s:.2f}: dtau RMS {v['dtau_rms_fs']:.3f} (common removed "
+                      f"{v['dtau_rms_common_removed_fs']:.3f}), max {v['dtau_max_abs_fs']:.3f}, mean "
+                      f"{v['dtau_mean_fs']:+.3f} fs, span {v['span_fs']:.3f} fs", flush=True)
+    if args.json and not args.estimate:
+        Path(args.json).write_text(json.dumps(res, indent=1))
+        print("wrote", args.json)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

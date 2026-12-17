@@ -145,7 +145,9 @@ def check_picker(cel, L: Library, lib, focal: float) -> None:
                 raise RuntimeError(f"{L.kind} picker mismatch vs the C++ design at D={D}")
 
 
-def coverage(cel, cfg: dict, entry: tuple, n_fill=None) -> dict:
+def coverage(cel, cfg: dict, entry: tuple, n_fill=None, focal_scale=1.0) -> dict:
+    """focal_scale != 1 (round 3, 2026-12-17): focal length focal_scale * FOCAL_UM, achromat picker only,
+    and the diameter scan stops at the first failure (only d_s_contig_um is then exact)."""
     """Build one library and return its Strehl-vs-diameter table and D_S."""
     mat, sub, height, kind = entry[:4]
     lam_min, lam_max = cfg["band"]
@@ -159,7 +161,7 @@ def coverage(cel, cfg: dict, entry: tuple, n_fill=None) -> dict:
     lib, _ = sweep.build(cel, kind, pillar, substrate, P, band, lam_c, fmin, fmax,
                          n_fill or cfg["n_fill"], height, cfg["M"])
     L = Library(lib, P, kind)
-    F = sweep.FOCAL_UM
+    F = sweep.FOCAL_UM * focal_scale
     check_picker(cel, L, lib, F)
 
     span = float(L.gd.max() - L.gd.min())
@@ -167,9 +169,11 @@ def coverage(cel, cfg: dict, entry: tuple, n_fill=None) -> dict:
                n_band=cfg["n_band"], n_fill=n_fill or cfg["n_fill"], period_um=P,
                focal_um=F, strehl_cut=STREHL_CUT, n_atoms=len(lib.atoms), span_fs=span,
                d_lib_um=metric.achievable_diameter_um(span, F), designs={})
-    for gdw, label in WEIGHTS:
+    for gdw, label in (WEIGHTS if focal_scale == 1.0 else WEIGHTS[1:]):
         rows, d_s, d_s_contig, broken = [], None, None, False
         for D in DIAMETERS_UM:
+            if broken and focal_scale != 1.0:
+                break
             req, s = L.best_strehl(D, F, gdw)
             rows.append(dict(diameter_um=D, required_fs=req, strehl_min=float(s.min()),
                              strehl=[float(x) for x in s]))
@@ -208,6 +212,8 @@ def config_of(args) -> tuple[dict, Path]:
     if getattr(args, "n_band", None):
         cfg["n_band"] = args.n_band
         name += f"-B{args.n_band}"
+    if getattr(args, "focal_scale", 1.0) != 1.0:
+        name += f"-f{args.focal_scale:g}"
     return cfg, Path(args.out) / name
 
 
@@ -235,7 +241,7 @@ def cmd_run(args) -> int:
         if path.exists() and not args.force:
             print(f"skip {path.name} (exists)")
             continue
-        res = coverage(cel, cfg, entry)
+        res = coverage(cel, cfg, entry, focal_scale=args.focal_scale)
         path.write_text(json.dumps(res, indent=1))
         ds = {k: v["d_s_um"] for k, v in res["designs"].items()}
         print(f"{path.name}: span {res['span_fs']:.2f} fs, D_lib {res['d_lib_um']:.1f} um, "
@@ -270,6 +276,9 @@ def main() -> int:
     common.add_argument("--n-band", type=int, default=None,
                         help="override the band samples (directory suffix -B<n>)")
     common.add_argument("--out", default=str(HERE / "out"))
+    common.add_argument("--focal-scale", type=float, default=1.0,
+                        help="focal length = scale * FOCAL_UM; != 1: achromat only, scan stops at the first"
+                             " failure, directory suffix -f<scale>")
 
     p = sub.add_parser("one", parents=[common], help="one library, printed")
     p.add_argument("material")

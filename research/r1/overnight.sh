@@ -7,6 +7,9 @@
 #   research/r1/overnight.sh night3   # D_S (2 um grid) on the 13-point libraries + LPA cut   (done 12-14)
 #   research/r1/overnight.sh night4   # after G3 (mock review #2 items 5, 6): oracle picker / coverage /
 #                                     # 2nd focal length (~0.5-1 h) + full-wave 1D lens vs LPA (~1 h)
+#   research/r1/overnight.sh night5   # mock review #3: round 3 (#prereg-v3: spans, a-priori PB D_S,
+#                                     # resonance rule), PB D_S at f/2 on the 22 dev PB libraries,
+#                                     # PB rotation + oblique-incidence checks (~5-6 h)
 #
 # Each step runs even if an earlier one fails; research/r1/out/STATUS-<batch> records
 # start/end/exit of every step. Results resume on rerun (existing JSON is skipped).
@@ -16,7 +19,7 @@ cd /home/amarnath/Projects/CELERIS || exit 1
 export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib  # pip MKL (until R1.8 adds an RPATH)
 P=$HOME/.venvs/celeris/bin/python
 B=${1:-}
-case "$B" in night1|night2a|night2b|night3|night4) ;; *) echo "usage: $0 night1|night2a|night2b|night3|night4" >&2; exit 2 ;; esac
+case "$B" in night1|night2a|night2b|night3|night4|night5) ;; *) echo "usage: $0 night1|night2a|night2b|night3|night4|night5" >&2; exit 2 ;; esac
 ST=research/r1/out/STATUS-$B
 LOG=research/r1/out/logs-$B
 mkdir -p "$LOG"
@@ -77,6 +80,20 @@ if [ "$B" = night3 ]; then
   step cov-full-B13      research/r1/coverage.py run --config full --n-band 13
   # LPA check with the 0.45 rad linear-phase cut reported
   step lpa-M12-cut       research/r1/lpa_check.py --M 12 --json research/r1/out/lpa-M12-cut.json  # ~1 min
+fi
+if [ "$B" = night5 ]; then
+  # Round 3 (pre-registered: model/predict3.txt, tag r1-prereg-v3). Never edit predict3.*.
+  step round3-m6         research/r1/sweep.py run --config round3m6 --n-band 13      # ~45 min
+  step round3-m10        research/r1/sweep.py run --config round3m10 --n-band 13     # ~15 min
+  step cov-round3m6      research/r1/coverage.py run --config round3m6 --n-band 13   # ~45 min (T2)
+  step cov-round3m10     research/r1/coverage.py run --config round3m10 --n-band 13
+  step cov-full-f0.5     research/r1/coverage.py run --config full --n-band 13 --focal-scale 0.5 --only "^pb-"   # T4 ~2 h
+  step cov-control-f0.5  research/r1/coverage.py run --config control --n-band 13 --focal-scale 0.5 --only "^pb-"
+  step cov-round2-f0.5   research/r1/coverage.py run --config round2m6 --n-band 13 --focal-scale 0.5 --only "^pb-"
+  step score-round3      research/r1/model/test_round3.py
+  # Exploratory physics checks (mock review #3 physics referee), not registered.
+  step pb-rotation       research/r1/pb_rotation.py --procs 5 --json research/r1/out/pb-rotation.json   # ~25 min
+  MKL_NUM_THREADS=1 step oblique research/r1/oblique_check.py --procs 15 --json research/r1/out/oblique.json  # ~1.5 h
 fi
 if [ "$B" = night4 ]; then
   # Post-freeze checks (exploratory, DEVIATIONS): is the prop aperture limit the picker or the library?
