@@ -3,6 +3,11 @@
 **Last updated:** 2026-12-17. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
+- **12-17 07:55 — NIGHTS 5+6 DONE, ROUND 3 SCORED (#63 comment posted).** T1 5/7, T2 4/4, T3 4/7, T4 19/20 (naive 22/22).
+  Readout `research/r1/model/night5_readout.txt`. Prop oracle: library binds 32/32. PB rotation: GaN at raster floor, TiO₂
+  ~0.3 fs RMS. Oblique: PB GaN valid; **prop TiO₂ oblique rows INVALID (θ0 mismatch 5.56 fs) — fix oblique_check.py**.
+  mcheck2 (M10) resumed 07:44, still running. **Next:** fix oblique prop bug + rerun (~30 min); read mcheck2; figures
+  per review-3 list; author decides framing of the PB-at-new-period T1 fails.
 - **12-17 (overnight, author: "work with agents, run any compute they recommend, until I wake"):** review-2 items 1–4 done;
   FP unwrap bug fixed (FP neutral); **mock review #3** (4 agents) → `memory/r1-referee-review-3.md` (all MAJOR, ~55 % → ~70 %
   with round 3). **Round 3 PRE-REGISTERED: issue #63, tag r1-prereg-v3** (predict3.txt; scorer `model/test_round3.py`).

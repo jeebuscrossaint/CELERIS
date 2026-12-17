@@ -97,7 +97,9 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
 ## LEDGER — confirmatory vs exploratory (12-17, stats referee item 4). Quote each result with its label.
 CONFIRMATORY (registered before data, scored by a hashed scorer, verdict reported whatever it was):
 - #57 (r1-prereg-v1): 8/9 pass (holes FAIL). #62 (r1-prereg-v2): 6/7 + substrate test pass (R2-6 FAIL).
-- #63 (r1-prereg-v3, 12-17): T1 spans, T2 a-priori PB D_S, T3 resonance rule, T4 PB D_S at f/2 — PENDING (night 5).
+- #63 (r1-prereg-v3, 12-17, scored, comment 7806595909): T1 5/7 (PB at new P fails low: 0.818, 0.805; prop 3/3 incl.
+  P-material decoupling); T2 a-priori PB D_S 4/4 PASS; T3 resonance rule 4/7 (FAILS); T4 f/2 19/20 SUCCESS but naive √f
+  baseline 22/22 (so T4 = √f transfer only). `model/night5_readout.txt`.
 - Resonance flag per-atom AUC ≥ 0.80 (rule fixed in DEVIATIONS before computing, 12-17): PASS 0.848; library test NO.
 - Night-4 reading rules (fixed in DEVIATIONS 12-14 before running): library binds (5/5); LPA adequate (pass).
 EXPLORATORY (everything else; development set = the 36 libraries the model was built on):
