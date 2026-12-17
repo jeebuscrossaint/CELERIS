@@ -1,0 +1,35 @@
+Round 3 (pre-registered, tag r1-prereg-v3)
+id    library                                pred   RCWA  ratio    T1 D_pred   D_S    T2  T3 flag     T3
+R3-1  prop-gan-on-sio2-H1.20-P300-w60        7.42   7.91  0.938  PASS      -     -     -    clear  AGREE
+R3-2  prop-si3n4-on-sio2-H1.00-P200-w60      2.19   2.10  1.041  PASS      -     -     -    clear  AGREE
+R3-3  pb-gan-on-sio2-H0.80-P300-w60          4.21   5.14  0.818  FAIL     32  36.0  PASS    clear     NO
+R3-4  pb-tio2-on-sio2-H1.00-P250-w60         5.21   6.47  0.805  FAIL     34  36.0  PASS    clear     NO
+R3-5  pb-tio2-on-sio2-H0.90-P300-w60         5.23   5.15  1.016  PASS     34  36.0  PASS    clear  AGREE
+R3-6  pb-tio2-on-sio2-H1.10-P300-w60         6.39   6.75  0.946  PASS     36  32.0  PASS     FLAG     NO
+R3-7  prop-tio2-on-sio2-H1.20-P250-w60       7.07   7.17  0.986  PASS      -     -     -    clear  AGREE
+T1 span: 5/7 pass   T2 PB aperture at f: 4/4 pass   T3 resonance rule: 4/7 agree
+
+T4: PB D_S at f/2 (development libraries)
+  full:pb-gan-on-al2o3-H0.40                      D_pred   16  D_S 16  PASS   naive D_S(f)/sqrt2 16 pass
+  full:pb-gan-on-al2o3-H0.60                      D_pred   20  D_S 20  PASS   naive D_S(f)/sqrt2 18 pass
+  full:pb-gan-on-al2o3-H0.80                      D_pred   20  D_S 22  PASS   naive D_S(f)/sqrt2 22 pass
+  full:pb-gan-on-al2o3-H1.00                      D_pred   24  D_S 24  PASS   naive D_S(f)/sqrt2 24 pass
+  full:pb-gan-on-al2o3-H1.20                      D_pred   24  D_S 26.4  PASS   naive D_S(f)/sqrt2 26 pass
+  full:pb-gan-on-al2o3-H1.50                      D_pred   28  D_S 30  PASS   naive D_S(f)/sqrt2 28 pass
+  full:pb-si3n4-on-sio2-H0.40                     D_pred   14  D_S 14  PASS   naive D_S(f)/sqrt2 14 pass
+  full:pb-si3n4-on-sio2-H0.60                     D_pred   16  D_S 18  PASS   naive D_S(f)/sqrt2 18 pass
+  full:pb-si3n4-on-sio2-H0.80                     D_pred   18  D_S 20  PASS   naive D_S(f)/sqrt2 18 pass
+  full:pb-si3n4-on-sio2-H1.00                     D_pred   20  D_S 22  PASS   naive D_S(f)/sqrt2 22 pass
+  full:pb-si3n4-on-sio2-H1.20                     D_pred   22  D_S 24  PASS   naive D_S(f)/sqrt2 24 pass
+  full:pb-si3n4-on-sio2-H1.50                     D_pred   22  D_S 26.4  FAIL   naive D_S(f)/sqrt2 24 pass
+  full:pb-tio2-on-sio2-H0.40                      D_pred   18  D_S 20  PASS   naive D_S(f)/sqrt2 20 pass
+  full:pb-tio2-on-sio2-H0.60                      D_pred   20  D_S 22  PASS   naive D_S(f)/sqrt2 20 pass
+  full:pb-tio2-on-sio2-H0.80                      D_pred   24  D_S 24  PASS   naive D_S(f)/sqrt2 24 pass
+  full:pb-tio2-on-sio2-H1.00                      D_pred   24  D_S 28  PASS   naive D_S(f)/sqrt2 26 pass
+  full:pb-tio2-on-sio2-H1.20                      D_pred   28  D_S 20  FAIL  (flagged)   naive D_S(f)/sqrt2 18 pass
+  full:pb-tio2-on-sio2-H1.50                      D_pred   30  D_S 14  FAIL  (flagged)   naive D_S(f)/sqrt2 14 pass
+  control:pb-gan-on-sio2-H1.00                       D_pred   24  D_S 26.4  PASS   naive D_S(f)/sqrt2 26 pass
+  control:pb-tio2-on-al2o3-H1.00                     D_pred   24  D_S 26  PASS   naive D_S(f)/sqrt2 24 pass
+  round2m6:pb-si3n4-on-sio2-H1.30-P300-w60            D_pred   22  D_S 24  PASS   naive D_S(f)/sqrt2 24 pass
+  round2m6:pb-tio2-on-sio2-H0.70-P300-w60             D_pred   24  D_S 22  PASS   naive D_S(f)/sqrt2 22 pass
+T4: 19/20 of the not-flagged pass (95 %; success >= 80 %) -> SUCCESS;  all: 19/22;  naive baseline (not scored): 22/22

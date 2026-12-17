@@ -1,0 +1,36 @@
+HAND-WRITTEN readout (not script output) of night 5 (12-17 00:51-05:58) and night 6 (05:59-07:43), engine 266ad930.
+Sources: model/test_round3.txt (registered scorer), out/pb-rotation.json, out/oblique.json, out/prop-limit-all.json,
+out/logs-night6/{r19,mconv}-rerun.log.
+
+ROUND 3 (CONFIRMATORY, issue #63, tag r1-prereg-v3) -- verdicts as scored, numbers unedited:
+  T1 spans 5/7 PASS. FAIL: R3-3 GaN PB P300 H0.8 ratio 0.818; R3-4 TiO2 PB P250 H1.0 ratio 0.805. All 3 prop pass
+     (0.938, 1.041, 0.986), incl. GaN at P300 and Si3N4 at P200 (the material-period decoupling) -> the period lever
+     holds out of sample for prop. PB at a new period fails LOW: the model under-predicts the span.
+  T2 a-priori PB aperture at f from the MODEL span: 4/4 PASS (D_S 36/36/36/32 vs D_pred 32/34/34/36, all within 4 um),
+     even where T1 failed (span error ~1 fs moves D_pred by only ~2 um).
+  T3 resonance rule: 4/7 agree -> the library-level rule does NOT work (R3-3, R3-4 clear but fail T1; R3-6 flagged
+     but passes both).
+  T4 PB aperture at f/2: 19/20 of the not-flagged pass (95 %) -> SUCCESS (all 22: 19). BUT the unscored naive baseline
+     D_S(f)/sqrt2 passes 22/22: T4 shows the sqrt(f) transfer, NOT that span+tolerance beats the naive scaling.
+     The two flagged libraries (TiO2 PB H1.2/H1.5) fail by -8/-16 um, as the flag predicts.
+  Exploratory diagnosis of the T1 fails (after scoring): each span top is one atom with phase-fit RMS 0.61 / 0.89 rad
+  that the model under-predicts by 1.1 / 1.4 fs (per-atom RMS of the libraries 0.31 / 0.29 fs). With the 0.45 rad
+  cut the ratios are 0.893 / 0.994. The a-priori score s did NOT flag those atoms (s 0.26 / 0.33).
+
+PB ROTATION (exploratory, 15 atoms each, theta 0/22.5/45/90 deg; theta 0 reproduces stored gd to 3e-12 fs;
+  theta 90 = rasterisation floor):
+  GaN PB H1.0: dtau RMS 0.135 / 0.105 fs at 22.5 / 45 deg, floor 0.090 -> rotation effect ~ numerical floor; span 4.81 -> 4.45-4.67.
+  TiO2 PB H1.0: dtau RMS 0.287 / 0.346 fs (max 1.1 fs) vs floor 0.115; span 5.74 -> 6.61 (22.5) / 5.26 (45).
+  -> the rotation-invariant-delay assumption holds to the floor for GaN, NOT for TiO2 (~0.3 fs RMS, span +-0.5-0.9 fs).
+
+OBLIQUE INCIDENCE (exploratory): PB GaN H1.0 valid (theta 0 = stored to 1e-12): plane phi 0: dtau RMS 0.07 fs at
+  sin 0.15/0.30; plane phi 90: 0.69 / 0.72 fs (span 4.81 -> 5.01 / 4.81). Prop TiO2 H1.0 rows INVALID: theta 0 differs
+  from the stored atoms by up to 5.56 fs and the span is 12.2 vs 6.66 fs -> a script bug (library/atom mapping or
+  M/band mismatch), not physics. Do not quote; fix oblique_check.py before rerunning.
+
+PROP ORACLE COVERAGE, ALL 32 prop libraries (editor item 3; reading rule of 12-14 applied): LIBRARY BINDS in 32/32
+  (oracle - picker D_S within -2..+2 um at f, -2.4..+4 at 2f; picker reproduces night 3 in 32/32). Coverage at D_S median
+  0.66 (0.00-0.95; the 0.45 rad coverage metric is not tight: two P200 libraries reach D_S with coverage ~0).
+
+AUDIT RERUNS: r19_external.txt and mconv.txt reproduce byte for byte.
+mcheck2 (M10 worst PB) paused 02:32-07:44 for memory, now running.
