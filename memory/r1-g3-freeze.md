@@ -75,6 +75,24 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
    registered numbers) 0.39 fs RMS, a·H 1.25 fs, bulk n_g 0.86 fs; the 4 (P, w) libraries 0.28 / 1.61 /
    0.98 fs. Answers "a 6-parameter a·H fit does as well in-sample (0.33 fs)".
 
+## Added 12-16/17 (night 4 + review-2 items 1–4; exploratory, in DEVIATIONS)
+9. **Who binds the aperture, measured** (`model/night4_readout.txt` (i), rule fixed 12-14): LIBRARY binds in all 5
+   H 1.0 libraries at f and 2f (oracle − picker D_S: prop 0 / 0 / 0, GaN 2f −1.6 µm; PB −8 / −2 µm). Prop
+   coverage at D_S 0.40–0.82 → "coverage binds prop" is measured. PB coverage 0.93–1.00 → PB stops on span.
+   The PB oracle is WORSE than the picker (least phase error ≠ max Strehl): never call it a ceiling.
+   D_S(2f)/D_S(f) 1.33–1.56 ≈ √2 (fixed delay span) — observation, no rule. Efficiency at D_S prop 0.52–0.67, PB 0.24–0.33.
+10. **Lens-level LPA check** (`night4_readout.txt` (ii)): whole 1D TiO₂ ridge lens in RCWA vs LPA, f 64.67 µm:
+   full − LPA band-min Strehl TE −0.027 / −0.042 / −0.024 (D 12/18/24 µm), TM −0.012 / −0.082 / −0.010; rule
+   (|Δ| ≤ 0.10 where LPA ≥ 0.8) PASSES; full-wave never higher; M6 = M8 to 0.001. Reconciles L1: per-atom
+   in-supercell span errors (18–33 %) cost little focal Strehl at these apertures.
+11. **Per-atom accuracy, all 36** (`model/per_atom_all.txt`): 1701 atoms, RMS 0.40 fs, median |err| 0.12; prop 0.20,
+   PB 0.45 (median 0.13); TiO₂ PB H1.2/H1.5 0.86/1.31, every other library 0.02–0.40. Prop high-fill span end
+   under-predicted (median −0.17 fs).
+12. **PB delay definition** (`model/pb_delay_def.txt`): engine already uses arg(a_cross) (pb_achromatic.cpp:118-140);
+   model-side (τx+τy)/2 vs a_cross: median 0.010 fs RMS, ≤ 0.03 in 20/22; TiO₂ PB H1.2/1.5 0.71/0.96 fs.
+13. **A-priori resonance flag** (`model/resonance_flag.txt`, rule fixed first): per-atom AUC 0.848 PASS (17 bad atoms
+   only; PPV 0.09); library separation NO (see L2).
+
 ## IN — as stated limitations
 - **L1 LPA (night 3, `out/lpa-M12-cut.json`, fig 4):** 1D TiO₂ ridge supercells, 12 atoms, 13 points, M 12.
   TE: per-atom delay error RMS 0.30–0.47 fs; the in-supercell span is 0.30–0.57 fs SHORTER than the
@@ -94,7 +112,7 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
   old "FP is worse at H ≥ 0.8 (1.57 vs 0.34 fs)" was a 2π unwrap slip in `fp_model.py` (fixed); FP is NEUTRAL
   everywhere (all 0.34 → 0.33, H ≥ 0.8 0.34 → 0.33 fs). Never attribute thin-H to interface reflections; never
   say FP makes the model worse.
-- **L4 Scope:** one band (470–670 nm), one f (64.67 µm), lens in air, square-lattice pillars, single etch;
+- **L4 Scope:** one band (470–670 nm), one f (64.67 µm; 2f checked on 5 libraries, item 9), lens in air, square-lattice pillars, single etch;
   D_S depends on the picker (CELERIS's, documented).
 
 ## CUT
