@@ -4,7 +4,7 @@ CELERIS keeps atoms with fit RMS <= 0.8 rad (prop) / 1.0 rad (PB). A Marechal-le
 linear fit cannot act as a pure delay element by itself."""
 import json
 from pathlib import Path
-OUT = Path("/home/amarnath/Projects/CELERIS/research/r1/out")
+OUT = Path(__file__).resolve().parents[1] / "out"
 print(f"{'library':34s} {'span':>6s} {'<=0.45':>7s} {'<=0.25':>7s} {'<=0.10':>7s}  maxrms")
 for p in sorted((OUT/"full").glob("*.json")):
     d = json.load(open(p))

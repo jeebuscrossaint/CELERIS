@@ -48,7 +48,7 @@ def main() -> int:
                            cwd=ROOT, capture_output=True, text=True).stdout.strip()
     code = sorted(set(HERE.glob("*.py")) | set(HERE.glob("*.sh")) | set(HERE.glob("*.md"))
                   | set((HERE / "model").glob("*")))
-    extra = [ROOT / "DEVIATIONS.md", HERE / "RESULTS_MANIFEST.json"]
+    extra = [ROOT / "DEVIATIONS.md", HERE / "RESULTS_MANIFEST.json", ROOT / "memory" / "r1-g3-freeze.md"]
     readme = f"""CELERIS R1 data archive: single-etch metasurface delay span and the Bloch-mode model.
 
 CELERIS commit: {head}{' (working tree had uncommitted changes in research/r1 or src)' if dirty else ''}
@@ -59,8 +59,26 @@ RESULTS_MANIFEST.json lists every data file with its sha256 and the settings tha
 it. DEVIATIONS.md lists every change made after the pre-registration (GitHub issue #57);
 research/r1/model/ holds the pre-registered scripts (git tag r1-prereg-v1).
 
-Regenerate: build CELERIS with the Python bindings, then run research/r1/overnight.sh
-night1 and night2 (or the individual sweep.py / coverage.py / lpa_check.py commands in it).
+Pre-registrations: #57 (tag r1-prereg-v1), #62 (r1-prereg-v2), #63 (r1-prereg-v3). Each
+registered script's sha256 is in its issue. memory/r1-g3-freeze.md maps every quoted number to
+the file that produces it.
+
+Environment used: Linux x86-64, 22-thread Intel Core Ultra 9 185H; Python 3.14.10; numpy 2.5.4;
+CELERIS Python module built with -DCELERIS_USE_MKL=ON against pip mkl-devel 2026.2.2
+(engine sha256 prefix in each out/STATUS-<batch> file, 266ad930 for nights 3-5). The MKL build
+needs:  export LD_LIBRARY_PATH=$VENV/lib  (pip MKL has no RPATH). The default Eigen build was
+not compared on these data (an MKL-vs-Eigen check on single atoms agreed to <= 3e-9 fs).
+
+Regenerate the data (order matters; each batch resumes, existing JSON is skipped):
+  research/r1/overnight.sh night1 | night2a | night2b | night3 | night4 | night5
+(about 27 h wall time in total on the machine above; per-batch times in out/STATUS-<batch>).
+Then the model outputs (seconds to minutes each, numpy only):
+  python research/r1/model/<script>.py > research/r1/model/<script>.txt
+  python research/r1/model/run_b13.py <script>.py > research/r1/model/<script>_b13.txt
+(run_b13.py re-points a 7-point script at the 13-point libraries; which .txt each quoted number
+comes from is listed in memory/r1-g3-freeze.md). The pre-registered model/analyze.py holds an
+absolute path (OUT = /home/amarnath/...); it is registered and may not be edited: run from a
+checkout at that path or symlink it.
 """
     out = HERE / "out" / f"celeris-r1-data-{dt.date.today().isoformat()}.tar.gz"
     with tarfile.open(out, "w:gz") as tar:

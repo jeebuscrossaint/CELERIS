@@ -2,7 +2,7 @@
 eta_DL,model = (n_g,max - n_g,min)/(n_c - 1) over the allowed fill grid; eta_PM = 0.3509 * that."""
 import json, math, os
 import numpy as np
-os.environ.setdefault("CELERIS_DATA_DIR", "/home/amarnath/Projects/CELERIS/data")
+os.environ.setdefault("CELERIS_DATA_DIR", str(__import__("pathlib").Path(__file__).resolve().parents[3] / "data"))
 import analyze as A
 FBW = 0.3509
 for mat, P in [("tio2", .30), ("si3n4", .30), ("gan", .25), ("tio2", .25), ("gan", .30)]:
