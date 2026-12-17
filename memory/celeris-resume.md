@@ -1,12 +1,15 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-12-14. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-16. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
-- **12-16 22:53: NIGHT 4 STARTED (author: "do ALL compute tonight"), engine 266ad930, HEAD a3eeb57.** Status:
-  `research/r1/out/STATUS-night4`, logs `research/r1/out/logs-night4/`. It is ALL remaining planned compute
-  (review-2 items 5+6); item 7 (2D 1×N supercell) is C++ work, not before submission. Next: read results with
-  the rules fixed in DEVIATIONS, commit, update freeze/figures.
+- **12-16: NIGHT 4 DONE (22:53–23:51, all exit 0, engine 266ad930). ALL planned R1 compute is now done.**
+  Read with the pre-fixed rules: `research/r1/model/night4_readout.txt`, DEVIATIONS row 2026-12-16.
+  (i) LIBRARY BINDS in all 5 libraries at f and 2f; prop coverage at D_S 0.40–0.82 (measured now), PB 0.93–1.00;
+  PB oracle 2–8 µm worse than the picker (not an upper bound). D_S(2f)/D_S(f) 1.33–1.56 ≈ √2.
+  (ii) LPA ADEQUATE for D_S: full-wave − LPA ≤ 0.042 where the rule applies; full-wave always lower (−0.01…−0.08).
+  Only item 7 (2D 1×N supercell, C++) is left as a limitation. **Next (no compute):** review-2 items 1–4
+  (a-priori resonance flag first); add night-4 numbers to `r1-g3-freeze.md` as post-freeze exploratory.
 - **SPRINT MODE** (author, 12-05): JOSS parked, cadence rule dropped (CLAUDE.md "Process rules"). Research
   scripts/docs go straight to `main`; PRs only for C++ engine/bindings/CI. Paper honesty rules stay.
 - **COMPUTE ONLY WHEN THE AUTHOR SAYS GO** (or overnight). Do all code/analysis/writing without asking.

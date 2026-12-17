@@ -30,10 +30,10 @@ reference; ceiling "2–13 %" → 5.5–12.7 %; Khalilian "3.6 fs exceeded by th
 4. Per-atom accuracy on all 36 libraries (only the test libraries have it, `per_atom_b13.txt`).
 
 ## Open — needs the author's go (long runs / compute)
-5. Prop "coverage binds" measured, not inferred: an oracle picker (per site, minimise band phase error) +
+5. **DONE 12-16 (night 4, `model/night4_readout.txt`): library binds in all 5; prop coverage 0.40–0.82 at D_S, PB 0.93–1.00.** Prop "coverage binds" measured, not inferred: an oracle picker (per site, minimise band phase error) +
    a phase–delay coverage metric + a second focal length, on existing library data. numpy, ~1 h.
    Also gives the focusing efficiency (mean |u|²) of the picked atoms (rigour #10). **Recommended.**
-6. Full-wave lens check (editor #3): 1D cylindrical-lens supercell in RCWA for one PB and one prop library
+6. **DONE 12-16 (night 4): LPA adequate for D_S; full-wave Strehl 0.01–0.08 lower, never higher.** Full-wave lens check (editor #3): 1D cylindrical-lens supercell in RCWA for one PB and one prop library
    at two apertures; turns L1 into a measured correction. Uses the existing 1D multi-segment layer (PR #61).
    ~1–3 h. **Recommended if time allows before 12-22; otherwise the limitation stays as written.**
 7. 2D pillar 1×N supercell LPA check: the engine has no multi-pillar 2D layer yet → C++ work + PR + CI.
