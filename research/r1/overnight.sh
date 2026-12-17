@@ -10,6 +10,8 @@
 #   research/r1/overnight.sh night5   # mock review #3: round 3 (#prereg-v3: spans, a-priori PB D_S,
 #                                     # resonance rule), PB D_S at f/2 on the 22 dev PB libraries,
 #                                     # PB rotation + oblique-incidence checks (~5-6 h)
+#   research/r1/overnight.sh night6   # after night 5: oracle coverage on all 32 prop libraries (~2 h);
+#                                     # audit reruns of r19_external.py and mconv.py (diff vs committed .txt)
 #
 # Each step runs even if an earlier one fails; research/r1/out/STATUS-<batch> records
 # start/end/exit of every step. Results resume on rerun (existing JSON is skipped).
@@ -19,7 +21,7 @@ cd /home/amarnath/Projects/CELERIS || exit 1
 export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib  # pip MKL (until R1.8 adds an RPATH)
 P=$HOME/.venvs/celeris/bin/python
 B=${1:-}
-case "$B" in night1|night2a|night2b|night3|night4|night5) ;; *) echo "usage: $0 night1|night2a|night2b|night3|night4|night5" >&2; exit 2 ;; esac
+case "$B" in night1|night2a|night2b|night3|night4|night5|night6) ;; *) echo "usage: $0 night1|night2a|night2b|night3|night4|night5|night6" >&2; exit 2 ;; esac
 ST=research/r1/out/STATUS-$B
 LOG=research/r1/out/logs-$B
 mkdir -p "$LOG"
@@ -80,6 +82,11 @@ if [ "$B" = night3 ]; then
   step cov-full-B13      research/r1/coverage.py run --config full --n-band 13
   # LPA check with the 0.45 rad linear-phase cut reported
   step lpa-M12-cut       research/r1/lpa_check.py --M 12 --json research/r1/out/lpa-M12-cut.json  # ~1 min
+fi
+if [ "$B" = night6 ]; then
+  step prop-limit-all    research/r1/prop_limit.py --all-prop --json research/r1/out/prop-limit-all.json   # ~2 h
+  step r19-rerun         research/r1/model/r19_external.py   # audit: diff log vs model/r19_external.txt
+  step mconv-rerun       research/r1/model/mconv.py          # audit: diff log vs model/mconv.txt
 fi
 if [ "$B" = night5 ]; then
   # Round 3 (pre-registered: model/predict3.txt, tag r1-prereg-v3). Never edit predict3.*.

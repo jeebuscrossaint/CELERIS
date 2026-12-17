@@ -97,16 +97,29 @@ def scan(L, D, f, oracle, n_gd=13, n_phi=8):
     return best
 
 
+def all_prop():
+    """Every propagation-phase library with a 13-point coverage result (mock review #3 editor item 3:
+    measure coverage on all prop libraries, not 3). TiO2 prop of "full" at M 10 (freeze rule)."""
+    out = []
+    for cfg_name in ("full", "control", "pw", "round2m10", "round2m6", "round3m10", "round3m6"):
+        for entry in sweep.CONFIGS[cfg_name]["libraries"]:
+            if entry[3] != "prop":
+                continue
+            M = 10 if (cfg_name == "full" and entry[0] == "tio2") else None
+            out.append((cfg_name, entry, M))
+    return out
+
+
 def run(args):
     import celeris as cel
     out = dict(focal_um=[sweep.FOCAL_UM, 2 * sweep.FOCAL_UM], n_band=args.n_band, libraries=[])
-    for cfg_name, entry, M in (LIBS[:1] + LIBS[3:4] if args.smoke else LIBS):
+    for cfg_name, entry, M in (LIBS[:1] + LIBS[3:4] if args.smoke else (all_prop() if args.all_prop else LIBS)):
         cfg = dict(sweep.CONFIGS[cfg_name]); cfg["n_band"] = args.n_band
         if M:
             cfg["M"] = M
         if args.smoke:
             cfg["M"], cfg["n_fill"] = 3, 6
-        mat, sub, H, kind = entry
+        mat, sub, H, kind = entry[:4]
         lam_min, lam_max = cfg["band"]
         _, wc, _ = metric.band(lam_min, lam_max)
         P, fmin, fmax, _, _ = sweep.geometry(cel, cfg, entry)
@@ -135,7 +148,8 @@ def run(args):
                 print(f"{rec['key']:28s} {name:10s} D_S {ds}  eff@D_S "
                       f"{at['eff'] if at else float('nan'):.2f}  covered@D_S "
                       f"{at['covered'] if at else float('nan'):.2f}  [{time.time() - t0:.0f} s]", flush=True)
-        ref = HERE / "out" / ("coverage-full-M10-B13" if M == 10 else "coverage-full-B13") / f"{rec['key']}.json"
+        ref = HERE / "out" / (("coverage-full-M10-B13" if M == 10 else "coverage-full-B13") if cfg_name == "full"
+                                else f"coverage-{cfg_name}-B13") / f"{rec['key']}.json"
         if ref.exists() and not args.smoke:  # the picker at f must reproduce night 3's D_S
             want = json.loads(ref.read_text())["designs"]["achromat"]["d_s_contig_um"]
             got = rec["runs"]["picker-f1"]["d_s_um"]
@@ -154,6 +168,7 @@ def main() -> int:
                     help="scan every diameter (default: stop after two failing diameters in a row)")
     ap.add_argument("--json", default=None)
     ap.add_argument("--smoke", action="store_true", help="tiny settings: plumbing check in seconds")
+    ap.add_argument("--all-prop", action="store_true", help="every prop library (all_prop()), not the 5 of LIBS")
     a = ap.parse_args()
     if a.smoke:
         a.n_band, a.diameters = 9, [4.0, 8.0]
