@@ -1,0 +1,71 @@
+library                                  n |  RCWA span (fs) none/0.45/0.25 |  model/RCWA none/0.45/0.25 | n0.25 frac25
+pb-gan-on-al2o3-H0.40                   28 |      1.11      1.11      1.11 |     1.02     1.02     1.02 |    28   0.00
+pb-gan-on-al2o3-H0.60                   56 |      2.59      2.59      2.26 |     0.85     0.85     0.95 |    54   0.13
+pb-gan-on-al2o3-H0.80                   76 |      3.47      3.47      3.28 |     0.99     0.99     1.00 |    72   0.05
+pb-gan-on-al2o3-H1.00                   84 |      4.81      4.81      4.45 |     0.93     0.93     0.97 |    72   0.07
+pb-gan-on-al2o3-H1.20                   92 |      5.36      5.36      5.36 |     1.00     1.00     1.00 |    66   0.00
+pb-gan-on-al2o3-H1.50                   90 |      7.34      7.34      2.76 |     0.96     0.96     1.05 |    42   0.62
+pb-si3n4-on-sio2-H0.40                  12 |      0.53      0.53      0.53 |     0.96     0.96     0.96 |    12   0.00
+pb-si3n4-on-sio2-H0.60                  42 |      1.42      1.42      1.42 |     1.02     1.02     1.02 |    42   0.00
+pb-si3n4-on-sio2-H0.80                  60 |      2.46      2.46      2.46 |     0.90     0.90     0.90 |    58   0.00
+pb-si3n4-on-sio2-H1.00                  74 |      2.91      2.91      2.91 |     0.98     0.98     0.98 |    74   0.00
+pb-si3n4-on-sio2-H1.20                  80 |      3.70      3.70      3.46 |     0.96     0.96     0.99 |    78   0.07
+pb-si3n4-on-sio2-H1.50                  92 |      4.60      4.60      4.60 |     1.00     1.00     1.00 |    90   0.00
+pb-tio2-on-sio2-H0.40                   54 |      2.20      2.20      2.20 |     0.84     0.84     0.84 |    52   0.00
+pb-tio2-on-sio2-H0.60                   76 |      3.00      2.69      2.57 |     1.03     1.14     1.14 |    58   0.14
+pb-tio2-on-sio2-H0.80                   90 |      5.10      5.00      4.79 |     0.86     0.87     0.90 |    46   0.06
+pb-tio2-on-sio2-H1.00                   94 |      5.74      5.71      5.57 |     1.01     1.01     1.02 |    50   0.03
+pb-tio2-on-sio2-H1.20                   94 |      8.11      7.64      2.83 |     0.86     0.90     1.24 |    26   0.65
+pb-tio2-on-sio2-H1.50                   86 |      9.26      8.96      8.25 |     0.98     1.00     1.09 |    18   0.11
+prop-gan-on-al2o3-H0.40                 24 |      2.21      2.21      2.21 |     0.97     0.97     0.97 |    24   0.00
+prop-gan-on-al2o3-H0.60                 24 |      3.81      3.81      3.26 |     0.84     0.84     0.98 |    22   0.14
+prop-gan-on-al2o3-H0.80                 24 |      4.51      4.51      4.27 |     0.95     0.95     1.00 |    20   0.05
+prop-gan-on-al2o3-H1.00                 24 |      5.67      5.67      5.46 |     0.94     0.94     0.98 |    18   0.04
+prop-gan-on-al2o3-H1.20                 24 |      6.47      6.47      6.47 |     0.99     0.99     0.99 |    18   0.00
+prop-gan-on-al2o3-H1.50                 24 |      8.30      8.30      8.27 |     0.97     0.97     0.97 |    12   0.00
+prop-si3n4-on-sio2-H0.40                23 |      1.72      1.72      1.62 |     0.84     0.84     0.89 |    22   0.06
+prop-si3n4-on-sio2-H0.60                24 |      2.24      2.24      2.24 |     0.96     0.96     0.96 |    22   0.00
+prop-si3n4-on-sio2-H0.80                23 |      3.24      3.24      3.24 |     0.89     0.89     0.89 |    23   0.00
+prop-si3n4-on-sio2-H1.00                24 |      3.73      3.73      3.73 |     0.97     0.97     0.97 |    24   0.00
+prop-si3n4-on-sio2-H1.20                23 |      4.35      4.35      4.35 |     0.99     0.99     0.99 |    22   0.00
+prop-si3n4-on-sio2-H1.50                23 |      5.55      5.55      5.38 |     0.97     0.97     1.00 |    20   0.03
+prop-tio2-on-sio2-H0.40                 23 |      3.41      3.13      3.13 |     0.80     0.87     0.87 |    18   0.08
+prop-tio2-on-sio2-H0.60                 23 |      4.13      4.13      2.18 |     0.99     0.99     1.06 |    11   0.47
+prop-tio2-on-sio2-H0.80                 24 |      6.17      6.17      1.65 |     0.88     0.88     1.12 |     9   0.73
+prop-tio2-on-sio2-H1.00                 21 |      6.66      6.66      5.81 |     1.02     1.02     1.06 |    10   0.13
+prop-tio2-on-sio2-H1.20                 23 |      8.67      8.67      2.22 |     0.94     0.94     1.15 |     8   0.74
+prop-tio2-on-sio2-H1.50                 23 |     10.86     10.23      1.60 |     0.94     0.98     1.09 |     7   0.85
+prop-tio2-on-sio2-H1.00-P200-w60        24 |      4.37      4.37      4.37 |     1.03     1.03     1.03 |    24   0.00
+prop-tio2-on-sio2-H1.00-P250-w50        24 |      6.59      6.30      5.66 |     0.92     0.96     1.05 |    14   0.14
+prop-tio2-on-sio2-H1.00-P300-w100       23 |      5.88      5.73      5.44 |     1.01     1.03     1.09 |     7   0.08
+prop-tio2-on-sio2-H1.00-P300-w40        23 |      6.77      6.77      6.23 |     1.01     1.01     1.10 |    10   0.08
+cross-tio2-on-sio2-H1.00-P300-w60       11 |      5.24      5.24      4.53 |     0.93     0.93     1.07 |     3   0.13
+holes-tio2-on-sio2-H1.00-P300-w60       23 |      1.51      1.27      1.27 |     0.81     0.96     0.96 |    16   0.16
+pb-si3n4-on-sio2-H1.30-P300-w60         90 |      4.21      4.21      4.21 |     0.94     0.94     0.92 |    84   0.00
+pb-tio2-on-sio2-H0.70-P300-w60          76 |      4.85      4.11      2.82 |     0.78     0.91     0.99 |    52   0.42
+prop-gan-on-al2o3-H0.80-P200-w60        24 |      3.12      3.12      3.12 |     1.03     1.03     1.03 |    24   0.00
+prop-si3n4-on-sio2-H1.20-P250-w60       24 |      3.71      3.71      3.71 |     1.00     1.00     1.00 |    24   0.00
+prop-tio2-on-al2o3-H1.00-P250-w60       23 |      6.33      6.33      5.98 |     0.93     0.93     0.99 |    15   0.06
+prop-tio2-on-sio2-H0.60-P300-w40        23 |      4.40      4.19      2.11 |     0.94     0.98     1.07 |    11   0.52
+prop-tio2-on-sio2-H1.00-P250-w60        23 |      6.20      6.20      5.81 |     0.95     0.95     1.01 |    14   0.06
+
+Summary (dev = the 36; median over libraries; ratio = model span / RCWA span over the kept atoms):
+  prop tio2   n  6  frac25 median 0.60 max 0.85  | ratio median none 0.94  0.45 0.96  0.25 1.08
+  prop gan    n  6  frac25 median 0.02 max 0.14  | ratio median none 0.96  0.45 0.96  0.25 0.98
+  prop si3n4  n  6  frac25 median 0.00 max 0.06  | ratio median none 0.96  0.45 0.96  0.25 0.97
+  prop all    n 18  frac25 median 0.04 max 0.85  | ratio median none 0.96  0.45 0.96  0.25 0.98
+  pb   tio2   n  6  frac25 median 0.08 max 0.65  | ratio median none 0.92  0.45 0.95  0.25 1.05
+  pb   gan    n  6  frac25 median 0.06 max 0.62  | ratio median none 0.98  0.45 0.98  0.25 1.00
+  pb   si3n4  n  6  frac25 median 0.00 max 0.07  | ratio median none 0.97  0.45 0.97  0.25 0.99
+  pb   all    n 18  frac25 median 0.04 max 0.65  | ratio median none 0.97  0.45 0.97  0.25 1.00
+  dev all, cut none: ratio RMS deviation from 1 = 0.083, median 0.964 (n 36)
+  dev all, cut 0.45: ratio RMS deviation from 1 = 0.080, median 0.965 (n 36)
+  dev all, cut 0.25: ratio RMS deviation from 1 = 0.082, median 0.992 (n 36)
+  TiO2 dev H >= 0.6 (n 10): frac25 median 0.31; GaN+Si3N4 dev: frac25 median 0.00
+
+A-priori s-score vs the 0.25 rad cut (atoms with amp >= 0.30, all matched libraries): n 2112, removed 566, AUC 0.883
+  prop: n  632 removed 179 AUC 0.911
+  pb  : n 1446 removed 372 AUC 0.902
+  tio2 : n  904 removed 425 AUC 0.816
+  gan  : n  594 removed 122 AUC 0.914
+  si3n4: n  614 removed  19 AUC 0.748
