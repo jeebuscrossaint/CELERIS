@@ -86,11 +86,14 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
   calculation, so L1 hurts the aperture/design claims, not "predicts the periodic span". The per-atom delay
   in a supercell (cell-averaged local zero order) is a definition: state it. 1D ridges couple more than 2D pillars (likely pessimistic): say so,
   but don't claim it as shown.
-- **L2 Resonant atoms:** both pre-registered fails; the model has no resonance term.
+- **L2 Resonant atoms:** both pre-registered fails; the model has no resonance term. (12-17: an a-priori mode-beating
+  flag, `model/resonance_flag.txt`, finds resonant atoms with AUC 0.85 and flags TiO₂ PB H1.2/H1.5, but NOT holes or
+  R2-6: holes have no atom > 0.7 rad, so 'resonant' is wrong for holes — say 'span unstable under band sampling'.)
 - **L3 Thin-H propagation-phase under-prediction:** prop H ≤ 0.6 µm bias −0.30 fs, MAPE 10 % (`fp_model_b13.txt`).
-  Cause unknown. The single-mode Fabry–Pérot variant does NOT fix it (0.39 → 0.39 fs) and is worse at H ≥ 0.8
-  (1.57 vs 0.34 fs) **also at 13 points**, so the 12-06 "aliasing" caveat for that number is gone: the FP
-  variant is simply worse. Never attribute thin-H to interface reflections.
+  Cause unknown. The single-mode Fabry–Pérot variant does NOT fix it (0.39 → 0.39 fs). **CORRECTED 12-17:** the
+  old "FP is worse at H ≥ 0.8 (1.57 vs 0.34 fs)" was a 2π unwrap slip in `fp_model.py` (fixed); FP is NEUTRAL
+  everywhere (all 0.34 → 0.33, H ≥ 0.8 0.34 → 0.33 fs). Never attribute thin-H to interface reflections; never
+  say FP makes the model worse.
 - **L4 Scope:** one band (470–670 nm), one f (64.67 µm), lens in air, square-lattice pillars, single etch;
   D_S depends on the picker (CELERIS's, documented).
 

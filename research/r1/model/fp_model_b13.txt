@@ -3,8 +3,8 @@ pb-gan/al2o3                  0.4   1.11   1.40     1.40
 pb-gan/al2o3                  0.6   2.59   2.47     2.46
 pb-gan/al2o3                  0.8   3.47   3.57     3.57
 pb-gan/al2o3                  1.0   4.81   4.72     4.72
-pb-gan/al2o3                  1.2   5.36   5.66     4.58
-pb-gan/al2o3                  1.5   7.34   7.31     5.51
+pb-gan/al2o3                  1.2   5.36   5.66     5.67
+pb-gan/al2o3                  1.5   7.34   7.31     7.31
 pb-si3n4/sio2                 0.4   0.53   0.83     0.83
 pb-si3n4/sio2                 0.6   1.42   1.50     1.50
 pb-si3n4/sio2                 0.8   2.46   2.29     2.29
@@ -15,14 +15,14 @@ pb-tio2/sio2                  0.4   2.20   2.04     2.03
 pb-tio2/sio2                  0.6   3.00   3.26     3.26
 pb-tio2/sio2                  0.8   5.10   4.62     4.64
 pb-tio2/sio2                  1.0   5.74   5.81     5.77
-pb-tio2/sio2                  1.2   8.11   7.29     3.58
-pb-tio2/sio2                  1.5   9.26   9.11     6.16
+pb-tio2/sio2                  1.2   8.11   7.29     7.30
+pb-tio2/sio2                  1.5   9.26   9.11     9.11
 prop-gan/al2o3                0.4   2.21   2.14     2.14
 prop-gan/al2o3                0.6   3.81   3.21     3.22
 prop-gan/al2o3                0.8   4.51   4.28     4.28
 prop-gan/al2o3                1.0   5.67   5.35     5.35
-prop-gan/al2o3                1.2   6.47   6.42     5.32
-prop-gan/al2o3                1.5   8.30   8.02     6.36
+prop-gan/al2o3                1.2   6.47   6.42     6.42
+prop-gan/al2o3                1.5   8.30   8.02     8.03
 prop-si3n4/sio2               0.4   1.72   1.44     1.43
 prop-si3n4/sio2               0.6   2.24   2.16     2.17
 prop-si3n4/sio2               0.8   3.24   2.89     2.88
@@ -33,13 +33,13 @@ prop-tio2/sio2                0.4   3.41   2.71     2.71
 prop-tio2/sio2                0.6   4.13   4.07     4.10
 prop-tio2/sio2                0.8   6.17   5.43     5.45
 prop-tio2/sio2                1.0   6.66   6.79     6.75
-prop-tio2/sio2                1.2   8.67   8.14     4.47
-prop-tio2/sio2                1.5  10.86  10.18     9.74
+prop-tio2/sio2                1.2   8.67   8.14     8.19
+prop-tio2/sio2                1.5  10.86  10.18    10.18
 all          Bloch     n=36 RMS 0.34 fs  bias -0.15  MAPE 8%
-all          Bloch+FP  n=36 RMS 1.30 fs  bias -0.61  MAPE 13%
+all          Bloch+FP  n=36 RMS 0.33 fs  bias -0.15  MAPE 8%
 H<=0.6       Bloch     n=12 RMS 0.32 fs  bias -0.09  MAPE 14%
 H<=0.6       Bloch+FP  n=12 RMS 0.32 fs  bias -0.09  MAPE 14%
 H>=0.8       Bloch     n=24 RMS 0.34 fs  bias -0.18  MAPE 4%
-H>=0.8       Bloch+FP  n=24 RMS 1.57 fs  bias -0.87  MAPE 12%
+H>=0.8       Bloch+FP  n=24 RMS 0.33 fs  bias -0.18  MAPE 4%
 prop H<=0.6  Bloch     n= 6 RMS 0.39 fs  bias -0.30  MAPE 10%
 prop H<=0.6  Bloch+FP  n= 6 RMS 0.39 fs  bias -0.29  MAPE 10%

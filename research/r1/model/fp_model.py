@@ -29,8 +29,11 @@ def tau_fp(ns, H, sub):
         r12, t12 = (n - ns_) / (n + ns_), 2 * n / (n + ns_)  # layer -> substrate
         e = np.exp(1j * k * n * H)
         t = t01 * t12 * e / (1 + r01 * r12 * e * e)
-        ph.append(np.angle(t))
-    return A.slope(np.unwrap(ph))  # A.slope regresses on A.OM, in the same (lambda) order
+        # unwrap relative to the single-pass phase k n H (fixed 2026-12-17: a plain np.unwrap of the
+        # raw phase slipped by 2 pi for thick high-index pillars, step > pi between band samples)
+        ph.append((k * n * H, np.angle(t * np.exp(-1j * k * n * H))))
+    base = np.array([a for a, _ in ph])
+    return A.slope(base + np.unwrap([b for _, b in ph]))  # A.slope regresses on A.OM, same (lambda) order
 
 
 def free_span(d, fp):
