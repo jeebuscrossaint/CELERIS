@@ -3,6 +3,10 @@
 **Last updated:** 2026-12-14. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
+- **12-16 22:53: NIGHT 4 STARTED (author: "do ALL compute tonight"), engine 266ad930, HEAD a3eeb57.** Status:
+  `research/r1/out/STATUS-night4`, logs `research/r1/out/logs-night4/`. It is ALL remaining planned compute
+  (review-2 items 5+6); item 7 (2D 1×N supercell) is C++ work, not before submission. Next: read results with
+  the rules fixed in DEVIATIONS, commit, update freeze/figures.
 - **SPRINT MODE** (author, 12-05): JOSS parked, cadence rule dropped (CLAUDE.md "Process rules"). Research
   scripts/docs go straight to `main`; PRs only for C++ engine/bindings/CI. Paper honesty rules stay.
 - **COMPUTE ONLY WHEN THE AUTHOR SAYS GO** (or overnight). Do all code/analysis/writing without asking.
