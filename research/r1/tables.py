@@ -252,7 +252,7 @@ def table1():
                           verdict="PASS" if h[5] == "SUPPORTED" else ("FAIL" if h[3] == "6" else "pending")))
         rules.append(dict(id="#65 P4", round="#65", lib="each P1-low fail passes P2", pred="",
                           meas=f"{h[6]}/{h[7]} agree", ratio="", win="all agree",
-                          verdict="PASS" if h[6] == h[7] else "FAIL"))
+                          verdict="vacuous" if h[7] == "0" else ("PASS" if h[6] == h[7] else "FAIL")))
     # T2 context, computed as model/t2t4_baselines.py does: tau_tol from the dev PB standard-picker D_S, and the
     # constant-D baseline (median dev PB achromat D_S at f) under the same window
     devpb = [d for d in cov_rows() if d["kind"] == "pb"]

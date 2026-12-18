@@ -140,6 +140,10 @@ EXPLORATORY (everything else; development set = the 36 libraries the model was b
 - **Held-out PB: bulk n_g BEATS Bloch** (`research/r1/out/tables/table2_estimators.md`): RMS bulk 0.52 vs Bloch 0.78
   fs (n 6; pass 3/6 both; a·H 0.68, 4/6). Bloch's held-out edge is entirely prop pillars (0.28 vs bulk 0.98 fs,
   12/12 vs 6/12). Never write "Bloch beats bulk" without "for propagation-phase pillars".
+  **[12-18 after round 4]** With #65 the held-out PB set is n 12 and this REVERSES: Bloch 0.57 fs (8/12) vs bulk 1.52
+  (3/12) vs a·H 1.30 (5/12) (table2_estimators, regenerated). Bulk/a·H have no period dependence, so they miss the
+  P 200/250 PB spans of round 4. Quote both: n 6 (#62+#63) bulk 0.52 < Bloch 0.78; n 12 (+#65) Bloch 0.57 < bulk 1.52.
+  Never quote only the n 12 line: the n 6 reversal is the resonant-atom story and must stay visible.
 
 ## IN — as stated limitations
 - **L1 LPA (night 3, `out/lpa-M12-cut.json`, fig 4):** 1D TiO₂ ridge supercells, 12 atoms, 13 points, M 12.

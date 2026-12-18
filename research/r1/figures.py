@@ -225,7 +225,7 @@ def _span_panel(devcol, heldcol, name, title, short):
            "- Grey band = +/-10 % (pred/RCWA in [0.90, 1.10]), the registered window of #62, #63 and #65. #57's "
            "registered window was [0.85, 1.05] (asymmetric); its verdicts use that window.",
            "- Bootstrap CIs and sign tests for these subsets: model/heldout_split.txt (n 20; exploratory, "
-           "mock review #4)."
+           "mock review #4) and model/heldout_r4.txt (n 26 with #65; exploratory)."
            + (f" #65 libraries not yet built when drawn: {', '.join(pend)}." if pend else ""),
            "- Data: out/{full,full-M10,control}-B13/*.json (development, via g1_baselines.records()); "
            "held-out list: tables.held_out() = model/heldout_split.held_out() + out/round4-B13/*.json."]
