@@ -1,0 +1,93 @@
+EXPLORATORY (post-hoc, mock review #4), not pre-registered.
+Run 2026-12-18. Script research/r1/model/heldout_split.py.
+Source files read:
+  research/r1/model/heldout_stats.py (imported: rows, full), test57.py, test_round2.py, test_round3.py,
+  predict3.txt (via test_round3.registered()), g1_baselines.py + analyze.py (via heldout_stats),
+  research/r1/out/pw-B13/prop-tio2-on-sio2-H1.00-P300-w40.json
+  research/r1/out/pw-B13/prop-tio2-on-sio2-H1.00-P250-w50.json
+  research/r1/out/pw-B13/prop-tio2-on-sio2-H1.00-P300-w100.json
+  research/r1/out/pw-B13/prop-tio2-on-sio2-H1.00-P200-w60.json
+  research/r1/out/shapes-B13/holes-tio2-on-sio2-H1.00-P300-w60.json
+  research/r1/out/shapes-B13/cross-tio2-on-sio2-H1.00-P300-w60.json
+  research/r1/out/round2m10-B13/prop-tio2-on-sio2-H1.00-P250-w60.json
+  research/r1/out/round2m10-B13/prop-tio2-on-al2o3-H1.00-P250-w60.json
+  research/r1/out/round2m6-B13/prop-si3n4-on-sio2-H1.20-P250-w60.json
+  research/r1/out/round2m6-B13/prop-gan-on-al2o3-H0.80-P200-w60.json
+  research/r1/out/round2m10-B13/prop-tio2-on-sio2-H0.60-P300-w40.json
+  research/r1/out/round2m6-B13/pb-tio2-on-sio2-H0.70-P300-w60.json
+  research/r1/out/round2m6-B13/pb-si3n4-on-sio2-H1.30-P300-w60.json
+  research/r1/out/round3m6-B13/prop-gan-on-sio2-H1.20-P300-w60.json
+  research/r1/out/round3m6-B13/prop-si3n4-on-sio2-H1.00-P200-w60.json
+  research/r1/out/round3m6-B13/pb-gan-on-sio2-H0.80-P300-w60.json
+  research/r1/out/round3m6-B13/pb-tio2-on-sio2-H1.00-P250-w60.json
+  research/r1/out/round3m6-B13/pb-tio2-on-sio2-H0.90-P300-w60.json
+  research/r1/out/round3m6-B13/pb-tio2-on-sio2-H1.10-P300-w60.json
+  research/r1/out/round3m10-B13/prop-tio2-on-sio2-H1.20-P250-w60.json
+  research/r1/out/pw/prop-tio2-on-sio2-H1.00-P300-w40.json  (#57 7-point, as first scored)
+  research/r1/out/pw/prop-tio2-on-sio2-H1.00-P250-w50.json  (#57 7-point, as first scored)
+  research/r1/out/pw/prop-tio2-on-sio2-H1.00-P300-w100.json  (#57 7-point, as first scored)
+  research/r1/out/pw/prop-tio2-on-sio2-H1.00-P200-w60.json  (#57 7-point, as first scored)
+  research/r1/out/shapes/holes-tio2-on-sio2-H1.00-P300-w60.json  (#57 7-point, as first scored)
+  research/r1/out/shapes/cross-tio2-on-sio2-H1.00-P300-w60.json  (#57 7-point, as first scored)
+  research/r1/out/{full,control,full-M10}-B13/*.json (development set, via heldout_stats.full)
+Bootstrap: 10000 resamples of the libraries, seed 20261218. Sign test: exact two-sided, zeros dropped.
+
+(1) Held-out list: every registered span prediction (#57, #62, #63 T1); RCWA at 13 band points
+id             round library                                mech   pred  RCWA  ratio window       pass  #57 7-pt (as first scored)
+#57 P300 w40   #57   prop-tio2-on-sio2-H1.00-P300-w40       prop   6.90  6.77  1.020 [0.85, 1.05] PASS  RCWA7 6.86 PASS
+#57 P250 w50   #57   prop-tio2-on-sio2-H1.00-P250-w50       prop   6.07  6.59  0.921 [0.85, 1.05] PASS  RCWA7 7.01 PASS
+#57 P300 w100  #57   prop-tio2-on-sio2-H1.00-P300-w100      prop   5.93  5.88  1.008 [0.85, 1.05] PASS  RCWA7 6.35 PASS
+#57 P200 w60   #57   prop-tio2-on-sio2-H1.00-P200-w60       prop   4.48  4.37  1.026 [0.85, 1.05] PASS  RCWA7 4.41 PASS
+#57 holes      #57   holes-tio2-on-sio2-H1.00-P300-w60      holes  1.22  1.51  0.809 [0.85, 1.05] FAIL  RCWA7 1.55 FAIL
+#57 cross      #57   cross-tio2-on-sio2-H1.00-P300-w60      cross  4.88  5.24  0.932 [0.85, 1.05] PASS  RCWA7 5.62 PASS
+R2-1           #62   prop-tio2-on-sio2-H1.00-P250-w60       prop   5.89  6.20  0.950 [0.90, 1.10] PASS  
+R2-2           #62   prop-tio2-on-al2o3-H1.00-P250-w60      prop   5.89  6.33  0.930 [0.90, 1.10] PASS  
+R2-3           #62   prop-si3n4-on-sio2-H1.20-P250-w60      prop   3.70  3.71  0.997 [0.90, 1.10] PASS  
+R2-4           #62   prop-gan-on-al2o3-H0.80-P200-w60       prop   3.23  3.12  1.035 [0.90, 1.10] PASS  
+R2-5           #62   prop-tio2-on-sio2-H0.60-P300-w40       prop   4.14  4.40  0.942 [0.90, 1.10] PASS  
+R2-6           #62   pb-tio2-on-sio2-H0.70-P300-w60         pb     3.84  4.85  0.792 [0.90, 1.10] FAIL  
+R2-7           #62   pb-si3n4-on-sio2-H1.30-P300-w60        pb     3.97  4.21  0.944 [0.90, 1.10] PASS  
+R3-1           #63   prop-gan-on-sio2-H1.20-P300-w60        prop   7.42  7.91  0.938 [0.90, 1.10] PASS  
+R3-2           #63   prop-si3n4-on-sio2-H1.00-P200-w60      prop   2.19  2.10  1.041 [0.90, 1.10] PASS  
+R3-3           #63   pb-gan-on-sio2-H0.80-P300-w60          pb     4.21  5.14  0.818 [0.90, 1.10] FAIL  
+R3-4           #63   pb-tio2-on-sio2-H1.00-P250-w60         pb     5.21  6.47  0.805 [0.90, 1.10] FAIL  
+R3-5           #63   pb-tio2-on-sio2-H0.90-P300-w60         pb     5.23  5.15  1.016 [0.90, 1.10] PASS  
+R3-6           #63   pb-tio2-on-sio2-H1.10-P300-w60         pb     6.39  6.75  0.946 [0.90, 1.10] PASS  
+R3-7           #63   prop-tio2-on-sio2-H1.20-P250-w60       prop   7.07  7.17  0.986 [0.90, 1.10] PASS  
+n = 20; by round: #57 6, #62 7, #63 7; by mechanism: prop 12, pb 6, cross 1, holes 1
+Classification: mech is the library JSON 'kind' field. cross and holes are #57 shape families of
+TiO2 propagation-phase atoms, so they are non-PB; they are also listed on their own below.
+
+(2) Held-out statistics (pred - RCWA13); pass under each item's registered window
+  all                                n 20  RMS 0.49 fs [0.28, 0.66]   MAPE   7.2 %  bias -0.30 fs  under 14/20 (sign p 0.12)  pass 16/20
+  non-PB (prop + cross + holes)      n 14  RMS 0.29 fs [0.19, 0.36]   MAPE   5.2 %  bias -0.16 fs  under  9/14 (sign p 0.42)  pass 13/14
+  non-PB without holes               n 13  RMS 0.29 fs [0.18, 0.37]   MAPE   4.1 %  bias -0.15 fs  under  8/13 (sign p 0.58)  pass 13/13
+  prop pillars only                  n 12  RMS 0.28 fs [0.17, 0.37]   MAPE   3.9 %  bias -0.14 fs  under  7/12 (sign p 0.77)  pass 12/12
+  PB                                 n  6  RMS 0.78 fs [0.44, 1.06]   MAPE  11.8 %  bias -0.62 fs  under  5/6  (sign p 0.22)  pass 3/6
+  cross                              n  1  RMS 0.36 fs (n 1)          MAPE   6.8 %  bias -0.36 fs  under  1/1  (sign p 1)  pass 1/1
+  holes                              n  1  RMS 0.29 fs (n 1)          MAPE  19.1 %  bias -0.29 fs  under  1/1  (sign p 1)  pass 0/1
+  all without holes                  n 19  RMS 0.50 fs [0.29, 0.68]   MAPE   6.6 %  bias -0.30 fs  under 13/19 (sign p 0.17)  pass 16/19
+  by round:
+  #57 all                            n  6  RMS 0.29 fs [0.15, 0.41]   MAPE   6.5 %  bias -0.14 fs  under  3/6  (sign p 1)  pass 5/6
+  #57 non-PB                         n  6  RMS 0.29 fs [0.15, 0.41]   MAPE   6.5 %  bias -0.14 fs  under  3/6  (sign p 1)  pass 5/6
+  #62 all                            n  7  RMS 0.45 fs [0.19, 0.69]   MAPE   6.8 %  bias -0.31 fs  under  6/7  (sign p 0.12)  pass 6/7
+  #62 PB                             n  2  RMS 0.73 fs [0.24, 1.01]   MAPE  13.2 %  bias -0.62 fs  under  2/2  (sign p 0.5)  pass 1/2
+  #62 non-PB                         n  5  RMS 0.27 fs [0.14, 0.37]   MAPE   4.3 %  bias -0.18 fs  under  4/5  (sign p 0.38)  pass 5/5
+  #63 all                            n  7  RMS 0.64 fs [0.24, 0.93]   MAPE   8.1 %  bias -0.43 fs  under  5/7  (sign p 0.45)  pass 5/7
+  #63 PB                             n  4  RMS 0.81 fs [0.26, 1.11]   MAPE  11.2 %  bias -0.62 fs  under  3/4  (sign p 0.62)  pass 2/4
+  #63 non-PB                         n  3  RMS 0.29 fs [0.09, 0.49]   MAPE   3.9 %  bias -0.17 fs  under  2/3  (sign p 1)  pass 3/3
+  #57 at 7 points (as first scored): 5/6 span items pass; at 13 points: 5/6
+  PB items: R2-6 (pb-tio2-on-sio2-H0.70-P300-w60, ratio 0.792, FAIL), R2-7 (pb-si3n4-on-sio2-H1.30-P300-w60, ratio 0.944, PASS), R3-3 (pb-gan-on-sio2-H0.80-P300-w60, ratio 0.818, FAIL), R3-4 (pb-tio2-on-sio2-H1.00-P250-w60, ratio 0.805, FAIL), R3-5 (pb-tio2-on-sio2-H0.90-P300-w60, ratio 1.016, PASS), R3-6 (pb-tio2-on-sio2-H1.10-P300-w60, ratio 0.946, PASS)
+
+(3) Development set (36 'full' libraries, 13 points), Bloch fully predictive (BLOCHf); no registered
+    window exists for these, so 'pass' applies the #62/#63 window [0.90, 1.10] for comparison only
+  all dev                            n 36  RMS 0.34 fs [0.25, 0.42]   MAPE   7.7 %  bias -0.15 fs  under 26/36 (sign p 0.011)  pass 28/36
+  dev prop                           n 18  RMS 0.38 fs [0.26, 0.49]   MAPE   6.6 %  bias -0.28 fs  under 17/18 (sign p 0.00014)  pass 13/18
+  dev PB                             n 18  RMS 0.28 fs [0.16, 0.40]   MAPE   8.8 %  bias -0.02 fs  under  9/18 (sign p 1)  pass 15/18
+  by material (dev):
+  dev gan prop                       n  6  RMS 0.32 fs [0.16, 0.46]   MAPE   5.7 %  bias -0.26 fs  under  6/6  (sign p 0.031)  pass 5/6
+  dev gan pb                         n  6  RMS 0.19 fs [0.08, 0.25]   MAPE   6.9 %  bias +0.07 fs  under  3/6  (sign p 1)  pass 5/6
+  dev si3n4 prop                     n  6  RMS 0.20 fs [0.09, 0.28]   MAPE   6.1 %  bias -0.17 fs  under  6/6  (sign p 0.031)  pass 4/6
+  dev si3n4 pb                       n  6  RMS 0.17 fs [0.08, 0.24]   MAPE  12.9 %  bias +0.07 fs  under  2/6  (sign p 0.69)  pass 5/6
+  dev tio2 prop                      n  6  RMS 0.55 fs [0.36, 0.68]   MAPE   8.0 %  bias -0.43 fs  under  5/6  (sign p 0.22)  pass 4/6
+  dev tio2 pb                        n  6  RMS 0.41 fs [0.16, 0.62]   MAPE   6.4 %  bias -0.22 fs  under  4/6  (sign p 0.69)  pass 5/6
