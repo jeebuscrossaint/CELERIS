@@ -1,0 +1,9 @@
+Round 4 (pre-registered, tag r1-prereg-v4): PB spans off the development periods
+id    library                              pred   RCWA  ratio    P1    cut  r_cut    P2     P4
+R4-1  pb-tio2-on-sio2-H0.80-P250-w60       3.94   3.69  1.069  PASS   3.69  1.069  PASS      -
+R4-2  pb-tio2-on-sio2-H1.20-P250-w60       6.25   6.21  1.006  PASS   6.21  1.006  PASS      -
+R4-3  pb-tio2-on-sio2-H1.00-P200-w60       3.23   3.05  1.059  PASS   3.05  1.059  PASS      -
+R4-4  pb-si3n4-on-sio2-H1.30-P250-w60      3.28   3.01  1.089  PASS   3.01  1.089  PASS      -
+R4-5  pb-gan-on-al2o3-H1.00-P200-w60       2.90   2.64  1.100  FAIL   2.64  1.100  FAIL      -
+R4-6  pb-gan-on-sio2-H1.00-P250-w60        4.72   4.92  0.960  PASS   4.92  0.960  PASS      -
+P1 span: 5/6 pass   P2 cut span: 5/6 pass   P3 direction: 1/6 below 1 (sign test p 0.219; not supported)   P4 mechanism: 0/0 agree
