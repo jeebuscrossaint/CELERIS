@@ -16,6 +16,14 @@
   editor list committed (fig1–5, fig5a/b, figS1; fig4 = lens full-wave vs LPA). Compute: `night7` chain
   (scratchpad script) = oblique rerun → mcheck2 (M10, ~3 h). **Next:** read oblique → DEVIATIONS row correcting
   12-17; read mcheck2; mock review #4.
+- **12-18 00:30 — night 7 cont.** Oblique rerun DONE (`model/night7_readout.txt`, DEVIATIONS 12-18): PB GaN ~0.08 fs
+  RMS both planes; prop TiO₂ 0.27–0.61 fs, top atoms angle-sensitive. **Mock review #4** (`memory/r1-referee-review-4.md`):
+  MAJOR ~55 % → 65–70 %; PB held-out weak (0.78 fs, 3/6; prop 0.28 fs, 12/12 — `model/heldout_split.txt`); T2 matched
+  by constant D 32 µm, T4 never tests the model (`model/t2t4_baselines.txt`); claim narrowing in r1-g3-freeze.md.
+  **Round 4 PRE-REGISTERED: issue #65, tag r1-prereg-v4** (6 PB libraries off the dev periods; P1 span, P2 cut span,
+  P3 direction, P4 mechanism). Running: `night8` (round4 ~1 h → score → oblique-extra ~2 h) in parallel with mcheck2
+  (M10, 3 PB libs). **Next:** score round 4 → comment on #65 (never edit numbers) → DEVIATIONS; read mcheck2 +
+  oblique-extra; figures for review-4 (fig1 n 20 split, fig5a stars, merge fig2+3, tables 1–2).
 - **12-17 07:55 — NIGHTS 5+6 DONE, ROUND 3 SCORED (#63 comment posted).** T1 5/7, T2 4/4, T3 4/7, T4 19/20 (naive 22/22).
   Readout `research/r1/model/night5_readout.txt`. Prop oracle: library binds 32/32. PB rotation: GaN at raster floor, TiO₂
   ~0.3 fs RMS. Oblique: PB GaN valid; **prop TiO₂ oblique rows INVALID (θ0 mismatch 5.56 fs) — fix oblique_check.py**.
