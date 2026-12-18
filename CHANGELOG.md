@@ -6,6 +6,16 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- **2D RCWA at oblique incidence: input field and power normalization.** Off normal
+  incidence `solve_rcwa_2d` took (Ex0, Ey0) as mode amplitudes, not the tangential E,
+  and divided tx0/ty0 by the incident Ex: (0,1) at φ = 90° returned |t| ~ 1e17, and the
+  s-like input had T = 1/cos²θ in free space. (Ex0, Ey0) is now the exact tangential
+  incident field, tx0/ty0 the transmitted tangential field (Jones columns), and R/T are
+  per unit incident power. Normal incidence is unchanged (selftest output identical).
+  New selftest [23]: oblique uniform slab equals TMM (s and p, φ = 0 and 90°) to 1e-15;
+  free space at φ = 45° passes the tangential field unchanged.
+
 ## [1.1.0] - 2026-12-02
 
 The release that the JOSS paper describes. The solver is unchanged except for the fixes

@@ -109,12 +109,14 @@ struct Rcwa2DResult {
     double sum_de;   ///< R + T; equals 1 for a lossless stack.
     double de_t0;    ///< Zeroth-order transmitted efficiency.
     double de_r0;    ///< Zeroth-order reflected efficiency.
-    /// @brief Complex zeroth-order transmitted Ex amplitude.
+    /// @brief Complex zeroth-order transmitted tangential Ex.
     ///
-    /// arg() of tx0/ty0 is the phase delay a metalens pillar imparts, the core
-    /// quantity for unit-cell libraries.
+    /// Per the incident tangential field (Ex0, Ey0) given to solve_rcwa_2d():
+    /// inputs (1,0) and (0,1) give the two columns of the zeroth-order Jones
+    /// matrix, at any incidence angle. arg() of tx0/ty0 is the phase delay a
+    /// metalens pillar imparts, the core quantity for unit-cell libraries.
     cdouble tx0;
-    cdouble ty0;     ///< Complex zeroth-order transmitted Ey amplitude.
+    cdouble ty0;     ///< Complex zeroth-order transmitted tangential Ey (see tx0).
 };
 
 /// @brief Energy split for one diffraction order (p,q).
@@ -137,8 +139,10 @@ struct OrderEfficiency {
 /// @param wavelength_um  Vacuum wavelength (µm).
 /// @param theta_rad      Polar incidence angle from the normal.
 /// @param phi_rad        Azimuthal incidence angle, measured from the x axis.
-/// @param Ex0,Ey0        Tangential incident E-field at order 0; e.g. (1,0) is
-///                       E along x and (0,1) is E along y.
+/// @param Ex0,Ey0        Tangential incident E-field at order 0 (exact at any
+///                       angle); e.g. (1,0) is tangential E along x and (0,1)
+///                       along y. R, T and the per-order efficiencies are per
+///                       unit incident power.
 /// @param Mx,My          Harmonic half-counts: orders -Mx..Mx and -My..My.
 /// @param orders_out     If non-null, filled with one OrderEfficiency per (p,q);
 ///                       pass nullptr to skip that bookkeeping on the hot path.

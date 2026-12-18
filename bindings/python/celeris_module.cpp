@@ -297,8 +297,11 @@ PYBIND11_MODULE(_celeris, m) {
           py::arg("substrate"), py::arg("wavelength_um"), py::arg("theta_rad"),
           py::arg("phi_rad"), py::arg("Ex0"), py::arg("Ey0"), py::arg("Mx"),
           py::arg("My"),
-          "Solve a biperiodic stack. Incident E at order 0 is (Ex0, Ey0); "
-          "Mx/My are the harmonic half-counts per direction.");
+          "Solve a biperiodic stack. (Ex0, Ey0) is the tangential incident E at "
+          "order 0, exact at any angle; tx0/ty0 are the transmitted tangential "
+          "Ex/Ey, so inputs (1,0) and (0,1) give the Jones-matrix columns. R and T "
+          "are per unit incident power. Mx/My are the harmonic half-counts per "
+          "direction.");
 
     // ---- design ------------------------------------------------------------
     py::class_<UnitCellLibrary>(m, "UnitCellLibrary",
