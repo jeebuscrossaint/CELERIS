@@ -167,3 +167,28 @@ P. Genevet, R. Colom, S. Khadir (Université Côte d'Azur, CNRS-CRHEA; Genevet a
   height and its group index" (qualitative law, no model) — https://www.nature.com/articles/s44310-026-00127-3.
 - Presutti & **Monticone**, Optica 7, 624 (2020) (not Capasso): map D_lib onto their delay-bandwidth bound (physics referee).
 - Ye et al. JOSA B 10.1364/JOSAB.619255: still unread (author must read in browser).
+
+## W1 repeat (2026-12-18, agent search: WebSearch, OpenAlex ≥ 2026-09, arXiv API, Crossref, Europe PMC/BioC)
+**Verdict: no paper from 2026-10 onward takes the span model, the period lever or the PB span- vs prop
+coverage-limited split. One MISSED older paper must be cited and narrows one phrase.**
+- **MUST CITE: Heiden & Jang, Nanophotonics 11(3), 583–591 (2022), doi:10.1515/nanoph-2021-0638 (PMC11501271).**
+  Si hexagonal pillars (h 8 µm, p 2 µm, 6–8.5 µm band); each pillar = truncated waveguide; phase + group delay
+  from the fundamental-mode n_eff(ω) of an eigenmode solve (no fitted parameter); 4040-atom library; library
+  boundary in the phase–group-delay plane → "library-limited diameters" 100/120 µm. No period variation, no
+  span prediction/validation across materials, PB rejected. Overlap: (1) per-atom mode-solver delay —
+  partial/direct; (3) boundary → diameter — partial (cite with Shrestha 2018 + Buisine Eq. 15).
+  **Wording consequence:** never claim "first to compute atom group delay from a mode model". Safe claim: the
+  lattice (Bloch) mode group index predicts the LIBRARY'S SPAN quantitatively across materials, heights,
+  periods and mechanisms, plus the period lever. **Open (author, browser): their supplement §S2 — is the
+  mode solve periodic (Bloch) or isolated pillar?** If periodic, drop "first lattice-aware".
+- Yang AO 65(32) 11585 (2026-11-06): abstract read. GaN 600 nm/sapphire, ΔOPL figure of merit, aperture from
+  required phase ≤ 2π (not a span bound). Cite (target journal).
+- Ye et al. JOSA B (accepted 2026-12-08, doi:10.1364/JOSAB.619255): abstract read; screening workflow (prop +
+  relative GD + PB, TiO₂, 5 FDTD devices, η 16.8–30 %). No model/period/bound. Optional cite.
+- Wu et al. Infrared Phys. Technol. 161, 107082 (2027), doi:10.1016/j.infrared.2026.107082: NOT VERIFIED (no
+  abstract anywhere); title suggests near-field coupling. Author: skim in browser.
+- No threat, optional: Lee/Colburn Optica 2026 (doi:10.1364/optica.613697, RGB ghosting); Zhang et al. Nat.
+  Commun. 16, 7485 (2025, Si₃N₄ aspect ratio 43 for more GD — qualitative "span ∝ H" support); Han eLight 6, 30
+  (2026); Wei LPR e72001; arXiv 2610.17587, 2512.22812, 2511.06053, 2507.16366, 2202.02636 (Hooper; applies
+  Presutti–Monticone qualitatively).
+- Re-confirmed unchanged: Khalilian 2611.40198 v1, Buisine 2610.08047, Poulton OE 31 44551, Moreno OE.
