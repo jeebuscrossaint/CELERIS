@@ -32,7 +32,7 @@ Template: `paper/ao/r1-ao.tex` (Optica universal, ≤ 10 pages). Target submissi
    achievable-fraction table (`ceiling_b13.txt`, an estimate, never a "ceiling").
 8. **Introduction** (§1) + **abstract**: delay-bandwidth limit (Presutti & Monticone; Miller & Monticone
    tutorial), prior estimates (Lalanne, Ren, Khalilian, Buisine, Yang, Poulton). Abstract numbers: 0.39 fs
-   held-out / 0.34 fs zero-parameter vs 0.76 fs bulk; 14/16 pre-registered pass; PB span-limited vs prop not.
+   held-out / 0.34 fs zero-parameter vs 0.76 fs bulk; registered span predictions 19/23 in window (#57 8/9, #62 6/7, #63 T1 5/7) + substrate test pass + PB aperture T2 4/4; T3 resonance rule FAILS; T4 passes but only shows √f (naive baseline 22/22) [recounted 2026-12-18, was "14/16" before #63]; PB span-limited vs prop not.
 9. **Back matter + cover letter**: Funding, Disclosures, Data availability (repo + Zenodo), AI disclosure
    (Claude Code; Opus 5 then Opus 5.5; code/analysis, text edited only), cover letter naming the Zenodo
    report as our preprint.
