@@ -3,16 +3,14 @@
 **Last updated:** 2026-12-18 04:30. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
-- **12-18 09:52 — PAUSED for the author's day (SIGSTOP, author asked; resume tonight).** Stopped PIDs: round5_modes
-  (280379 + pool 280429 280430 280459-280463; cache at 200/312 jobs, `model/neff_cache_round5_M6.json` partial,
-  resumes where it stopped), mcheck2 chain (scratchpad night7.sh 181349 → mcheck2.sh 202501 → sweep 303782 on
-  pb-gan-on-al2o3-H1.50; lib 1 pb-tio2 H1.2 done: M10 8.21 vs M6 7.83 fs at 7 points, +4.9 %, not yet recorded).
-  **Tonight:** `kill -CONT 181347 181349 202501 303782 280376 280379 280429 280430 280459 280460 280461 280463`
-  (if the PIDs are gone after a reboot: rerun `NPROC=4 nice python research/r1/model/round5_modes.py` — it skips
-  cached keys — and `bash research/r1/mcheck2.sh` after editing it to skip pb-tio2 H1.20). Then: predict5.py →
-  predict5.txt → DEVIATIONS row (Q4 rule fixed from existing data before registration) → commit predict5/test_round5/
-  round5_modes/sweep.py round5 config (uncommitted now) → issue + tag r1-prereg-v5 → add `night9` to overnight.sh
-  (round5 sweep --n-band 13 → test_round5 → tables/figures → manifest) → run. Don't overlap with mcheck2 (load ~95).
+- **12-18 09:55 — compute KILLED for the author's day (author asked; rerun tonight).** Round-5 mode cache saved at
+  201/312 keys (`model/neff_cache_round5_M6.json`); mcheck2 lib 1 pb-tio2 H1.2 done (M10 8.21 vs M6 7.83 fs at 7
+  points, +4.9 %, not yet recorded), lib 2 pb-gan-on-al2o3 H1.5 lost mid-run. **Tonight, in order:**
+  (1) `cd research/r1/model; NPROC=4 nice python round5_modes.py` (skips cached keys, ~111 jobs);
+  (2) predict5.py → predict5.txt → DEVIATIONS row (Q4 rule fixed from existing data before registration) → commit
+  predict5/test_round5/round5_modes/sweep.py round5 config (uncommitted now) → issue + tag r1-prereg-v5;
+  (3) add `night9` to overnight.sh (round5 sweep --n-band 13 → test_round5 → tables/figures → manifest) → run;
+  (4) after it, `bash research/r1/mcheck2.sh` (sweep skips the existing lib-1 JSON). Never overlap (3) and (4).
   Design: `memory/r1-referee-review-5.md`.
 - **12-18 04:30 — ROUND 4 SCORED (#65 comment posted, commit 91c61fd).** P1 5/6 PASS (FAIL R4-5 GaN/Al₂O₃ P200 at
   ratio 1.1004 — over the edge by 0.0004, counted a fail); P2 = P1 (no atom over 0.45 rad); P3 direction NOT supported
