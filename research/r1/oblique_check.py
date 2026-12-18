@@ -15,7 +15,9 @@ normal-incidence value:
 Solver convention (fixed 2026-12-18; the night-5 run had it wrong): off normal incidence, solve_rcwa_2d's
 (Ex0, Ey0) are not Cartesian amplitudes, and tx0/ty0 are divided by the incident tangential Ex. For the
 y input at phi = 0 the incident tangential Ey is 1/cos(theta), not 1 (checked in free space: |ty| = 1.0115
-at sin 0.15, 1.0482 at sin 0.30), so the y-input column is multiplied by cos(theta) here. At phi = 90 deg
+at sin 0.15, 1.0482 at sin 0.30), so the y-input column is rescaled to unit incident tangential field:
+the factor is calibrated from a free-space solve (cos(theta) on the old engine; 1 after PR #64, which made
+(Ex0, Ey0) the exact tangential field), so the script gives the same numbers on either engine. At phi = 90 deg
 the y input has incident Ex ~ 1e-17 and the solver's ratio blows up (|t| ~ 1e17): the night-5 phi 90 rows
 were numerical garbage. The phi 90 plane is therefore computed as phi = 0 with the fin rotated by 90 deg
 (fill_x and fill_y swapped): rotating the whole problem (lattice P x P, isotropic media, incidence, RCP)
@@ -66,12 +68,28 @@ def cases(kind):
     return [("phi0", False), ("phi90", True)]
 
 
+_CY = {}
+
+
+def y_scale(cel, lam, th):
+    """Factor that puts the y-input column per unit incident tangential Ey at phi = 0: the x-input / y-input
+    ratio of the zero-order transmission through free space (cos(theta) before PR #64, 1 after)."""
+    key = (lam, th)
+    if key not in _CY:
+        air = cel.materials.air()
+        st = cel.Rcwa2DStack(1.0, 1.0, [cel.RectCell2D(air, air, 0.5, 0.5, 0.1, cel.MetaShape.Rectangle, 0.5)])
+        tx = cel.solve_rcwa_2d(air, st, air, lam, th, 0.0, 1 + 0j, 0j, 1, 1).tx0
+        ty = cel.solve_rcwa_2d(air, st, air, lam, th, 0.0, 0j, 1 + 0j, 1, 1).ty0
+        _CY[key] = tx / ty
+    return _CY[key]
+
+
 def field(cel, inc, stack, sub, lam, th, kind, label, M):
     """Complex zero-order transmission of the channel (plane of incidence phi = 0).
 
-    The y input is rescaled by cos(theta) so that both Jones columns are per unit incident tangential
-    field (see the module docstring)."""
-    cy = math.cos(th)
+    The y input is rescaled so that both Jones columns are per unit incident tangential field (see the
+    module docstring)."""
+    cy = y_scale(cel, lam, th)
     if kind == "prop":
         if label == "TE":
             return cel.solve_rcwa_2d(inc, stack, sub, lam, th, 0.0, 0j, 1 + 0j, M, M).ty0 * cy
