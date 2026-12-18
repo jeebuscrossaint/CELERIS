@@ -116,8 +116,17 @@ EXPLORATORY (everything else; development set = the 36 libraries the model was b
   [0.44, 1.06], 3/6, bias −0.62**. The old "0.39 fs (n 13)" is a subset (#57 + #62); quote it only as such.
   → Claim: zero-parameter span prediction validated for propagation-phase atoms; PB spans are under-predicted out of
   sample when one non-linear-phase atom sets the span top (dev PB 0.28 fs did not carry over).
-- **Period lever = propagation phase only** (#63 T1 prop 3/3; PB at a new period 0/2). Round 4 (#prereg-v4, PB off
-  the dev periods) tests it for PB — quote its verdict whatever it is.
+- **Period lever — round 4 verdict (#65, scored 2026-12-18, `model/test_round4.txt`): PB off the dev periods P1 5/6
+  PASS** (fail R4-5 GaN/Al₂O₃ P 200 at ratio 1.1004, by 0.0004 — a fail; never round it away), RMS 0.22 fs, bias
+  +0.13; P3 direction (registered expectation: under-prediction) NOT supported — the model ran HIGH 5/6. So the PB
+  period lever is no longer "0/2": quote #63 PB-at-new-P 0/2 AND #65 5/6 together.
+- **Round-4 update to the held-out headline** (`model/heldout_r4.txt`, exploratory): held-out n 26 RMS 0.44 fs
+  [0.27, 0.59], 21/26 pass; non-PB 0.29 fs (13/14); PB n 12 0.57 fs, 8/12. Post-hoc split of held-out PB by the
+  largest atom phase-fit RMS (0.45 rad cut, fixed 12-17 in robust_span): linear-phase libraries n 8 0.21 fs, 7/8;
+  libraries with a resonant atom n 4 0.95 fs, 1/4, all under. → Claim shape: the model predicts the linear-phase
+  (non-resonant) span for PB as well as prop; one resonant atom extends the RCWA span past it, and nothing a priori
+  tells you when (T3 failed). The split needs the RCWA phase: diagnostic, not a flag. This supersedes the n 20
+  headline below when round 4 is quoted.
 - **PB aperture tests do not discriminate** (`model/t2t4_baselines.txt`): T2 4/4 is matched by a constant D = 32 µm;
   T4 uses the RCWA span (never tests the model) = √f transfer only. Say: D ∝ √(span + τ_tol) is the known
   delay–aperture relation (Presutti–Monticone, Shrestha; Buisine Eq. 15); only the additive measured tolerance is ours.
