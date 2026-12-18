@@ -3,6 +3,19 @@
 **Last updated:** 2026-12-17. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
+- **12-17/18 NIGHT 7 (author: "keep going, it's the next night"; started 23:02).** (1) Oblique bug found: NOT a
+  library mapping bug. Prop TiO₂ θ0 mismatch = ONE atom (Rect 0.745, fit RMS 0.40 rad) with a 2π unwrap slip;
+  the other 14 match. Real bug = ENGINE: off normal incidence `solve_rcwa_2d` took (Ex0,Ey0) as mode amplitudes
+  and divided t by incident Ex → (0,1) at φ90 gave |t|~1e17 (**night-5 PB φ90 rows were garbage**, "0.7 fs RMS"
+  in DEVIATIONS 12-17 row is wrong), s-input T = 1/cos²θ in free space. **PR #64 merged**: exact tangential
+  input, Jones-column outputs, per-power R/T; selftest [23] oblique slab == TMM 9e-16; normal incidence
+  identical. `oblique_check.py`: φ90 = φ0 with fin rotated 90° (checked 4e-13), y-scale calibrated from free
+  space (works on old + new engine), ambiguous-unwrap atoms listed. **The pip venv module is still the OLD
+  engine** (rebuild/reinstall only when no compute runs). (2) W1 lit repeat done: **cite Heiden & Jang 2022**
+  (isolated-waveguide per-atom delay; supplement read — no lattice → Bloch distinction stands). (3) Figures per
+  editor list committed (fig1–5, fig5a/b, figS1; fig4 = lens full-wave vs LPA). Compute: `night7` chain
+  (scratchpad script) = oblique rerun → mcheck2 (M10, ~3 h). **Next:** read oblique → DEVIATIONS row correcting
+  12-17; read mcheck2; mock review #4.
 - **12-17 07:55 — NIGHTS 5+6 DONE, ROUND 3 SCORED (#63 comment posted).** T1 5/7, T2 4/4, T3 4/7, T4 19/20 (naive 22/22).
   Readout `research/r1/model/night5_readout.txt`. Prop oracle: library binds 32/32. PB rotation: GaN at raster floor, TiO₂
   ~0.3 fs RMS. Oblique: PB GaN valid; **prop TiO₂ oblique rows INVALID (θ0 mismatch 5.56 fs) — fix oblique_check.py**.
