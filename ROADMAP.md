@@ -99,7 +99,7 @@ cited and tested against: Ren 2022 (Nat. Commun., κ ∝ H·Δn_eff), Buisine 20
 - Total: about one overnight run.
 
 ### Paper
-- [ ] Before writing: repeat the targeted literature search (Optics Express, ACS Photonics,
+- [x] (DONE 2026-12-18: Heiden & Jang 2022 must be cited; nothing new takes the claim) Before writing: repeat the targeted literature search (Optics Express, ACS Photonics,
       Nanophotonics) — `memory/r1-literature-check.md`.
 - [ ] Before writing: read the bot-blocked Optica pages in a browser (submission checklist, suggested
       reviewers, page limit/overlength fee, AI-disclosure placement, 2016 simulation editorial) —
