@@ -179,8 +179,12 @@ coverage-limited split. One MISSED older paper must be cited and narrows one phr
   partial/direct; (3) boundary → diameter — partial (cite with Shrestha 2018 + Buisine Eq. 15).
   **Wording consequence:** never claim "first to compute atom group delay from a mode model". Safe claim: the
   lattice (Bloch) mode group index predicts the LIBRARY'S SPAN quantitatively across materials, heights,
-  periods and mechanisms, plus the period lever. **Open (author, browser): their supplement §S2 — is the
-  mode solve periodic (Bloch) or isolated pillar?** If periodic, drop "first lattice-aware".
+  periods and mechanisms, plus the period lever. **Supplement READ 2026-12-18** (Europe PMC API
+  `PMC11501271/supplementaryFiles`, j_nanoph-2021-0638_suppl.pdf, §S2 "Meta-element library"): "The model
+  considers each element as a truncated waveguide with a fundamental mode frequency-dependent effective
+  refractive index neff(ω)". The supplement never mentions a period, lattice, Bloch mode or inter-element
+  coupling → isolated-waveguide model. "Lattice-aware (Bloch-mode)" stays a valid stated difference; their
+  Fig. S2 = linear-in-ω phase (1 % RMS interpolation error), Fig. S3 = library boundary → coverable phase.
 - Yang AO 65(32) 11585 (2026-11-06): abstract read. GaN 600 nm/sapphire, ΔOPL figure of merit, aperture from
   required phase ≤ 2π (not a span bound). Cite (target journal).
 - Ye et al. JOSA B (accepted 2026-12-08, doi:10.1364/JOSAB.619255): abstract read; screening workflow (prop +
