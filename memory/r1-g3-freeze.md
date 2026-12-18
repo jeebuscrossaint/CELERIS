@@ -84,7 +84,7 @@ sha256 266ad930…, HEAD bd2918d, tree clean). Every number the paper quotes use
    D_S(2f)/D_S(f) 1.33–1.56 ≈ √2 (fixed delay span) — observation, no rule. Efficiency at D_S prop 0.52–0.67, PB 0.24–0.33.
 10. **Lens-level LPA check** (`night4_readout.txt` (ii)): whole 1D TiO₂ ridge lens in RCWA vs LPA, f 64.67 µm:
    full − LPA band-min Strehl TE −0.027 / −0.042 / −0.024 (D 12/18/24 µm), TM −0.012 / −0.082 / −0.010; rule
-   (|Δ| ≤ 0.10 where LPA ≥ 0.8) PASSES; full-wave never higher; M6 = M8 to 0.001. Reconciles L1: per-atom
+   (|Δ| ≤ 0.10 where LPA ≥ 0.8) PASSES; full-wave never higher at the band minimum (per wavelength, TM full-wave exceeds LPA at 11/13 points for D 12 by ≤ 0.012 and 2/13 for D 18 by up to +0.082 — fig4, 2026-12-18; quote the band-minimum form only); M6 = M8 to 0.001. Reconciles L1: per-atom
    in-supercell span errors (17–33 %) cost little focal Strehl at these apertures.
 11. **Per-atom accuracy, all 36** (`model/per_atom_all.txt`): 1701 atoms, RMS 0.40 fs, median |err| 0.12; prop 0.20,
    PB 0.45 (median 0.13); TiO₂ PB H1.2/H1.5 0.86/1.31, every other library 0.02–0.40. Prop high-fill span end
