@@ -128,6 +128,9 @@ EXPLORATORY (everything else; development set = the 36 libraries the model was b
   RMS, span +0.3–1.0 fs (top atoms) — PB apertures 36–42 µm at f 64.67 mean edge NA ~0.27–0.31.
 - **Disclose**: PR #64 fixed only the oblique normalization; no normal-incidence number changed (selftest identical).
 - "Bloch beats bulk" is a prop-at-new-P claim (bulk ties on GaN/Si₃N₄ prop dev series).
+- **Held-out PB: bulk n_g BEATS Bloch** (`research/r1/out/tables/table2_estimators.md`): RMS bulk 0.52 vs Bloch 0.78
+  fs (n 6; pass 3/6 both; a·H 0.68, 4/6). Bloch's held-out edge is entirely prop pillars (0.28 vs bulk 0.98 fs,
+  12/12 vs 6/12). Never write "Bloch beats bulk" without "for propagation-phase pillars".
 
 ## IN — as stated limitations
 - **L1 LPA (night 3, `out/lpa-M12-cut.json`, fig 4):** 1D TiO₂ ridge supercells, 12 atoms, 13 points, M 12.
