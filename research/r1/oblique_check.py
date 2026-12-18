@@ -12,6 +12,18 @@ normal-incidence value:
   PB GaN H 1.0 on Al2O3 (full-B13, M 6), fin at rotation 0: Jones matrix from the two tangential inputs,
       cross-circular component as celeris.verify_pb_phase forms it (RCP in), at phi = 0 and 90 deg.
 
+Solver convention (fixed 2026-12-18; the night-5 run had it wrong): off normal incidence, solve_rcwa_2d's
+(Ex0, Ey0) are not Cartesian amplitudes, and tx0/ty0 are divided by the incident tangential Ex. For the
+y input at phi = 0 the incident tangential Ey is 1/cos(theta), not 1 (checked in free space: |ty| = 1.0115
+at sin 0.15, 1.0482 at sin 0.30), so the y-input column is multiplied by cos(theta) here. At phi = 90 deg
+the y input has incident Ex ~ 1e-17 and the solver's ratio blows up (|t| ~ 1e17): the night-5 phi 90 rows
+were numerical garbage. The phi 90 plane is therefore computed as phi = 0 with the fin rotated by 90 deg
+(fill_x and fill_y swapped): rotating the whole problem (lattice P x P, isotropic media, incidence, RCP)
+by 90 deg about z changes the cross-circular field only by a constant phase, so the delay is the same.
+Atoms whose theta = 0 delay differs from the stored library value by more than UNWRAP_TOL_FS are
+2*pi-ambiguous (strongly non-linear phase, e.g. stored fit RMS 0.40 rad); they are listed, and the
+summary is given with and without them.
+
 Reported per library and case: dtau = tau(theta) - tau(0) per atom (raw RMS / max), the same after
 removing the across-atom mean (a uniform delay shift does not change a lens's achromatic behaviour,
 only the span does), and the span of the picked atoms. Oblique incidence can open substrate diffraction
@@ -43,24 +55,30 @@ LIBS = (("tio2", "sio2", "prop", OUT / "full-M10-B13" / "prop-tio2-on-sio2-H1.00
         ("gan", "al2o3", "pb", OUT / "full-B13" / "pb-gan-on-al2o3-H1.00.json"))
 SIN_THETA = (0.0, 0.15, 0.30)
 SHAPES = {"Rectangle": "Rectangle", "Ellipse": "Ellipse", "pb": "Rectangle"}
+UNWRAP_TOL_FS = 0.1  # theta 0 vs stored delay; larger = 2*pi-ambiguous unwrap, reported separately
 
 
 def cases(kind):
-    """(label, phi_rad) channels; for prop each has a polarisation, for PB a plane."""
+    """(label, swap) channels, all at phi = 0. For prop each label is a polarisation; for PB a plane:
+    "phi90" is the phi = 90 deg plane, computed as phi = 0 with the fin rotated 90 deg (swap = True)."""
     if kind == "prop":
-        return [("TE", 0.0), ("TM", 0.0)]
-    return [("phi0", 0.0), ("phi90", math.pi / 2)]
+        return [("TE", False), ("TM", False)]
+    return [("phi0", False), ("phi90", True)]
 
 
-def field(cel, inc, stack, sub, lam, th, phi, kind, label, M):
-    """Complex zero-order transmission of the channel."""
+def field(cel, inc, stack, sub, lam, th, kind, label, M):
+    """Complex zero-order transmission of the channel (plane of incidence phi = 0).
+
+    The y input is rescaled by cos(theta) so that both Jones columns are per unit incident tangential
+    field (see the module docstring)."""
+    cy = math.cos(th)
     if kind == "prop":
         if label == "TE":
-            return cel.solve_rcwa_2d(inc, stack, sub, lam, th, phi, 0j, 1 + 0j, M, M).ty0
-        return cel.solve_rcwa_2d(inc, stack, sub, lam, th, phi, 1 + 0j, 0j, M, M).tx0
-    rx = cel.solve_rcwa_2d(inc, stack, sub, lam, th, phi, 1 + 0j, 0j, M, M)
-    ry = cel.solve_rcwa_2d(inc, stack, sub, lam, th, phi, 0j, 1 + 0j, M, M)
-    jxx, jyx, jxy, jyy = rx.tx0, rx.ty0, ry.tx0, ry.ty0
+            return cel.solve_rcwa_2d(inc, stack, sub, lam, th, 0.0, 0j, 1 + 0j, M, M).ty0 * cy
+        return cel.solve_rcwa_2d(inc, stack, sub, lam, th, 0.0, 1 + 0j, 0j, M, M).tx0
+    rx = cel.solve_rcwa_2d(inc, stack, sub, lam, th, 0.0, 1 + 0j, 0j, M, M)
+    ry = cel.solve_rcwa_2d(inc, stack, sub, lam, th, 0.0, 0j, 1 + 0j, M, M)
+    jxx, jyx, jxy, jyy = rx.tx0, rx.ty0, ry.tx0 * cy, ry.ty0 * cy
     s = 1 / math.sqrt(2)
     ex, ey = (jxx - 1j * jxy) * s, (jyx - 1j * jyy) * s
     return (ex - 1j * ey) * s  # cross-circular, as celeris circular_components
@@ -71,12 +89,14 @@ def job(a):
     mat, sub, kind, P, H, M, lams, at = a
     pillar, substrate, air = cel.materials.by_name(mat), cel.materials.by_name(sub), cel.materials.air()
     shape = getattr(cel.MetaShape, SHAPES[at["shape"]])
-    stack = cel.Rcwa2DStack(P, P, [cel.RectCell2D(pillar, air, at["fill_x"], at["fill_y"], H, shape, 0.5)])
-    chans = [(lab, phi, math.asin(s)) for lab, phi in cases(kind) for s in SIN_THETA]
+    fx, fy = at["fill_x"], at["fill_y"]
+    stacks = {sw: cel.Rcwa2DStack(P, P, [cel.RectCell2D(pillar, air, fy if sw else fx, fx if sw else fy, H,
+                                                        shape, 0.5)]) for sw in (False, True)}
+    chans = [(lab, sw, math.asin(s)) for lab, sw in cases(kind) for s in SIN_THETA]
     amp = {}
 
     def phase_at(lam):
-        t = np.array([field(cel, air, stack, substrate, lam, th, phi, kind, lab, M) for lab, phi, th in chans])
+        t = np.array([field(cel, air, stacks[sw], substrate, lam, th, kind, lab, M) for lab, sw, th in chans])
         amp[lam] = np.abs(t)
         return np.angle(t)
 
@@ -96,18 +116,34 @@ def job(a):
                 n_extra_lams=extra, seconds=time.time() - t0)
 
 
-def summarise(rows, kind):
+def _stats(T):
     out = {}
+    for k, s in enumerate(SIN_THETA):
+        d = T[:, k] - T[:, 0]
+        dc = d - d.mean()
+        out[str(s)] = dict(dtau_rms_fs=float(np.sqrt(np.mean(d ** 2))), dtau_max_abs_fs=float(np.max(np.abs(d))),
+                           dtau_mean_fs=float(d.mean()),
+                           dtau_rms_common_removed_fs=float(np.sqrt(np.mean(dc ** 2))),
+                           span_fs=float(T[:, k].max() - T[:, k].min()))
+    return out
+
+
+def summarise(rows, kind):
+    """Per channel: theta-0 check against the stored library, then delay changes for all atoms and for the
+    atoms whose theta-0 delay reproduces the stored one (consistent unwrap)."""
+    out = {}
+    stored = np.array([r["gd_stored_fs"] for r in rows])
     for lab, _ in cases(kind):
         T = np.array([r["tau_fs"][lab] for r in rows])  # [atom, sin_theta]
-        cs = dict(theta0_vs_stored_max_abs_fs=float(np.max(np.abs(T[:, 0] - [r["gd_stored_fs"] for r in rows]))))
-        for k, s in enumerate(SIN_THETA):
-            d = T[:, k] - T[:, 0]
-            dc = d - d.mean()
-            cs[str(s)] = dict(dtau_rms_fs=float(np.sqrt(np.mean(d ** 2))), dtau_max_abs_fs=float(np.max(np.abs(d))),
-                              dtau_mean_fs=float(d.mean()),
-                              dtau_rms_common_removed_fs=float(np.sqrt(np.mean(dc ** 2))),
-                              span_fs=float(T[:, k].max() - T[:, k].min()))
+        mis = np.abs(T[:, 0] - stored)
+        ok = mis <= UNWRAP_TOL_FS
+        cs = dict(theta0_vs_stored_max_abs_fs=float(mis.max()),
+                  theta0_vs_stored_max_abs_consistent_fs=float(mis[ok].max()) if ok.any() else None,
+                  n_atoms=len(rows), n_consistent=int(ok.sum()),
+                  ambiguous=[dict(shape=r["shape"], fill_x=r["fill_x"], fill_y=r["fill_y"],
+                                  gd_stored_fs=r["gd_stored_fs"], tau0_fs=float(t0))
+                             for r, t0, o in zip(rows, T[:, 0], ok) if not o],
+                  all=_stats(T), consistent=_stats(T[ok]) if ok.sum() >= 2 else None)
         out[lab] = cs
     return out
 
@@ -140,9 +176,9 @@ def main() -> int:
             stack = cel.Rcwa2DStack(P, P, [cel.RectCell2D(pillar, air, at["fill_x"], at["fill_y"], H,
                                                           getattr(cel.MetaShape, SHAPES[at["shape"]]), 0.5)])
             t0 = time.time()
-            for lab, phi in cases(kind):
+            for lab, _ in cases(kind):
                 for s in SIN_THETA:
-                    field(cel, air, stack, substrate, lams[0], math.asin(s), phi, kind, lab, M)
+                    field(cel, air, stack, substrate, lams[0], math.asin(s), kind, lab, M)
             dt = time.time() - t0
             per_atom = dt * n * 1.2
             print(f"{path.stem}: M {M}: one wavelength, all channels {dt:.1f} s (MKL threads as set) -> "
@@ -159,12 +195,18 @@ def main() -> int:
         res["libraries"].append(lib)
         print(f"{path.stem}  M {Mu}  {len(rows)} atoms  [{lib['seconds']:.0f} s]")
         for lab, cs in lib["summary"].items():
-            print(f"   {lab}: theta0 vs stored max |d| {cs['theta0_vs_stored_max_abs_fs']:.3g} fs")
-            for s in SIN_THETA:
-                v = cs[str(s)]
-                print(f"      sin {s:.2f}: dtau RMS {v['dtau_rms_fs']:.3f} (common removed "
-                      f"{v['dtau_rms_common_removed_fs']:.3f}), max {v['dtau_max_abs_fs']:.3f}, mean "
-                      f"{v['dtau_mean_fs']:+.3f} fs, span {v['span_fs']:.3f} fs", flush=True)
+            print(f"   {lab}: theta0 vs stored max |d| {cs['theta0_vs_stored_max_abs_fs']:.3g} fs; "
+                  f"{cs['n_consistent']}/{cs['n_atoms']} atoms within {UNWRAP_TOL_FS} fs"
+                  + (f" (ambiguous: {[(a['shape'], round(a['fill_x'], 3)) for a in cs['ambiguous']]})"
+                     if cs["ambiguous"] else ""))
+            for part in ("all", "consistent"):
+                if cs[part] is None:
+                    continue
+                for s in SIN_THETA:
+                    v = cs[part][str(s)]
+                    print(f"      [{part:10s}] sin {s:.2f}: dtau RMS {v['dtau_rms_fs']:.3f} (common removed "
+                          f"{v['dtau_rms_common_removed_fs']:.3f}), max {v['dtau_max_abs_fs']:.3f}, mean "
+                          f"{v['dtau_mean_fs']:+.3f} fs, span {v['span_fs']:.3f} fs", flush=True)
     if args.json and not args.estimate:
         Path(args.json).write_text(json.dumps(res, indent=1))
         print("wrote", args.json)
