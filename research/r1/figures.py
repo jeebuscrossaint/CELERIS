@@ -216,7 +216,7 @@ def _span_panel(devcol, heldcol, name, title, short):
            "(filled = propagation phase, open = PB, dark edge = substrate swap; colour/marker = material).",
            f"- Stars: every registered span prediction with a built library, n {sa['n']} (rounds "
            f"{', '.join(rounds)}): black = propagation-phase pillars (n {len(ids['prop'])}), grey = #57 cross "
-           f"and holes (n {len(ids['shape'])}), open = PB (n {len(ids['pb'])}: {', '.join(ids['pb'])}).",
+           f"{'and holes ' if len(ids['shape']) > 1 else '(holes have no estimate) '}(n {len(ids['shape'])}), open = PB (n {len(ids['pb'])}: {', '.join(ids['pb'])}).",
            f"- Held out (y - RCWA): all n {sa['n']} RMS {sa['rms']:.2f} fs, bias {sa['bias']:+.2f} fs, "
            f"{sa['under']}/{sa['n']} under-predicted, {sa['npass']}/{sa['n']} inside their registered window; "
            f"prop pillars n {sp['n']} RMS {sp['rms']:.2f} fs ({sp['npass']}/{sp['n']}); non-PB n {sn['n']} RMS "

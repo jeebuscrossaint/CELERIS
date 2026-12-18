@@ -181,7 +181,8 @@ def table1():
         if "pass7" in r and r["pass7"] != r["pass"]:
             v += f" (7-pt: {'PASS' if r['pass7'] else 'FAIL'})"
         span.append(dict(id=r["id"], round=r["round"], lib=r, pred=f"{r['pred']:.2f}", meas=f"{r['rcwa']:.2f}",
-                         ratio=f"{r['ratio']:.3f}", win=r["win"], verdict=v))
+                         ratio=f"{r['ratio']:.4f}" if round(r["ratio"], 3) in (0.85, 0.9, 1.05, 1.1) else f"{r['ratio']:.3f}",
+                         win=r["win"], verdict=v))
     pend = [r["id"] for r in round4_rows(built_only=False) if not r["built"]]
 
     # #63 T2: PB aperture at f, registered D_pred (model span + tau_tol, floored) vs achromat D_S
@@ -246,7 +247,8 @@ def table1():
                        r"([\w ]+)\)\s+P4 mechanism: (\d+)/(\d+) agree", s5)
         h = m5.groups()
         rules.append(dict(id="#65 P2", round="#65", lib="span of atoms with fit RMS <= 0.45 rad", pred="",
-                          meas=f"{h[0]}/{h[1]} pass", ratio="", win="[0.90, 1.10]", verdict="—"))
+                          meas=f"{h[0]}/{h[1]} pass", ratio="", win="[0.90, 1.10] per library",
+                          verdict=f"{h[0]}/{h[1]} (no aggregate rule registered)"))
         rules.append(dict(id="#65 P3", round="#65", lib="direction: model/RCWA < 1 in >= 5 of 6", pred="",
                           meas=f"{h[2]}/{h[3]} below 1 (p {h[4]})", ratio="", win=">= 5/6",
                           verdict="PASS" if h[5] == "SUPPORTED" else ("FAIL" if h[3] == "6" else "pending")))
