@@ -1,0 +1,23 @@
+NIGHT 7 READOUT (2026-12-17/18; exploratory, not pre-registered). Source: out/oblique.json (oblique_check.py at
+commit 0bc8467; same numbers as 4a5fab1, whose y-scale calibration equals cos(theta) to 1e-16 on this engine).
+Hand-written summary (Claude); every number below is printed by the script or by the one-off split noted.
+
+OBLIQUE INCIDENCE, RERUN after the solver-convention fix (supersedes the night-5 oblique rows; night-5 file kept
+as out/oblique-night5-superseded.json). Cause of the night-5 problems:
+  - PB phi 90 rows: the engine (before PR #64) divided t by the incident Ex, which is ~1e-17 for the y input at
+    phi 90 -> |t| ~ 1e17. Those rows (the "0.7 fs RMS" in DEVIATIONS 2026-12-17) were numerical garbage.
+  - Prop TiO2 "theta 0 mismatch 5.56 fs": ONE atom (Rectangle fill 0.745, stored fit RMS 0.40 rad) whose
+    unwrap slips by 2 pi; the other 14 reproduce the stored delays to <= 0.1 fs. Not a mapping bug.
+PB GaN H1.0 on Al2O3 (M6, 15 atoms, all reproduce theta 0 to 5e-12 fs):
+  phi 0 : dtau RMS 0.070 / 0.072 fs at sin 0.15 / 0.30 (max 0.19); span 4.81 -> 5.03 / 4.84 fs
+  phi 90: dtau RMS 0.082 / 0.084 fs (max 0.25);                     span 4.81 -> 4.97 / 4.67 fs
+  -> PB GaN delays are insensitive to incidence up to sin 0.3 (~0.08 fs RMS, span within +-0.22 fs).
+Prop TiO2 H1.0 on SiO2 (M10, 14 consistent atoms; span at theta 0 = 6.57 fs):
+  TE: dtau RMS 0.27 / 0.35 fs (max 1.22), span 7.27 / 7.17 fs
+  TM: dtau RMS 0.33 / 0.61 fs (max 1.23), span 6.84 / 7.56 fs
+  Per atom: the six fills <= 0.364 (fit RMS <= 0.25 rad) change by <= 0.14 fs at sin 0.30 in both
+  polarisations; the large changes (0.3-1.2 fs) are in fills >= 0.47, mostly atoms with fit RMS > 0.25 rad,
+  plus Rectangle 0.582 (fit RMS <= 0.25 yet +1.22 fs) -> the split by fit RMS is NOT clean (one-off split:
+  fit <= 0.25: RMS 0.47 fs at sin 0.30 in both polarisations, n 7; fit > 0.25: TE 0.14, TM 0.72, n 7).
+  -> For TiO2 prop the span-setting top atoms are angle-sensitive (up to ~1.2 fs, span +0.3 to +1.0 fs at
+  sin 0.30); a lens of NA ~0.2-0.3 sees this at its edge. Limitation, not a model test.
