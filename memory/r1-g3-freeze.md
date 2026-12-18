@@ -110,6 +110,25 @@ EXPLORATORY (everything else; development set = the 36 libraries the model was b
   TiO₂ PB 0.41, TiO₂ prop 0.55 fs. **Bulk n_g ties or beats Bloch on GaN prop (0.22) and Si₃N₄ prop (0.19)**; Bloch's
   dev-set advantage comes from PB (bulk 0.95–1.03) and TiO₂ prop (bulk 1.08). Never claim "Bloch beats bulk everywhere".
 
+## Claim narrowing after mock review #4 (2026-12-18) — READ BEFORE WRITING (source: r1-referee-review-4.md)
+- **Headline held-out number = all 20 registered spans** (`model/heldout_split.txt`): RMS 0.49 fs [0.28, 0.66], 16/20
+  pass, bias −0.30 fs (14/20 under, p 0.12) — split by mechanism: **prop pillars 0.28 fs, 12/12**; **PB 0.78 fs
+  [0.44, 1.06], 3/6, bias −0.62**. The old "0.39 fs (n 13)" is a subset (#57 + #62); quote it only as such.
+  → Claim: zero-parameter span prediction validated for propagation-phase atoms; PB spans are under-predicted out of
+  sample when one non-linear-phase atom sets the span top (dev PB 0.28 fs did not carry over).
+- **Period lever = propagation phase only** (#63 T1 prop 3/3; PB at a new period 0/2). Round 4 (#prereg-v4, PB off
+  the dev periods) tests it for PB — quote its verdict whatever it is.
+- **PB aperture tests do not discriminate** (`model/t2t4_baselines.txt`): T2 4/4 is matched by a constant D = 32 µm;
+  T4 uses the RCWA span (never tests the model) = √f transfer only. Say: D ∝ √(span + τ_tol) is the known
+  delay–aperture relation (Presutti–Monticone, Shrestha; Buisine Eq. 15); only the additive measured tolerance is ours.
+  Do NOT write "the model predicts the PB aperture" as a validated result.
+- **No a-priori resonance handle**: T3 failed; s missed both T1-fail atoms; 4/5 registered fails uncaught. Drop the
+  AUC 0.848 "predictive flag" framing (PPV 0.09). State as a limitation at abstract level.
+- **Angle sensitivity** (`model/night7_readout.txt`): PB GaN ~0.08 fs RMS to sin 0.30 (robust); TiO₂ prop 0.27–0.61 fs
+  RMS, span +0.3–1.0 fs (top atoms) — PB apertures 36–42 µm at f 64.67 mean edge NA ~0.27–0.31.
+- **Disclose**: PR #64 fixed only the oblique normalization; no normal-incidence number changed (selftest identical).
+- "Bloch beats bulk" is a prop-at-new-P claim (bulk ties on GaN/Si₃N₄ prop dev series).
+
 ## IN — as stated limitations
 - **L1 LPA (night 3, `out/lpa-M12-cut.json`, fig 4):** 1D TiO₂ ridge supercells, 12 atoms, 13 points, M 12.
   TE: per-atom delay error RMS 0.30–0.47 fs; the in-supercell span is 0.30–0.57 fs SHORTER than the
