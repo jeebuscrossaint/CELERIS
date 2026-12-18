@@ -1,0 +1,21 @@
+NIGHT 8 READOUT (2026-12-18; oblique part exploratory, not pre-registered). Source: out/oblique-extra.json and
+out/logs-night8/oblique-extra.log (oblique_check.py --libs extra, commit 5159b23 tree, engine 266ad930 = pre-PR-#64
+pip module; the script's y-scale calibration handles both engines, see night7_readout.txt). Hand-written summary
+(Claude); every number is printed by the script. Round 4 (#65) is scored separately: model/test_round4.txt.
+
+OBLIQUE INCIDENCE on the other H 1.0 libraries (15-atom subsample each; every atom reproduces its stored theta-0
+delay to <= 5e-12 fs, so no ambiguous-unwrap atom; values at sin theta 0.15 / 0.30):
+  PB TiO2 on SiO2 (M6; span 5.74 fs at theta 0)
+    phi 0 : dtau RMS 0.43 / 0.46 fs (max 1.42 / 0.87), span 5.94 / 6.73 fs
+    phi 90: dtau RMS 0.18 / 0.46 fs (max 0.44 / 0.99), span 5.68 / 6.12 fs
+  PB Si3N4 on SiO2 (M6; span 2.91 fs)
+    phi 0 : dtau RMS 0.14 / 0.13 fs (max 0.40 / 0.35), span 3.03 / 3.10 fs
+    phi 90: dtau RMS 0.14 / 0.18 fs (max 0.34 / 0.46), span 2.93 / 3.16 fs
+  prop Si3N4 on SiO2 (M6; span 3.73 fs)
+    TE: dtau RMS 0.03 / 0.12 fs (max 0.05 / 0.32), span 3.73 / 3.83 fs
+    TM: dtau RMS 0.06 / 0.10 fs (max 0.14 / 0.18), span 3.75 / 3.76 fs
+With night 7 (PB GaN ~0.08 fs; prop TiO2 0.27-0.61 fs, span +0.3 to +1.0 fs):
+  -> Angle sensitivity follows the MATERIAL, not the mechanism: TiO2 (both prop and PB) shifts by ~0.4-0.6 fs RMS
+     and its span grows by up to ~1.0 fs at sin 0.30; GaN and Si3N4 (both mechanisms) stay <= 0.18 fs RMS with span
+     changes <= 0.25 fs. TiO2 is also the material whose libraries carry the resonant (fit RMS > 0.45 rad) atoms
+     (model/heldout_r4.txt, period_bias.txt). Limitation for lenses of edge NA ~0.15-0.3, not a model test.

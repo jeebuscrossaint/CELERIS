@@ -133,7 +133,7 @@ EXPLORATORY (everything else; development set = the 36 libraries the model was b
   Do NOT write "the model predicts the PB aperture" as a validated result.
 - **No a-priori resonance handle**: T3 failed; s missed both T1-fail atoms; 4/5 registered fails uncaught. Drop the
   AUC 0.848 "predictive flag" framing (PPV 0.09). State as a limitation at abstract level.
-- **Angle sensitivity** (`model/night7_readout.txt`): PB GaN ~0.08 fs RMS to sin 0.30 (robust); TiO₂ prop 0.27–0.61 fs
+- **Angle sensitivity follows the material** (night 8, `model/night8_readout.txt`): TiO₂ PB 0.43–0.46 fs RMS, span up to +1.0 fs; Si₃N₄ PB/prop ≤ 0.18 fs. Older line: (`model/night7_readout.txt`): PB GaN ~0.08 fs RMS to sin 0.30 (robust); TiO₂ prop 0.27–0.61 fs
   RMS, span +0.3–1.0 fs (top atoms) — PB apertures 36–42 µm at f 64.67 mean edge NA ~0.27–0.31.
 - **Disclose**: PR #64 fixed only the oblique normalization; no normal-incidence number changed (selftest identical).
 - "Bloch beats bulk" is a prop-at-new-P claim (bulk ties on GaN/Si₃N₄ prop dev series).
