@@ -1,0 +1,28 @@
+EXPLORATORY (post-hoc, after round 4 was scored, issue #65), not pre-registered.
+Run 2026-12-18. Script research/r1/model/heldout_r4.py (imports heldout_split.held_out/summary, test_round4.registered).
+Bootstrap: 10000 resamples, seed 20261218.
+
+(1) Held-out subsets, registered span predictions #57 + #62 + #63 T1 + #65 (RCWA 13 band points)
+  all held-out                       n 26  RMS 0.44 fs [0.27, 0.59]   MAPE   6.9 %  bias -0.20 fs  under 15/26 (sign p 0.56)  pass 21/26
+  non-PB                             n 14  RMS 0.29 fs [0.19, 0.36]   MAPE   5.2 %  bias -0.16 fs  under  9/14 (sign p 0.42)  pass 13/14
+  PB (#62 + #63 + #65)               n 12  RMS 0.57 fs [0.24, 0.80]   MAPE   8.9 %  bias -0.24 fs  under  6/12 (sign p 1)  pass 8/12
+  PB #62 + #63 (as heldout_split)    n  6  RMS 0.78 fs [0.43, 1.05]   MAPE  11.8 %  bias -0.62 fs  under  5/6  (sign p 0.22)  pass 3/6
+  PB #65                             n  6  RMS 0.22 fs [0.16, 0.25]   MAPE   6.1 %  bias +0.13 fs  under  1/6  (sign p 0.22)  pass 5/6
+
+(2) Held-out PB libraries: span-top atom and largest phase-fit RMS (amp >= 0.30)
+id     round library                             pred  RCWA  ratio pass fit_top fit_max cut span pred/cut
+R2-6   #62   pb-tio2-on-sio2-H0.70-P300-w60      3.84  4.85  0.792 FAIL    0.74    0.74     4.11    0.934
+R2-7   #62   pb-si3n4-on-sio2-H1.30-P300-w60     3.97  4.21  0.944 PASS    0.21    0.30     4.21    0.944
+R3-3   #63   pb-gan-on-sio2-H0.80-P300-w60       4.21  5.14  0.818 FAIL    0.61    0.61     4.71    0.893
+R3-4   #63   pb-tio2-on-sio2-H1.00-P250-w60      5.21  6.47  0.805 FAIL    0.89    0.89     5.24    0.994
+R3-5   #63   pb-tio2-on-sio2-H0.90-P300-w60      5.23  5.15  1.016 PASS    0.14    0.40     5.15    1.016
+R3-6   #63   pb-tio2-on-sio2-H1.10-P300-w60      6.39  6.75  0.946 PASS    0.63    0.90     6.17    1.035
+R4-1   #65   pb-tio2-on-sio2-H0.80-P250-w60      3.94  3.69  1.069 PASS    0.17    0.27     3.69    1.069
+R4-2   #65   pb-tio2-on-sio2-H1.20-P250-w60      6.25  6.21  1.006 PASS    0.24    0.39     6.21    1.006
+R4-3   #65   pb-tio2-on-sio2-H1.00-P200-w60      3.23  3.05  1.059 PASS    0.21    0.21     3.05    1.059
+R4-4   #65   pb-si3n4-on-sio2-H1.30-P250-w60     3.28  3.01  1.089 PASS    0.11    0.11     3.01    1.089
+R4-5   #65   pb-gan-on-al2o3-H1.00-P200-w60      2.90  2.64  1.100 FAIL    0.16    0.16     2.64    1.100
+R4-6   #65   pb-gan-on-sio2-H1.00-P250-w60       4.72  4.92  0.960 PASS    0.44    0.44     4.92    0.960
+
+  PB, some atom fit RMS > 0.45 rad   n  4  RMS 0.95 fs [0.59, 1.19]   MAPE  16.0 %  bias -0.89 fs  under  4/4  (sign p 0.12)  pass 1/4
+  PB, all atoms fit RMS <= 0.45 rad  n  8  RMS 0.21 fs [0.15, 0.24]   MAPE   5.4 %  bias +0.08 fs  under  2/8  (sign p 0.29)  pass 7/8
