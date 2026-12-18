@@ -163,6 +163,18 @@ CONFIGS = {
                    ("tio2", "sio2", 0.9, "pb", 0.30, 0.06),       # R3-5
                    ("tio2", "sio2", 1.1, "pb", 0.30, 0.06)],      # R3-6
     ),
+    # Round-4 pre-registered test (model/predict4.py, tag r1-prereg-v4): PB spans off the development
+    # periods (mock review #4, M1/M2). Run with --n-band 13.
+    "round4": dict(
+        band=(0.470, 0.670), n_band=7, M=6, n_fill=12, min_feature_um=0.06,
+        min_gap_um=0.06, period_margin=0.95,
+        libraries=[("tio2", "sio2", 0.8, "pb", 0.25, 0.06),       # R4-1
+                   ("tio2", "sio2", 1.2, "pb", 0.25, 0.06),       # R4-2
+                   ("tio2", "sio2", 1.0, "pb", 0.20, 0.06),       # R4-3
+                   ("si3n4", "sio2", 1.3, "pb", 0.25, 0.06),      # R4-4
+                   ("gan", "al2o3", 1.0, "pb", 0.20, 0.06),       # R4-5
+                   ("gan", "sio2", 1.0, "pb", 0.25, 0.06)],       # R4-6
+    ),
     "round3m10": dict(
         band=(0.470, 0.670), n_band=7, M=10, n_fill=12, min_feature_um=0.06,
         min_gap_um=0.06, period_margin=0.95,

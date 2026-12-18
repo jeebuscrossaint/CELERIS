@@ -1,0 +1,8 @@
+ROUND 4 (pre-registered 2026-12-18): PB spans off the development periods. P1/P2 pass: model/RCWA in [0.90, 1.10]
+id    material/sub    H    P   w   M n_free   span    RCWA range
+R4-1  tio2/sio2    0.80  250  60   6     92   3.94   3.58-4.38  
+R4-2  tio2/sio2    1.20  250  60   6    102   6.25   5.68-6.95  
+R4-3  tio2/sio2    1.00  200  60   6     84   3.23   2.94-3.59  
+R4-4  si3n4/sio2   1.30  250  60   6     88   3.28   2.98-3.65  
+R4-5  gan/al2o3    1.00  200  60   6     80   2.90   2.63-3.22  
+R4-6  gan/sio2     1.00  250  60   6    100   4.72   4.29-5.24  

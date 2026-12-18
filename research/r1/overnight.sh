@@ -12,6 +12,8 @@
 #                                     # PB rotation + oblique-incidence checks (~5-6 h)
 #   research/r1/overnight.sh night6   # after night 5: oracle coverage on all 32 prop libraries (~2 h);
 #                                     # audit reruns of r19_external.py and mconv.py (diff vs committed .txt)
+#   research/r1/overnight.sh night8   # mock review #4: round 4 (#prereg-v4: PB spans off the dev periods,
+#                                     # ~1 h) + oblique incidence on PB TiO2, PB Si3N4, prop Si3N4 (~2 h)
 #
 # Each step runs even if an earlier one fails; research/r1/out/STATUS-<batch> records
 # start/end/exit of every step. Results resume on rerun (existing JSON is skipped).
@@ -21,7 +23,7 @@ cd /home/amarnath/Projects/CELERIS || exit 1
 export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib  # pip MKL (until R1.8 adds an RPATH)
 P=$HOME/.venvs/celeris/bin/python
 B=${1:-}
-case "$B" in night1|night2a|night2b|night3|night4|night5|night6) ;; *) echo "usage: $0 night1|night2a|night2b|night3|night4|night5|night6" >&2; exit 2 ;; esac
+case "$B" in night1|night2a|night2b|night3|night4|night5|night6|night8) ;; *) echo "usage: $0 night1|night2a|night2b|night3|night4|night5|night6|night8" >&2; exit 2 ;; esac
 ST=research/r1/out/STATUS-$B
 LOG=research/r1/out/logs-$B
 mkdir -p "$LOG"
@@ -82,6 +84,13 @@ if [ "$B" = night3 ]; then
   step cov-full-B13      research/r1/coverage.py run --config full --n-band 13
   # LPA check with the 0.45 rad linear-phase cut reported
   step lpa-M12-cut       research/r1/lpa_check.py --M 12 --json research/r1/out/lpa-M12-cut.json  # ~1 min
+fi
+if [ "$B" = night8 ]; then
+  # Round 4 (pre-registered: model/predict4.txt, tag r1-prereg-v4). Never edit predict4.*.
+  step round4            research/r1/sweep.py run --config round4 --n-band 13      # ~1 h
+  step score-round4      research/r1/model/test_round4.py
+  # Exploratory (mock review #4 M5): oblique incidence on the other H 1.0 libraries.
+  MKL_NUM_THREADS=1 step oblique-extra research/r1/oblique_check.py --libs extra --procs 15 --json research/r1/out/oblique-extra.json  # ~2 h
 fi
 if [ "$B" = night6 ]; then
   step prop-limit-all    research/r1/prop_limit.py --all-prop --json research/r1/out/prop-limit-all.json   # ~2 h
