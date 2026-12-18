@@ -1140,6 +1140,52 @@ int run_selftest(bool quick) {
         chk(finite && std::abs(am.sum_de - 1.0) < 1e-9, "[22] index-matched slab is finite");
     }});
 
+    // ---- Validation 23: 2D RCWA at oblique incidence (any plane, s and p) --
+    // (a) A uniform slab (the "pillar" and the background are the same glass)
+    //     on a BK7 substrate at theta = 30 deg must reproduce TMM's R and T for
+    //     both polarisations in the phi = 0 and phi = 90 deg planes: (Ex0, Ey0) =
+    //     (1,0) is p at phi = 0 and s at phi = 90 deg, (0,1) the reverse.
+    // (b) Free space at theta = 30 deg, phi = 45 deg: the tangential field must
+    //     pass unchanged, so the Jones matrix is diagonal with unit modulus and
+    //     T = 1 for both inputs. Regression for the incident-field normalization
+    //     (the s-like input had T = 1/cos^2(theta), and (0,1) at phi = 90 deg
+    //     returned |t| ~ 1e17).
+    cases.push_back(Case{false, [&]() {
+        using namespace materials;
+        const auto glass = Material::constant(cdouble{1.5, 0.0}, "n1.5");
+        const double th = pi / 6.0, d = 0.4, P = 0.3;
+        Rcwa2DStack slab{P, P, {RectCell2D{glass, glass, 0.5, 0.5, d}}};
+        Rcwa2DStack vac{P, P, {RectCell2D{air(), air(), 0.5, 0.5, d}}};
+        sp("[23] 2D RCWA at oblique incidence (theta = 30 deg):");
+        double worst_rt = 0.0;
+        for (double phi : {0.0, pi / 2.0})
+            for (int in = 0; in < 2; ++in) {
+                const bool x_in = in == 0;
+                const Pol pol = (x_in == (phi == 0.0)) ? Pol::TM : Pol::TE;
+                auto r = solve_rcwa_2d(air(), slab, bk7(), lambda, th, phi,
+                                       x_in ? 1.0 : 0.0, x_in ? 0.0 : 1.0, 2, 2);
+                auto t = solve_stack(air(), {{glass, d}}, bk7(), lambda, th, pol);
+                const double e = std::max(std::abs(r.R - t.R), std::abs(r.T - t.T));
+                worst_rt = std::max(worst_rt, e);
+                sp("    slab phi {:>3.0f} in {} ({}): RCWA R {:.6f} T {:.6f} | TMM R {:.6f} T {:.6f}",
+                   phi * 180.0 / pi, x_in ? "x" : "y", pol == Pol::TE ? "s" : "p", r.R, r.T,
+                   t.R, t.T);
+            }
+        double worst_fs = 0.0;
+        for (int in = 0; in < 2; ++in) {
+            const bool x_in = in == 0;
+            auto r = solve_rcwa_2d(air(), vac, air(), lambda, th, pi / 4.0,
+                                   x_in ? 1.0 : 0.0, x_in ? 0.0 : 1.0, 2, 2);
+            const cdouble co = x_in ? r.tx0 : r.ty0, cross = x_in ? r.ty0 : r.tx0;
+            worst_fs = std::max({worst_fs, std::abs(std::abs(co) - 1.0), std::abs(cross),
+                                 std::abs(r.T - 1.0), std::abs(r.R)});
+        }
+        sp("    slab vs TMM max |dR|,|dT| = {:.1e}; free space phi 45: max dev = {:.1e}",
+           worst_rt, worst_fs);
+        chk(worst_rt < 1e-9, "[23] oblique uniform slab == TMM (s & p, phi 0 & 90)");
+        chk(worst_fs < 1e-9, "[23] oblique free space: unit diagonal Jones, T = 1");
+    }});
+
 #ifdef CELERIS_USE_CUDA
     // ---- Benchmark 10: GPU vs CPU eigensolve ------------------------------
     // The per-layer RCWA eigenproblem is a general complex matrix of size 2N.

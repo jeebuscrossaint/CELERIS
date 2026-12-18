@@ -404,15 +404,34 @@ Rcwa2DResult solve_rcwa_2d(const Material& incident,
         S11 = nS11; S12 = nS12; S21 = nS21; S22 = nS22;
     }
 
+    // E-field = kp·phi·(ai−bi)/(ω q), reordered: Ex = E[N+i], Ey = −E[i].
+    auto efield = [&](const VectorXcd& ai, const VectorXcd& bi, const Region& reg) {
+        const MatrixXcd A =
+            reg.kp * reg.phi * (omega * reg.q).cwiseInverse().asDiagonal();
+        return VectorXcd(A * (ai - bi));
+    };
+
     // --- Excite order 0; solve exterior amplitudes -------------------------
-    // grcwa normal-incidence mapping: a0[i0] = −s, a0[N+i0] = p. The H-mode
-    // amplitudes here are proportional to the incident E-field; we normalize the
-    // reported t by the incident order-0 Ex below, so the absolute mapping
-    // constant cancels.
+    // The mode amplitudes a0[i0], a0[N+i0] are not Cartesian E components off
+    // normal incidence (grcwa's normal-incidence mapping a0[i0] = −Ey, a0[N+i0]
+    // = Ex gives, e.g., tangential |Ey| = 1/cos θ for a0[i0] = −1 at φ = 0, and
+    // an incident Ex of ~1e-17 for that input at φ = 90°). Map the requested
+    // tangential incident field (Ex0, Ey0) to mode amplitudes exactly: probe the
+    // incident region with the two unit amplitudes, which gives the 2×2 map from
+    // (a0[i0], a0[N+i0]) to the order-0 tangential (Ex, Ey), and invert it.
     const int i0 = order_index(0, 0, Mx, My);
+    cdouble m[2][2];  // m[row = Ex, Ey][col = a0[i0], a0[N+i0]]
+    for (int c = 0; c < 2; ++c) {
+        VectorXcd probe = VectorXcd::Zero(N2);
+        probe(c == 0 ? i0 : N + i0) = 1.0;
+        const VectorXcd e = efield(probe, VectorXcd::Zero(N2), R.front());
+        m[0][c] = e(N + i0);
+        m[1][c] = -e(i0);
+    }
+    const cdouble det = m[0][0] * m[1][1] - m[0][1] * m[1][0];
     VectorXcd a0 = VectorXcd::Zero(N2);
-    a0(i0) = -Ey0;
-    a0(N + i0) = Ex0;
+    a0(i0) = (m[1][1] * Ex0 - m[0][1] * Ey0) / det;
+    a0(N + i0) = (-m[1][0] * Ex0 + m[0][0] * Ey0) / det;
     const VectorXcd bN = VectorXcd::Zero(N2);
     const VectorXcd aN = S11 * a0 + S12 * bN;  // forward amps in substrate
     const VectorXcd b0 = S21 * a0 + S22 * bN;  // backward amps in incident region
@@ -438,19 +457,19 @@ Rcwa2DResult solve_rcwa_2d(const Material& incident,
     flux(a0, b0, R.front(), fwd0, bwd0);          // incident region
     flux(aN, bN, R.back(), fwdN, bwdN);           // substrate
 
-    const double norm = (n_inc.real()) / std::cos(theta_rad);  // grcwa normalization
+    // Efficiencies are per unit incident power: divide by the incident order's
+    // own z-flux. (A fixed n_inc/cos θ factor, used before, is right only for
+    // the p-like input; the s-like input came out 1/cos²θ too large.)
+    VectorXcd fwdI, bwdI;
+    flux(a0, VectorXcd::Zero(N2), R.front(), fwdI, bwdI);
+    const double p_inc = fwdI(i0).real();
+    const double norm = p_inc > 0.0 ? 1.0 / p_inc : 0.0;
 
     // --- Complex transmission (for the metalens phase library) -------------
-    // E-field = kp·phi·(ai−bi)/(ω q), reordered: Ex = E[N+i], Ey = −E[i].
-    auto efield = [&](const VectorXcd& ai, const VectorXcd& bi, const Region& reg) {
-        const MatrixXcd A =
-            reg.kp * reg.phi * (omega * reg.q).cwiseInverse().asDiagonal();
-        return VectorXcd(A * (ai - bi));
-    };
+    // The incident tangential field is exactly (Ex0, Ey0), so the order-0
+    // tangential transmitted field is reported as is: for (1,0) and (0,1) the
+    // two results are the columns of the zeroth-order Jones matrix.
     const VectorXcd Esub = efield(aN, bN, R.back());
-    const VectorXcd Einc = efield(a0, VectorXcd::Zero(N2), R.front());  // incident only
-    const cdouble ex_inc = Einc(N + i0);
-    const cdouble denom = (std::abs(ex_inc) > 1e-30) ? ex_inc : cdouble{1.0, 0.0};
 
     Rcwa2DResult out{};
     double sumR = 0.0, sumT = 0.0;
@@ -463,8 +482,8 @@ Rcwa2DResult solve_rcwa_2d(const Material& incident,
     out.sum_de = sumR + sumT;
     out.de_r0 = (-bwd0(i0)).real() * norm;
     out.de_t0 = (fwdN(i0)).real() * norm;
-    out.tx0 = Esub(N + i0) / denom;   // transmitted Ex / incident Ex
-    out.ty0 = -Esub(i0) / denom;      // transmitted Ey / incident Ex
+    out.tx0 = Esub(N + i0);   // transmitted tangential Ex (incident field is (Ex0, Ey0))
+    out.ty0 = -Esub(i0);      // transmitted tangential Ey
 
     // Optional per-order energy split for an efficiency budget. The flux vectors
     // already hold the radiated power per order; an order (p,q) is propagating in
