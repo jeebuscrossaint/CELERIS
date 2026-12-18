@@ -1,8 +1,18 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-12-17. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-18 04:30. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
+- **12-18 04:30 — ROUND 4 SCORED (#65 comment posted, commit 91c61fd).** P1 5/6 PASS (FAIL R4-5 GaN/Al₂O₃ P200 at
+  ratio 1.1004 — over the edge by 0.0004, counted a fail); P2 = P1 (no atom over 0.45 rad); P3 direction NOT supported
+  (model HIGH 5/6); P4 vacuous. RMS 0.22 fs. Exploratory `model/heldout_r4.txt`: held-out n 26 RMS 0.44 fs, 21/26; PB
+  n 12 0.57 fs 8/12; **PB split by resonant atoms: linear-phase n 8 0.21 fs 7/8, resonant n 4 0.95 fs 1/4** (post-hoc;
+  cut fixed 12-17). Table 2 regenerated: held-out PB n 12 Bloch 0.57 vs bulk 1.52 (n 6 was bulk 0.52 < Bloch 0.78 —
+  quote both). Freeze memo + writing order updated (registered spans 24/29). Tables/figures regenerated, `make figs`
+  done. **Author note: `paper/ao/r1-ao.tex` still includes the OLD figure names** (fig1_estimates_vs_rcwa,
+  fig2_ng_vs_fill, fig3_design_chart); new names: fig1_bloch_vs_rcwa, fig2_ng_and_span, fig3_aperture,
+  fig4_lens_fullwave_vs_lpa, figS1–S4 (captions in research/r1/out/figs/captions.md). Old PDFs left in place so
+  the build doesn't break. Still running: oblique-extra (night8), mcheck2. Mock review #5 started.
 - **12-17/18 NIGHT 7 (author: "keep going, it's the next night"; started 23:02).** (1) Oblique bug found: NOT a
   library mapping bug. Prop TiO₂ θ0 mismatch = ONE atom (Rect 0.745, fit RMS 0.40 rad) with a 2π unwrap slip;
   the other 14 match. Real bug = ENGINE: off normal incidence `solve_rcwa_2d` took (Ex0,Ey0) as mode amplitudes
