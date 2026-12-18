@@ -55,6 +55,10 @@ OUT = HERE / "out"
 C = 0.299792458  # um/fs
 LIBS = (("tio2", "sio2", "prop", OUT / "full-M10-B13" / "prop-tio2-on-sio2-H1.00.json"),
         ("gan", "al2o3", "pb", OUT / "full-B13" / "pb-gan-on-al2o3-H1.00.json"))
+# Mock review #4 (M5): the other mechanisms/materials at H 1.0 (select with --libs extra).
+EXTRA = (("tio2", "sio2", "pb", OUT / "full-B13" / "pb-tio2-on-sio2-H1.00.json"),
+         ("si3n4", "sio2", "pb", OUT / "full-B13" / "pb-si3n4-on-sio2-H1.00.json"),
+         ("si3n4", "sio2", "prop", OUT / "full-B13" / "prop-si3n4-on-sio2-H1.00.json"))
 SIN_THETA = (0.0, 0.15, 0.30)
 SHAPES = {"Rectangle": "Rectangle", "Ellipse": "Ellipse", "pb": "Rectangle"}
 UNWRAP_TOL_FS = 0.1  # theta 0 vs stored delay; larger = 2*pi-ambiguous unwrap, reported separately
@@ -171,6 +175,8 @@ def main() -> int:
     ap.add_argument("--n-atoms", type=int, default=15)
     ap.add_argument("--procs", type=int, default=16)
     ap.add_argument("--json", default=None)
+    ap.add_argument("--libs", choices=("base", "extra"), default="base",
+                    help="base: prop TiO2 + PB GaN (night 7); extra: PB TiO2, PB Si3N4, prop Si3N4 (review #4 M5)")
     ap.add_argument("--smoke", action="store_true", help="2 atoms, 3 wavelengths, M 3")
     ap.add_argument("--estimate", action="store_true",
                     help="time one full-settings atom at one wavelength and extrapolate, then exit")
@@ -178,7 +184,7 @@ def main() -> int:
     os.environ.setdefault("MKL_NUM_THREADS", "1")
 
     res = dict(script="oblique_check.py", sin_theta=list(SIN_THETA), libraries=[])
-    for mat, sub, kind, path in LIBS:
+    for mat, sub, kind, path in (LIBS if args.libs == "base" else EXTRA):
         d = json.loads(path.read_text())
         P, H, M = d["period_um"], d["height_um"], d["M"]
         lo, hi = d["band_um"]
