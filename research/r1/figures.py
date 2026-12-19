@@ -210,7 +210,7 @@ def _span_panel(devcol, heldcol, name, title, short):
     ids = {g: [r["id"] for r in held if _held_group(r) == g and np.isfinite(r[heldcol])] for g, *_ in HELD}
     print(f"{name}: held out n {sa['n']} (rounds {', '.join(rounds)}): RMS {sa['rms']:.3f}; prop pillars "
           f"{sp['rms']:.3f} (n {sp['n']}); PB {sb['rms']:.3f} (n {sb['n']}); dev {dev_rms:.3f}")
-    pend = [r["id"] for r in TB.round4_rows(built_only=False) if not r["built"]]
+    pend = [r["id"] for r in TB.round4_rows(built_only=False) + TB.round5_rows(built_only=False) if not r["built"]]
     cap = [f"- Plotted: x = RCWA library span (13 band points, amplitude threshold 0.30); y = {short} span. "
            f"Faded: the {len(full)} development libraries + {len(rec) - len(full)} substrate-swap controls "
            "(filled = propagation phase, open = PB, dark edge = substrate swap; colour/marker = material).",

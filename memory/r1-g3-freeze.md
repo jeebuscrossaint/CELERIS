@@ -156,6 +156,21 @@ EXPLORATORY (everything else; development set = the 36 libraries the model was b
   resonant PB bulk is closer 4/4. Bloch's PB advantage is that it tracks P.
 - Round 5 planned for the next night (design in review-5 memo); not registered yet.
 
+## Round 5 (#66, scored 2026-12-19; `model/test_round5.txt`, `model/period_bias_r5.txt`) — READ BEFORE WRITING
+- **Verdicts:** Q1 span 7/8 (FAIL R5-4 GaN/SiO₂ H1.2 P300, 0.897 low); **Q2 mechanism 5/5 SUCCESS** (resonant
+  libraries: model vs span of linear-phase atoms; caveat: in R5-2/R5-6 the cut doesn't change the span, so the
+  informative cases are R5-1, R5-3, R5-4 — R5-4's Q1 fail is rescued at 0.929); **Q3 period direction 0/2 FAIL**;
+  **Q4 a-priori resonance rule 6/6 SUCCESS** (material/substrate/P rule fixed before data). RMS 0.33 fs, bias −0.04.
+- **This replaces the review-5 "period bias" limitation:** the pooled held-out slope (−0.10 per 100 nm, p 0.004, n 34)
+  is NOT reproduced at fixed material and H (Q3: TiO₂ 1.038→1.040, Si₃N₄ 1.016→1.038). State it as a composition effect
+  (resonant TiO₂/GaN-on-SiO₂ libraries sit at P300), and report Q3 as a failed registered prediction.
+- **Resonance now has a registered a-priori handle (Q4) and a registered mechanism test (Q2)**, replacing the T3
+  failure as the last word: T3 (atom-level mode-beating score) failed; Q4 (library-level material/P rule) passed 6/6.
+  Say both. The "no a-priori resonance handle" limitation narrows to "no atom-level handle".
+- **Held-out headline (n 34, all five rounds):** Bloch RMS 0.42 fs, 28/34 in window; prop pillars 0.28 fs 12/12; PB n 20
+  0.49 fs 15/20 (bulk 1.45). PB linear-phase n 11 0.19 fs (Bloch closer than bulk 11/11); PB resonant n 9 0.70 fs
+  (bulk closer 7/9). Registered span predictions in window: 31/37 (#57 8/9, #62 6/7, #63 5/7, #65 5/6, #66 7/8).
+
 ## IN — as stated limitations
 - **L1 LPA (night 3, `out/lpa-M12-cut.json`, fig 4):** 1D TiO₂ ridge supercells, 12 atoms, 13 points, M 12.
   TE: per-atom delay error RMS 0.30–0.47 fs; the in-supercell span is 0.30–0.57 fs SHORTER than the

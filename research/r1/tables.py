@@ -49,8 +49,10 @@ from ds_model import tau_req  # noqa: E402
 import test_round2 as T2  # noqa: E402
 import test_round3 as T3  # noqa: E402
 import test_round4 as T4  # noqa: E402
+import test_round5 as T5  # noqa: E402
 
 R4DIR = OUT / "round4-B13"
+R5DIR = OUT / "round5-B13"
 MATTEX = {"tio2": "TiO$_2$", "si3n4": "Si$_3$N$_4$", "gan": "GaN", "sio2": "SiO$_2$", "al2o3": "Al$_2$O$_3$"}
 MATMD = {"tio2": "TiO2", "si3n4": "Si3N4", "gan": "GaN", "sio2": "SiO2", "al2o3": "Al2O3"}
 
@@ -70,13 +72,13 @@ def stem_meta(stem):
     return dict(mat=mat, sub=sub, kind=k, H=float(H), P=int(P), w=int(w))
 
 
-def round4_rows(built_only=True):
-    """#65 rows (registered span from predict4.txt via test_round4.registered()); RCWA from out/round4-B13."""
-    reg = T4.registered()
+def round_rows(T, rdir, tag, built_only=True):
+    """Rows of a PB round scored by module T (registered span via T.registered()); RCWA from rdir."""
+    reg = T.registered()
     rows = []
-    for i, stem in T4.STEM.items():
-        f = R4DIR / f"{stem}.json"
-        r = dict(id=i, round="#65", lib=stem, pred=reg[i], rcwa=None, built=f.exists())
+    for i, stem in T.STEM.items():
+        f = rdir / f"{stem}.json"
+        r = dict(id=i, round=tag, lib=stem, pred=reg[i], rcwa=None, built=f.exists())
         if f.exists():
             d = json.loads(f.read_text())
             assert d["n_band"] == 13 and abs(d["curve"][0]["threshold"] - 0.30) < 1e-9
@@ -90,6 +92,16 @@ def round4_rows(built_only=True):
     return rows
 
 
+def round4_rows(built_only=True):
+    """#65 rows (registered span from predict4.txt via test_round4.registered()); RCWA from out/round4-B13."""
+    return round_rows(T4, R4DIR, "#65", built_only)
+
+
+def round5_rows(built_only=True):
+    """#66 rows (registered span from predict5.txt via test_round5.registered()); RCWA from out/round5-B13."""
+    return round_rows(T5, R5DIR, "#66", built_only)
+
+
 def held_out():
     """Every registered span prediction with a built library: heldout_split.held_out() (#57, #62, #63 T1;
     n 20) + the #65 rows that exist. Each row: id, round, lib, mech, pred, rcwa, ratio, win, pass, the library
@@ -98,8 +110,8 @@ def held_out():
     for r in rows:
         r.update(lib_meta(HERE.parent.parent / r["src"]))
         assert r["kind"] == r["mech"]
-    lo, hi = T4.LO, T4.HI
-    for r in round4_rows():
+    for r in round4_rows() + round5_rows():
+        lo, hi = (T4.LO, T4.HI) if r["round"] == "#65" else (T5.LO, T5.HI)
         r["ratio"] = r["pred"] / r["rcwa"]
         r["win"] = f"[{lo:.2f}, {hi:.2f}]"
         r["pass"] = lo <= r["ratio"] <= hi
@@ -183,7 +195,7 @@ def table1():
         span.append(dict(id=r["id"], round=r["round"], lib=r, pred=f"{r['pred']:.2f}", meas=f"{r['rcwa']:.2f}",
                          ratio=f"{r['ratio']:.4f}" if round(r["ratio"], 3) in (0.85, 0.9, 1.05, 1.1) else f"{r['ratio']:.3f}",
                          win=r["win"], verdict=v))
-    pend = [r["id"] for r in round4_rows(built_only=False) if not r["built"]]
+    pend = [r["id"] for r in round4_rows(built_only=False) + round5_rows(built_only=False) if not r["built"]]
 
     # #63 T2: PB aperture at f, registered D_pred (model span + tau_tol, floored) vs achromat D_S
     r3, _ = T3.registered()
@@ -255,6 +267,18 @@ def table1():
         rules.append(dict(id="#65 P4", round="#65", lib="each P1-low fail passes P2", pred="",
                           meas=f"{h[6]}/{h[7]} agree", ratio="", win="all agree",
                           verdict="vacuous" if h[7] == "0" else ("PASS" if h[6] == h[7] else "FAIL")))
+    if any(r["round"] == "#66" for r in rows):
+        o5 = run_main(T5, ["--out", str(R5DIR.parent)])
+        q2 = re.search(r"Q2 mechanism: (\d+)/(\d+) resonant libraries pass the cut span -> (\w+)", o5).groups()
+        q3 = re.search(r"Q3 direction: (\d+)/(\d+) pairs -> (\w+)", o5).groups()
+        q4 = re.search(r"Q4 resonance rule: (\d+)/(\d+) agree -> (\w+)", o5).groups()
+        rules.append(dict(id="#66 Q2", round="#66", lib="resonant libraries: span of atoms with fit RMS <= 0.45 rad",
+                          pred="", meas=f"{q2[0]}/{q2[1]} pass", ratio="", win=">= 75 % (>= 3 resonant)",
+                          verdict=q2[2]))
+        rules.append(dict(id="#66 Q3", round="#66", lib="ratio at P220 > at P280 (TiO2, Si3N4)", pred="",
+                          meas=f"{q3[0]}/{q3[1]} pairs", ratio="", win="both", verdict=q3[2]))
+        rules.append(dict(id="#66 Q4", round="#66", lib="library-level resonance rule (material, substrate, P)",
+                          pred="", meas=f"{q4[0]}/{q4[1]} agree", ratio="", win="6/6", verdict=q4[2]))
     # T2 context, computed as model/t2t4_baselines.py does: tau_tol from the dev PB standard-picker D_S, and the
     # constant-D baseline (median dev PB achromat D_S at f) under the same window
     devpb = [d for d in cov_rows() if d["kind"] == "pb"]
@@ -263,7 +287,7 @@ def table1():
     tol0 = tau_req(std[0], P3.F)
     constD = float(np.median([ds(d, "achromat") for d in devpb]))
     nconst = sum(abs(float(r["meas"]) - constD) <= T3.DWIN for r in t2)
-    win = {"#57": (T57.LO, T57.HI), "#62": (T2.LO, T2.HI), "#63": (T3.LO, T3.HI), "#65": (T4.LO, T4.HI)}
+    win = {"#57": (T57.LO, T57.HI), "#62": (T2.LO, T2.HI), "#63": (T3.LO, T3.HI), "#65": (T4.LO, T4.HI), "#66": (T5.LO, T5.HI)}
     notes = ["Span windows (predicted/RCWA): " + "; ".join(f"{k} [{a:.2f}, {b:.2f}]" for k, (a, b) in win.items())
              + ". #57 was first scored at 7 band points; where the 7-point verdict differs it is given in brackets",
              f"T2 D_pred is the registered number: model span + tau_tol, tau_tol = tau_req({std[0]:.0f} um) = "
@@ -273,7 +297,7 @@ def table1():
     notes += [n["note"] for n in rules if "note" in n]
     notes.append("w = minimum feature/gap (nm); P = period (nm); H = height (um)")
     if pend:
-        notes.append(f"#65 not yet built (skipped): {', '.join(pend)}")
+        notes.append(f"#65/#66 not yet built (skipped): {', '.join(pend)}")
     secs = [("Library span (fs); pass if predicted/RCWA within the registered window", span),
             (f"PB Strehl-0.8 aperture D_S (um) at f = {P3.F:.2f} um; pass if D_S within D_pred ±{T3.DWIN:.0f} um", t2),
             ("Rule-level tests", rules)]

@@ -1,6 +1,6 @@
 {
- "written": "2026-12-19T04:46:41",
- "git_head_at_write": "aaa573ad3dceeee475cfc7452509a9430ea82a42",
+ "written": "2026-12-19T04:48:29",
+ "git_head_at_write": "9a40ed71e394d8c2bae793401de6a9f93cdf2fef",
  "note": "Outputs are gitignored and archived on Zenodo with the paper; this file is the index. Overnight batch commits are in 'batches'.",
  "batches": {
   "STATUS": {
@@ -68,11 +68,11 @@
   },
   "STATUS-night9": {
    "start": "START 2026-12-19 03:05:19  HEAD e3b7df8  dirty=0",
-   "done": null,
+   "done": "DONE 2026-12-19 04:46:41",
    "failed_steps": []
   }
  },
- "n_files": 494,
+ "n_files": 496,
  "files": [
   {
    "path": "research/r1/model/amp_threshold.txt",
@@ -285,6 +285,12 @@
    "mtime": "2026-12-18T03:59:45"
   },
   {
+   "path": "research/r1/model/period_bias_r5.txt",
+   "sha256": "2f738036e68c21600f21b33b1524c38d43aa1e61658abbb1881cb2243f2bd005",
+   "bytes": 6089,
+   "mtime": "2026-12-19T04:48:03"
+  },
+  {
    "path": "research/r1/model/plateau.txt",
    "sha256": "bd258d22115f678bb237bc0674bb4d8e737e985d17f3add0a5bda03a4958ccc3",
    "bytes": 2531,
@@ -411,6 +417,12 @@
    "mtime": "2026-12-18T03:51:30"
   },
   {
+   "path": "research/r1/model/test_round5.txt",
+   "sha256": "49412e55e94e5944197947bda085b0bb7ed391f8dc8d0f0366b66a2658c1eac0",
+   "bytes": 1390,
+   "mtime": "2026-12-19T04:47:00"
+  },
+  {
    "path": "research/r1/model/thr_sensitivity.txt",
    "sha256": "7ae551bf2a6ccb8e5e5b6d9d325de1f4b469835140a632f7a48f898116c4898e",
    "bytes": 607,
@@ -490,8 +502,8 @@
   },
   {
    "path": "research/r1/out/STATUS-night9",
-   "sha256": "5340b08f6374e047129688aef4aa44f1f0e102116c1d25e80ad703dffc3674ac",
-   "bytes": 424,
+   "sha256": "f2be23805f4f2ce82ab9f464b88a95f2fdbd4b673b74df62dc0ba97d9c91343f",
+   "bytes": 484,
    "mtime": "2026-12-19T04:46:41"
   },
   {
@@ -2800,105 +2812,105 @@
   },
   {
    "path": "research/r1/out/figs/captions.md",
-   "sha256": "b05ea8878fb88184978802655e787887d156807a37948743d899aeb5cd55e783",
-   "bytes": 10441,
-   "mtime": "2026-12-19T04:46:41"
+   "sha256": "21fc9801d28a9ae8c81bf0e3bff8b25b1bcdde502ed08d7b4b8d3cfe83069262",
+   "bytes": 10550,
+   "mtime": "2026-12-19T04:48:29"
   },
   {
    "path": "research/r1/out/figs/fig1_bloch_vs_rcwa.pdf",
-   "sha256": "b03dbe9b24973cda6b76cde4e59f515fbaae1d95e7f0d5b9ccaf100eecb4cb9f",
-   "bytes": 22926,
-   "mtime": "2026-12-19T04:46:38"
+   "sha256": "ffabdd177ed5e7e9c2edaf534506168922aa58e86662d5a7e325722d4b5ff6ef",
+   "bytes": 23214,
+   "mtime": "2026-12-19T04:48:25"
   },
   {
    "path": "research/r1/out/figs/fig1_bloch_vs_rcwa.png",
-   "sha256": "d12ef864a9e7dde8bc9f24f6ec4f6acb45c3c525e7e5fbeb50289c2e74083289",
-   "bytes": 188992,
-   "mtime": "2026-12-19T04:46:38"
+   "sha256": "2f1da4be00d79965e7f2547ea479ad4d6b71abd6746562975b4cd2ec7c26b81b",
+   "bytes": 193705,
+   "mtime": "2026-12-19T04:48:26"
   },
   {
    "path": "research/r1/out/figs/fig2_ng_and_span.pdf",
-   "sha256": "9de492dda74648343ae717e0229e1e617a6b08454aeace8379f98c95798971a5",
+   "sha256": "65d04627c1d8b4e1cdc393e3806cb2215d02d5d111be9524a3279fe2d46c0483",
    "bytes": 34739,
-   "mtime": "2026-12-19T04:46:38"
+   "mtime": "2026-12-19T04:48:26"
   },
   {
    "path": "research/r1/out/figs/fig2_ng_and_span.png",
    "sha256": "c9d20bcfd6275d1f81ee009eceb714a71788e1c9407f7215b17f85da7c700f8b",
    "bytes": 249863,
-   "mtime": "2026-12-19T04:46:39"
+   "mtime": "2026-12-19T04:48:26"
   },
   {
    "path": "research/r1/out/figs/fig3_aperture.pdf",
-   "sha256": "66aa489dca6b43ffec578bfb406e74fdeda67374ae8b3dceb0cc68f4c9464648",
+   "sha256": "fe5c82af26a3cc3b53244e17ef85633ff8bb7b5c901a79ef3c6186bd4bf03f44",
    "bytes": 34687,
-   "mtime": "2026-12-19T04:46:39"
+   "mtime": "2026-12-19T04:48:26"
   },
   {
    "path": "research/r1/out/figs/fig3_aperture.png",
    "sha256": "86d7820aaae9432b08b4dac3bed079448709eb0ea3c607804f1bb03b2ff4f1ba",
    "bytes": 156589,
-   "mtime": "2026-12-19T04:46:39"
+   "mtime": "2026-12-19T04:48:27"
   },
   {
    "path": "research/r1/out/figs/fig4_lens_fullwave_vs_lpa.pdf",
-   "sha256": "c2f61a25f2790bf6da502aced16c36345f76f38df5d3ce1cc8ae683b91805f2f",
+   "sha256": "75496a4f76054f1d0ec1f842d22d279a1fb606624f8aca9d40cecb62b56508c2",
    "bytes": 23670,
-   "mtime": "2026-12-19T04:46:39"
+   "mtime": "2026-12-19T04:48:27"
   },
   {
    "path": "research/r1/out/figs/fig4_lens_fullwave_vs_lpa.png",
    "sha256": "5b91512747c20a97b7680a5dffca9d48e1a03852aebe372d8afe02cdcdb03364",
    "bytes": 217780,
-   "mtime": "2026-12-19T04:46:39"
+   "mtime": "2026-12-19T04:48:27"
   },
   {
    "path": "research/r1/out/figs/figS1_lpa_check.pdf",
-   "sha256": "4cae0871fa2e037e1165a6efb07814a5fcf70085a55d584236784124f8873627",
+   "sha256": "5b0645546fe5dcc3db2f83fa91fe0c93075c5cb2d8bfc2003c9cfc1c9588b271",
    "bytes": 24414,
-   "mtime": "2026-12-19T04:46:40"
+   "mtime": "2026-12-19T04:48:27"
   },
   {
    "path": "research/r1/out/figs/figS1_lpa_check.png",
    "sha256": "73a0ca6ef905cc49c550d2b9e854a6695bbe39715b4e17c57aacf6d7bfddbba3",
    "bytes": 179540,
-   "mtime": "2026-12-19T04:46:40"
+   "mtime": "2026-12-19T04:48:27"
   },
   {
    "path": "research/r1/out/figs/figS2_bulk.pdf",
-   "sha256": "9b69f2cdc19009106781736c603a60ddf582b81d4ac2290ef83881e3a2e48975",
-   "bytes": 26942,
-   "mtime": "2026-12-19T04:46:40"
+   "sha256": "9ee3d6604add437f45d19bca530eba1314e4d0e78588ae0dc4d142789032fe3a",
+   "bytes": 27067,
+   "mtime": "2026-12-19T04:48:28"
   },
   {
    "path": "research/r1/out/figs/figS2_bulk.png",
-   "sha256": "fc1737a1e826c5a61af3566b31454cbfb998c8e23898013d06ab07b7bcab7f1b",
-   "bytes": 184376,
-   "mtime": "2026-12-19T04:46:40"
+   "sha256": "af4e880d51db1dc30ef960df9bd629a6df8feda6444a67965a58a8f989dd4dcb",
+   "bytes": 187913,
+   "mtime": "2026-12-19T04:48:28"
   },
   {
    "path": "research/r1/out/figs/figS3_pb_focal.pdf",
-   "sha256": "813b0e79f55be7e5b9ddf2c4e9368a1ca3a88e662841d679be2cdffc8a9acabd",
+   "sha256": "164e9e808e196376890c6627ed813a8167c271d4bdba70a4618c2bea2927300e",
    "bytes": 30116,
-   "mtime": "2026-12-19T04:46:41"
+   "mtime": "2026-12-19T04:48:28"
   },
   {
    "path": "research/r1/out/figs/figS3_pb_focal.png",
    "sha256": "4469ac1d3d9a0331d359e000b54f716fe28ca8d41ab12558a8bda6f57789b862",
    "bytes": 98192,
-   "mtime": "2026-12-19T04:46:41"
+   "mtime": "2026-12-19T04:48:28"
   },
   {
    "path": "research/r1/out/figs/figS4_prop_oracle.pdf",
-   "sha256": "ab27d41d937108a6a1fb8fcddfe08b8d9475d88cfaa774df33fc844d3dfbf7b6",
+   "sha256": "54820afe90662ee6b8488ae95a4121dbfe11620fc9d5fccac8c39426f8d0e86c",
    "bytes": 23422,
-   "mtime": "2026-12-19T04:46:41"
+   "mtime": "2026-12-19T04:48:28"
   },
   {
    "path": "research/r1/out/figs/figS4_prop_oracle.png",
    "sha256": "c74300e582ea237cf3ac7e0b732882b42febf97eba3447d4073693d03dadc965",
    "bytes": 76599,
-   "mtime": "2026-12-19T04:46:41"
+   "mtime": "2026-12-19T04:48:29"
   },
   {
    "path": "research/r1/out/full/pb-gan-on-al2o3-H0.40.json",
@@ -5466,8 +5478,8 @@
   },
   {
    "path": "research/r1/out/logs-night9/manifest.log",
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "bytes": 0,
+   "sha256": "14230201a9e1b28931715b4771f2efb0c7953154bb8390afc5475c9bca374750",
+   "bytes": 51,
    "mtime": "2026-12-19T04:46:41"
   },
   {
