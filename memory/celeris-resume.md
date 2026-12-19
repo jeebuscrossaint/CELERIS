@@ -1,8 +1,15 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-12-18 04:30. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-19 04:50. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
+- **12-19 04:50 — ROUND 5 SCORED (#66 comment posted, commit 9a40ed7).** Q1 span 7/8 (FAIL R5-4 0.897); Q2 mechanism
+  5/5 SUCCESS; **Q3 period direction 0/2 FAIL** (flat P220→P280 at fixed material); Q4 resonance rule 6/6 SUCCESS.
+  RMS 0.33 fs. Tables/figures read #66 (held-out n 34: 0.42 fs, 28/34; PB n 20 0.49 fs, 15/20; registered spans
+  31/37). `period_bias_r5.txt`: pooled slope −0.10 (p 0.004) = composition (resonant libs at P300), not a fixed-
+  material period error. Freeze memo has a "Round 5" section — READ BEFORE WRITING. mcheck2 restarted 04:48 (libs 2–3,
+  M10; memwatch 3 GB). Mock review #6 next. **Next:** read mcheck2 → DEVIATIONS (lib 1: pb-tio2 H1.2 M10 8.21 vs M6
+  7.83 fs at 7 points, +4.9 %).
 - **12-19 03:06 — ROUND 5 REGISTERED + RUNNING.** Waited for the stardust session (peer Claude) to finish (it asked to
   keep ~3 GB RAM free; memwatch9 pauses the sweep below 3000 MB). Mode cache done (312 keys). Registration: commit
   e3b7df8, tag `r1-prereg-v5`, **issue #66** (8 PB libraries: R5-1..4 resonance-prone TiO₂ P300 H1.3/1.4, GaN/SiO₂
