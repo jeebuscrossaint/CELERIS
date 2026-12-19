@@ -1,8 +1,15 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-12-19 04:50. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-19 09:50. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
+- **12-19 09:50 — mcheck2 partial, compute KILLED for the author's day.** Mock review #6 done (a543657): STOP
+  registering rounds, WRITE. mcheck2 M10 vs M6 (7 pts): lib 1 pb-tio2 H1.2 +0.38 fs only at thr 0.30 (≤ 0.01 fs at
+  0.40+ → one marginal atom), lib 2 pb-gan-on-al2o3 H1.5 0.00 fs; DEVIATIONS row written. Lib 3 pb-tio2-on-sio2 H1.5
+  killed mid-run (author asked; finish later). **Next (overnight only):** `bash research/r1/mcheck2.sh` (skips libs
+  1–2, ~3.5 h) → `sweep.py compare full mcheck2-M10` → update DEVIATIONS row. If lib 3 shifts > 3 % at thr 0.40+,
+  queue the M10 resonant-PB rebuild (R5-4, R3-3, R3-4, R5-1; ~10 h) with author OK; else drop it. Otherwise: the
+  author writes; Claude non-compute support only.
 - **12-19 04:50 — ROUND 5 SCORED (#66 comment posted, commit 9a40ed7).** Q1 span 7/8 (FAIL R5-4 0.897); Q2 mechanism
   5/5 SUCCESS; **Q3 period direction 0/2 FAIL** (flat P220→P280 at fixed material); Q4 resonance rule 6/6 SUCCESS.
   RMS 0.33 fs. Tables/figures read #66 (held-out n 34: 0.42 fs, 28/34; PB n 20 0.49 fs, 15/20; registered spans
