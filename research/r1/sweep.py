@@ -175,6 +175,18 @@ CONFIGS = {
                    ("gan", "al2o3", 1.0, "pb", 0.20, 0.06),       # R4-5
                    ("gan", "sio2", 1.0, "pb", 0.25, 0.06)],       # R4-6
     ),
+    "round5": dict(
+        band=(0.470, 0.670), n_band=7, M=6, n_fill=12, min_feature_um=0.06,
+        min_gap_um=0.06, period_margin=0.95,
+        libraries=[("tio2", "sio2", 1.3, "pb", 0.30, 0.06),       # R5-1
+                   ("tio2", "sio2", 1.4, "pb", 0.30, 0.06),       # R5-2
+                   ("gan", "sio2", 1.0, "pb", 0.30, 0.06),        # R5-3
+                   ("gan", "sio2", 1.2, "pb", 0.30, 0.06),        # R5-4
+                   ("tio2", "sio2", 1.0, "pb", 0.22, 0.06),       # R5-5
+                   ("tio2", "sio2", 1.0, "pb", 0.28, 0.06),       # R5-6
+                   ("si3n4", "sio2", 1.3, "pb", 0.22, 0.06),      # R5-7
+                   ("si3n4", "sio2", 1.3, "pb", 0.28, 0.06)],     # R5-8
+    ),
     "round3m10": dict(
         band=(0.470, 0.670), n_band=7, M=10, n_fill=12, min_feature_um=0.06,
         min_gap_um=0.06, period_margin=0.95,

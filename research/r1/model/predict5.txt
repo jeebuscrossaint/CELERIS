@@ -1,0 +1,11 @@
+ROUND 5 (pre-registered 2026-12-19): PB resonance-prone libraries + period ladder. Q1/Q2 pass: model/RCWA in [0.90, 1.10]
+id    material/sub    H    P   w   M n_free   span    RCWA range        Q4
+R5-1  tio2/sio2    1.30  300  60   6    112   7.89   7.18-8.77    resonant
+R5-2  tio2/sio2    1.40  300  60   6    110   8.50   7.73-9.44    resonant
+R5-3  gan/sio2     1.00  300  60   6    100   5.30   4.82-5.89    resonant
+R5-4  gan/sio2     1.20  300  60   6    110   6.63   6.03-7.37    resonant
+R5-5  tio2/sio2    1.00  220  60   6     94   4.26   3.87-4.74           -
+R5-6  tio2/sio2    1.00  280  60   6    102   5.61   5.10-6.24           -
+R5-7  si3n4/sio2   1.30  220  60   6     74   2.34   2.13-2.61      linear
+R5-8  si3n4/sio2   1.30  280  60   6     96   3.79   3.45-4.21      linear
+Q3 pairs (model/RCWA at P220 > at P280): R5-5 > R5-6 (TiO2), R5-7 > R5-8 (Si3N4)

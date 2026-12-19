@@ -14,6 +14,8 @@
 #                                     # audit reruns of r19_external.py and mconv.py (diff vs committed .txt)
 #   research/r1/overnight.sh night8   # mock review #4: round 4 (#prereg-v4: PB spans off the dev periods,
 #                                     # ~1 h) + oblique incidence on PB TiO2, PB Si3N4, prop Si3N4 (~2 h)
+#   research/r1/overnight.sh night9   # mock review #5: round 5 (#prereg-v5: PB resonance-prone + period ladder,
+#                                     # 8 libraries, ~5 h) -> score -> tables/figures -> manifest
 #
 # Each step runs even if an earlier one fails; research/r1/out/STATUS-<batch> records
 # start/end/exit of every step. Results resume on rerun (existing JSON is skipped).
@@ -23,7 +25,7 @@ cd /home/amarnath/Projects/CELERIS || exit 1
 export LD_LIBRARY_PATH=$HOME/.venvs/celeris/lib  # pip MKL (until R1.8 adds an RPATH)
 P=$HOME/.venvs/celeris/bin/python
 B=${1:-}
-case "$B" in night1|night2a|night2b|night3|night4|night5|night6|night8) ;; *) echo "usage: $0 night1|night2a|night2b|night3|night4|night5|night6|night8" >&2; exit 2 ;; esac
+case "$B" in night1|night2a|night2b|night3|night4|night5|night6|night8|night9) ;; *) echo "usage: $0 night1|night2a|night2b|night3|night4|night5|night6|night8|night9" >&2; exit 2 ;; esac
 ST=research/r1/out/STATUS-$B
 LOG=research/r1/out/logs-$B
 mkdir -p "$LOG"
@@ -85,6 +87,13 @@ if [ "$B" = night3 ]; then
   # LPA check with the 0.45 rad linear-phase cut reported
   step lpa-M12-cut       research/r1/lpa_check.py --M 12 --json research/r1/out/lpa-M12-cut.json  # ~1 min
 fi
+if [ "$B" = night9 ]; then
+  # Round 5 (pre-registered: model/predict5.txt, tag r1-prereg-v5). Never edit predict5.*.
+  step round5            research/r1/sweep.py run --config round5 --n-band 13      # ~5 h
+  step score-round5      research/r1/model/test_round5.py
+  step tables            research/r1/tables.py   # figures + manifest run for every batch below
+fi
+
 if [ "$B" = night8 ]; then
   # Round 4 (pre-registered: model/predict4.txt, tag r1-prereg-v4). Never edit predict4.*.
   step round4            research/r1/sweep.py run --config round4 --n-band 13      # ~1 h
