@@ -3,6 +3,14 @@
 **Last updated:** 2026-12-18 04:30. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
+- **12-19 03:06 — ROUND 5 REGISTERED + RUNNING.** Waited for the stardust session (peer Claude) to finish (it asked to
+  keep ~3 GB RAM free; memwatch9 pauses the sweep below 3000 MB). Mode cache done (312 keys). Registration: commit
+  e3b7df8, tag `r1-prereg-v5`, **issue #66** (8 PB libraries: R5-1..4 resonance-prone TiO₂ P300 H1.3/1.4, GaN/SiO₂
+  P300 H1.0/1.2; ladder TiO₂ H1.0 + Si₃N₄ H1.3 at P220/P280; Q1 span, Q2 mechanism ≥ 75 %, Q3 direction both pairs,
+  Q4 resonance rule 6/6). `night9` started 03:05 (round5 → score-round5 → tables → figures → manifest, ~4–5 h).
+  **Next:** score → comment #66 (never edit numbers) → DEVIATIONS → freeze memo; then mcheck2 (`bash
+  research/r1/mcheck2.sh`, lib 1 already done: pb-tio2 H1.2 M10 8.21 vs M6 7.83 fs at 7 pts) — only if the author
+  isn't using the machine.
 - **12-18 09:55 — compute KILLED for the author's day (author asked; rerun tonight).** Round-5 mode cache saved at
   201/312 keys (`model/neff_cache_round5_M6.json`); mcheck2 lib 1 pb-tio2 H1.2 done (M10 8.21 vs M6 7.83 fs at 7
   points, +4.9 %, not yet recorded), lib 2 pb-gan-on-al2o3 H1.5 lost mid-run. **Tonight, in order:**
