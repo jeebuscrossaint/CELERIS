@@ -161,9 +161,14 @@ EXPLORATORY (everything else; development set = the 36 libraries the model was b
   libraries: model vs span of linear-phase atoms; caveat: in R5-2/R5-6 the cut doesn't change the span, so the
   informative cases are R5-1, R5-3, R5-4 — R5-4's Q1 fail is rescued at 0.929); **Q3 period direction 0/2 FAIL**;
   **Q4 a-priori resonance rule 6/6 SUCCESS** (material/substrate/P rule fixed before data). RMS 0.33 fs, bias −0.04.
-- **This replaces the review-5 "period bias" limitation:** the pooled held-out slope (−0.10 per 100 nm, p 0.004, n 34)
-  is NOT reproduced at fixed material and H (Q3: TiO₂ 1.038→1.040, Si₃N₄ 1.016→1.038). State it as a composition effect
-  (resonant TiO₂/GaN-on-SiO₂ libraries sit at P300), and report Q3 as a failed registered prediction.
+- **Period framing [rewritten after mock review #6, `model/review6_checks.txt`]:** pooled held-out slope −0.10 per
+  100 nm (p 0.004, n 34); with resonance + material + kind as covariates the P coefficient is −0.038 (p 0.27). But the
+  all-linear Si₃N₄ PB H1.3 ladder still falls (−0.088 per 100 nm), and resonance onset itself depends on P. Say: the
+  error grows with P mainly as non-linear-phase atoms appear; a residual linear-phase slope (−0.06 to −0.09) is not
+  excluded; Q3 is a failed, underpowered registered prediction. NEVER write "composition effect" alone.
+- **Q2 is weak evidence** (effective n 1; one-sided: cut span ≤ span). Quote the pooled post-hoc 5/9 raw vs 8/9 cut
+  over all 9 held-out resonant PB, labelled exploratory. **Q4 is cut-sensitive** (6/6 at 0.35–0.45, 5/6 at 0.50) and
+  its P 300 scope misses resonant R3-4 (P250) and R5-6 (P280). Print all 9 failed registered verdicts in one table.
 - **Resonance now has a registered a-priori handle (Q4) and a registered mechanism test (Q2)**, replacing the T3
   failure as the last word: T3 (atom-level mode-beating score) failed; Q4 (library-level material/P rule) passed 6/6.
   Say both. The "no a-priori resonance handle" limitation narrows to "no atom-level handle".

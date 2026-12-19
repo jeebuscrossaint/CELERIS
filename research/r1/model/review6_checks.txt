@@ -1,0 +1,57 @@
+EXPLORATORY (post-hoc, mock review #6), not pre-registered.
+Run 2026-12-19. Script research/r1/model/review6_checks.py (rows: tables.held_out(), n 34).
+
+(1) ratio ~ P/100 + resonant + material + kind (least squares)
+  const        +1.0989
+  P/100        -0.0384
+  resonant     -0.0742
+  mat=si3n4    +0.0153
+  mat=tio2     +0.0192
+  kind=pb      +0.0041
+  P/100 coefficient -0.0384, permutation p 0.268  (pooled slope without covariates: period_bias_r5.txt)
+
+(2) Fixed material/substrate/kind/H series at >= 3 periods (held-out libraries)
+  si3n4/sio2 pb H 1.30: P220 1.016  P250 1.089  P280 1.038  P300 0.944   slope -0.088 per +100 nm   (* = resonant)
+  tio2/sio2 pb H 1.00: P200 1.059  P220 1.038  P250 0.805*  P280 1.040*   slope -0.098 per +100 nm   (* = resonant)
+  tio2/sio2 prop H 1.00: P200 1.026  P250 0.921*  P250 0.950  P300 1.020*  P300 1.008*   slope +0.012 per +100 nm   (* = resonant)
+  (held-out rows only; series with >= 3 distinct periods)
+
+(3) Q2 pooled: held-out resonant PB libraries, raw span vs 0.45 rad cut span in [0.90, 1.10]
+  R2-6   #62  pb-tio2-on-sio2-H0.70-P300-w60     fit_max 0.74  raw 0.792 FAIL  cut 0.934 PASS
+  R3-3   #63  pb-gan-on-sio2-H0.80-P300-w60      fit_max 0.61  raw 0.818 FAIL  cut 0.893 FAIL
+  R3-4   #63  pb-tio2-on-sio2-H1.00-P250-w60     fit_max 0.89  raw 0.805 FAIL  cut 0.994 PASS
+  R3-6   #63  pb-tio2-on-sio2-H1.10-P300-w60     fit_max 0.90  raw 0.946 PASS  cut 1.035 PASS
+  R5-1   #66  pb-tio2-on-sio2-H1.30-P300-w60     fit_max 0.67  raw 0.974 PASS  cut 0.983 PASS
+  R5-2   #66  pb-tio2-on-sio2-H1.40-P300-w60     fit_max 0.82  raw 1.042 PASS  cut 1.042 PASS  (cut = span)
+  R5-3   #66  pb-gan-on-sio2-H1.00-P300-w60      fit_max 0.48  raw 0.956 PASS  cut 1.012 PASS
+  R5-4   #66  pb-gan-on-sio2-H1.20-P300-w60      fit_max 0.61  raw 0.897 FAIL  cut 0.929 PASS
+  R5-6   #66  pb-tio2-on-sio2-H1.00-P280-w60     fit_max 0.87  raw 1.040 PASS  cut 1.040 PASS  (cut = span)
+  n 9: raw 5/9 pass, cut 8/9 pass; the cut changes the span in 7/9
+  Note: the cut only removes atoms, so cut span <= span and pred/cut >= pred/span; a library under-predicted
+  on the raw span can only move up toward the window.
+
+(4) Q4 rule cut sensitivity (rule fixed 2026-12-19 at 0.45 rad)
+  cut 0.35: #66 scored libraries 6/6 agree;  earlier in-scope PB libraries 19/19 agree
+  cut 0.40: #66 scored libraries 6/6 agree;  earlier in-scope PB libraries 18/19 agree
+  cut 0.45: #66 scored libraries 6/6 agree;  earlier in-scope PB libraries 18/19 agree
+  cut 0.50: #66 scored libraries 5/6 agree;  earlier in-scope PB libraries 16/19 agree
+  cut 0.55: #66 scored libraries 5/6 agree;  earlier in-scope PB libraries 15/19 agree
+  in-scope libraries near the cut (0.35 < fit_max < 0.55): pb-tio2-on-sio2-H0.90-P300-w60 0.40 (pred res), pb-gan-on-sio2-H1.00 0.48 (pred res), pb-gan-on-sio2-H1.00-P300-w60 0.48 (pred res), pb-tio2-on-sio2-H1.00 0.49 (pred res), pb-tio2-on-sio2-H0.60 0.55 (pred res)
+  resonant held-out PB libraries OUTSIDE the rule's scope: R3-4 pb-tio2-on-sio2-H1.00-P250-w60 0.89, R5-6 pb-tio2-on-sio2-H1.00-P280-w60 0.87
+
+(5) Every registered verdict that FAILED (out/tables/table1_registered.md)
+  #57 holes #57  TiO2/SiO2 prop, holes, H 1.00, P 300, w 60           pred  1.22  meas                   1.51  ratio   0.809  window [0.85, 1.05]
+  R2-6     #62  TiO2/SiO2 PB, H 0.70, P 300, w 60                    pred  3.84  meas                   4.85  ratio   0.792  window [0.90, 1.10]
+  R3-3     #63  GaN/SiO2 PB, H 0.80, P 300, w 60                     pred  4.21  meas                   5.14  ratio   0.818  window [0.90, 1.10]
+  R3-4     #63  TiO2/SiO2 PB, H 1.00, P 250, w 60                    pred  5.21  meas                   6.47  ratio   0.805  window [0.90, 1.10]
+  R4-5     #65  GaN/Al2O3 PB, H 1.00, P 200, w 60                    pred  2.90  meas                   2.64  ratio  1.1004  window [0.90, 1.10]
+  R5-4     #66  GaN/SiO2 PB, H 1.20, P 300, w 60                     pred  6.63  meas                   7.39  ratio   0.897  window [0.90, 1.10]
+  #63 T3   #63  a-priori resonance flag: flagged fails T1/T2, clear passes pred        meas              4/7 agree  ratio          window all agree
+  #65 P3   #65  direction: model/RCWA < 1 in >= 5 of 6               pred        meas  1/6 below 1 (p 0.219)  ratio          window >= 5/6
+  #66 Q3   #66  ratio at P220 > at P280 (TiO2, Si3N4)                pred        meas              0/2 pairs  ratio          window both
+  total failed registered verdicts: 9
+
+(6) Held-out RMS (fs): library bootstrap vs round-cluster bootstrap (95 %)
+  all     n 34 rounds 5  RMS 0.42  library CI [0.28, 0.55]  round-cluster CI [0.28, 0.55]
+  PB      n 20 rounds 4  RMS 0.49  library CI [0.28, 0.67]  round-cluster CI [0.29, 0.78]
+  non-PB  n 14 rounds 3  RMS 0.29  library CI [0.19, 0.36]  round-cluster CI [0.27, 0.29]

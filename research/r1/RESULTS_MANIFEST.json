@@ -1,6 +1,6 @@
 {
- "written": "2026-12-19T04:48:29",
- "git_head_at_write": "9a40ed71e394d8c2bae793401de6a9f93cdf2fef",
+ "written": "2026-12-19T04:54:49",
+ "git_head_at_write": "85f30e35e0b25451c1a98ef56c4ca4686fe38cdd",
  "note": "Outputs are gitignored and archived on Zenodo with the paper; this file is the index. Overnight batch commits are in 'batches'.",
  "batches": {
   "STATUS": {
@@ -9,7 +9,7 @@
    "failed_steps": []
   },
   "STATUS-mcheck2": {
-   "start": "START 2026-12-18 00:02:45 HEAD 63cbab8",
+   "start": "START 2026-12-19 04:48:44 HEAD 3ad9582",
    "done": null,
    "failed_steps": []
   },
@@ -72,7 +72,7 @@
    "failed_steps": []
   }
  },
- "n_files": 496,
+ "n_files": 497,
  "files": [
   {
    "path": "research/r1/model/amp_threshold.txt",
@@ -345,6 +345,12 @@
    "mtime": "2026-12-17T00:09:06"
   },
   {
+   "path": "research/r1/model/review6_checks.txt",
+   "sha256": "e311187216adb66a8b867f18b15b71b359ec630652fdf5fb1a745715be71b283",
+   "bytes": 4823,
+   "mtime": "2026-12-19T04:54:19"
+  },
+  {
    "path": "research/r1/model/rmscut.txt",
    "sha256": "decd5ca81b3ee1c0a98524cfd13b9999bab632b19fb7dd266f087830fdacd249",
    "bytes": 2666,
@@ -436,9 +442,9 @@
   },
   {
    "path": "research/r1/out/STATUS-mcheck2",
-   "sha256": "f77fa8f95f2be8ef425dd98f50b253d3785603223a4cb171e539fb57e903b318",
+   "sha256": "dcc22a6ee34a3f61786e3d94dbaa288018da5ed109a53f59f8f4e2ae7f7e5ccf",
    "bytes": 161,
-   "mtime": "2026-12-18T05:23:27"
+   "mtime": "2026-12-19T04:48:44"
   },
   {
    "path": "research/r1/out/STATUS-night1",
@@ -5078,13 +5084,13 @@
    "path": "research/r1/out/logs-mcheck2/pb-gan-on-al2o3-H1.50.log",
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "bytes": 0,
-   "mtime": "2026-12-18T05:23:27"
+   "mtime": "2026-12-19T04:48:44"
   },
   {
    "path": "research/r1/out/logs-mcheck2/pb-tio2-on-sio2-H1.20.log",
-   "sha256": "3436c6dc1d3f6e167b3721882b226a26359a9e13a58e202cda94c81fa05d5a2f",
-   "bytes": 94,
-   "mtime": "2026-12-18T05:23:27"
+   "sha256": "3620f6a67906e8da2304769cf9a0a2882d98c68d10d5d09c8d43dcf406a38618",
+   "bytes": 41,
+   "mtime": "2026-12-19T04:48:44"
   },
   {
    "path": "research/r1/out/logs-mcheck2/pb-tio2-on-sio2-H1.50.log",
