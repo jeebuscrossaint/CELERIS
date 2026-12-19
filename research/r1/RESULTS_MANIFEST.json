@@ -1,6 +1,6 @@
 {
- "written": "2026-12-18T04:19:25",
- "git_head_at_write": "2fbe214ca9b242aa39c0a3d6dc5d7edeb6794140",
+ "written": "2026-12-19T04:46:41",
+ "git_head_at_write": "aaa573ad3dceeee475cfc7452509a9430ea82a42",
  "note": "Outputs are gitignored and archived on Zenodo with the paper; this file is the index. Overnight batch commits are in 'batches'.",
  "batches": {
   "STATUS": {
@@ -65,9 +65,14 @@
    "start": "START 2026-12-18 00:26:20  HEAD 5159b23  dirty=0",
    "done": "DONE 2026-12-18 04:18:58",
    "failed_steps": []
+  },
+  "STATUS-night9": {
+   "start": "START 2026-12-19 03:05:19  HEAD e3b7df8  dirty=0",
+   "done": null,
+   "failed_steps": []
   }
  },
- "n_files": 477,
+ "n_files": 494,
  "files": [
   {
    "path": "research/r1/model/amp_threshold.txt",
@@ -208,6 +213,12 @@
    "mtime": "2026-12-18T00:25:31"
   },
   {
+   "path": "research/r1/model/neff_cache_round5_M6.json",
+   "sha256": "89cdfc599e797bd3ae0a19ac787f9252ec0422d7fce717fca6c33dd47c4fd147",
+   "bytes": 357350,
+   "mtime": "2026-12-19T03:03:21"
+  },
+  {
    "path": "research/r1/model/night4_readout.txt",
    "sha256": "9cec6a0c3a88bfeb06cdef3be97b9858efed2a7c47f53f75fa8c7f73801f2546",
    "bytes": 4095,
@@ -302,6 +313,12 @@
    "sha256": "d5b53a1af536a495f9a2b19913da250cb498da3b7d3cc2d0e60aa02dd8ad7622",
    "bytes": 569,
    "mtime": "2026-12-18T00:25:36"
+  },
+  {
+   "path": "research/r1/model/predict5.txt",
+   "sha256": "83f9911f0ebdfb3b3d5dd515839425f8544878beab4a0d76b24f20a01fd437e3",
+   "bytes": 878,
+   "mtime": "2026-12-19T03:03:33"
   },
   {
    "path": "research/r1/model/prop_ds_rank.txt",
@@ -407,9 +424,9 @@
   },
   {
    "path": "research/r1/out/STATUS-mcheck2",
-   "sha256": "3449efb1c91a6f257681c99169092010784aff330f65eb789078890b7754ddc3",
-   "bytes": 78,
-   "mtime": "2026-12-18T00:02:45"
+   "sha256": "f77fa8f95f2be8ef425dd98f50b253d3785603223a4cb171e539fb57e903b318",
+   "bytes": 161,
+   "mtime": "2026-12-18T05:23:27"
   },
   {
    "path": "research/r1/out/STATUS-night1",
@@ -470,6 +487,12 @@
    "sha256": "8907ec6cb105e9c07f150eb7d5d866eebcfba3045f67d69f2e32e10805ff81dd",
    "bytes": 498,
    "mtime": "2026-12-18T04:18:58"
+  },
+  {
+   "path": "research/r1/out/STATUS-night9",
+   "sha256": "5340b08f6374e047129688aef4aa44f1f0e102116c1d25e80ad703dffc3674ac",
+   "bytes": 424,
+   "mtime": "2026-12-19T04:46:41"
   },
   {
    "path": "research/r1/out/control/pb-gan-on-sio2-H1.00.json",
@@ -2779,103 +2802,103 @@
    "path": "research/r1/out/figs/captions.md",
    "sha256": "b05ea8878fb88184978802655e787887d156807a37948743d899aeb5cd55e783",
    "bytes": 10441,
-   "mtime": "2026-12-18T04:18:57"
+   "mtime": "2026-12-19T04:46:41"
   },
   {
    "path": "research/r1/out/figs/fig1_bloch_vs_rcwa.pdf",
-   "sha256": "2254cf8a5846ae0bfc38af35d60633154698047bdae7264a61500a5eaa1e89d1",
+   "sha256": "b03dbe9b24973cda6b76cde4e59f515fbaae1d95e7f0d5b9ccaf100eecb4cb9f",
    "bytes": 22926,
-   "mtime": "2026-12-18T04:18:40"
+   "mtime": "2026-12-19T04:46:38"
   },
   {
    "path": "research/r1/out/figs/fig1_bloch_vs_rcwa.png",
    "sha256": "d12ef864a9e7dde8bc9f24f6ec4f6acb45c3c525e7e5fbeb50289c2e74083289",
    "bytes": 188992,
-   "mtime": "2026-12-18T04:18:41"
+   "mtime": "2026-12-19T04:46:38"
   },
   {
    "path": "research/r1/out/figs/fig2_ng_and_span.pdf",
-   "sha256": "da63262eafbe78fee945eef9026f8a45a4f3eae916741e8c9ce1185efcaef728",
+   "sha256": "9de492dda74648343ae717e0229e1e617a6b08454aeace8379f98c95798971a5",
    "bytes": 34739,
-   "mtime": "2026-12-18T04:18:43"
+   "mtime": "2026-12-19T04:46:38"
   },
   {
    "path": "research/r1/out/figs/fig2_ng_and_span.png",
    "sha256": "c9d20bcfd6275d1f81ee009eceb714a71788e1c9407f7215b17f85da7c700f8b",
    "bytes": 249863,
-   "mtime": "2026-12-18T04:18:44"
+   "mtime": "2026-12-19T04:46:39"
   },
   {
    "path": "research/r1/out/figs/fig3_aperture.pdf",
-   "sha256": "0b82411d5c3ea9637c49c4a43a8f89e27d8b2d7a4510f9df0af62f48f0a9a737",
+   "sha256": "66aa489dca6b43ffec578bfb406e74fdeda67374ae8b3dceb0cc68f4c9464648",
    "bytes": 34687,
-   "mtime": "2026-12-18T04:18:46"
+   "mtime": "2026-12-19T04:46:39"
   },
   {
    "path": "research/r1/out/figs/fig3_aperture.png",
    "sha256": "86d7820aaae9432b08b4dac3bed079448709eb0ea3c607804f1bb03b2ff4f1ba",
    "bytes": 156589,
-   "mtime": "2026-12-18T04:18:47"
+   "mtime": "2026-12-19T04:46:39"
   },
   {
    "path": "research/r1/out/figs/fig4_lens_fullwave_vs_lpa.pdf",
-   "sha256": "8c9c47f424fbf8b02f1d6a6f7be1c0e5c4b5a8d7f165b2ceb32d68e22f64275b",
+   "sha256": "c2f61a25f2790bf6da502aced16c36345f76f38df5d3ce1cc8ae683b91805f2f",
    "bytes": 23670,
-   "mtime": "2026-12-18T04:18:48"
+   "mtime": "2026-12-19T04:46:39"
   },
   {
    "path": "research/r1/out/figs/fig4_lens_fullwave_vs_lpa.png",
    "sha256": "5b91512747c20a97b7680a5dffca9d48e1a03852aebe372d8afe02cdcdb03364",
    "bytes": 217780,
-   "mtime": "2026-12-18T04:18:49"
+   "mtime": "2026-12-19T04:46:39"
   },
   {
    "path": "research/r1/out/figs/figS1_lpa_check.pdf",
-   "sha256": "7a6caadade053b7a651c510dfa41660f2df81527c701b24ca8a5b2655a4ab7ca",
+   "sha256": "4cae0871fa2e037e1165a6efb07814a5fcf70085a55d584236784124f8873627",
    "bytes": 24414,
-   "mtime": "2026-12-18T04:18:50"
+   "mtime": "2026-12-19T04:46:40"
   },
   {
    "path": "research/r1/out/figs/figS1_lpa_check.png",
    "sha256": "73a0ca6ef905cc49c550d2b9e854a6695bbe39715b4e17c57aacf6d7bfddbba3",
    "bytes": 179540,
-   "mtime": "2026-12-18T04:18:51"
+   "mtime": "2026-12-19T04:46:40"
   },
   {
    "path": "research/r1/out/figs/figS2_bulk.pdf",
-   "sha256": "4ac7f9e8a01fddda508800eff8455ba3c72826272d4fb44805e9192e42c560d9",
+   "sha256": "9b69f2cdc19009106781736c603a60ddf582b81d4ac2290ef83881e3a2e48975",
    "bytes": 26942,
-   "mtime": "2026-12-18T04:18:52"
+   "mtime": "2026-12-19T04:46:40"
   },
   {
    "path": "research/r1/out/figs/figS2_bulk.png",
    "sha256": "fc1737a1e826c5a61af3566b31454cbfb998c8e23898013d06ab07b7bcab7f1b",
    "bytes": 184376,
-   "mtime": "2026-12-18T04:18:53"
+   "mtime": "2026-12-19T04:46:40"
   },
   {
    "path": "research/r1/out/figs/figS3_pb_focal.pdf",
-   "sha256": "5309241e4ee0f1495343767b0c2396feccfba939a94d90a6d178a5c0d36ec1d2",
+   "sha256": "813b0e79f55be7e5b9ddf2c4e9368a1ca3a88e662841d679be2cdffc8a9acabd",
    "bytes": 30116,
-   "mtime": "2026-12-18T04:18:55"
+   "mtime": "2026-12-19T04:46:41"
   },
   {
    "path": "research/r1/out/figs/figS3_pb_focal.png",
    "sha256": "4469ac1d3d9a0331d359e000b54f716fe28ca8d41ab12558a8bda6f57789b862",
    "bytes": 98192,
-   "mtime": "2026-12-18T04:18:55"
+   "mtime": "2026-12-19T04:46:41"
   },
   {
    "path": "research/r1/out/figs/figS4_prop_oracle.pdf",
-   "sha256": "552ed6002703ce646225aa6be88f9d0a533f5f5fe0b6a1811f64e039692edfd3",
+   "sha256": "ab27d41d937108a6a1fb8fcddfe08b8d9475d88cfaa774df33fc844d3dfbf7b6",
    "bytes": 23422,
-   "mtime": "2026-12-18T04:18:56"
+   "mtime": "2026-12-19T04:46:41"
   },
   {
    "path": "research/r1/out/figs/figS4_prop_oracle.png",
    "sha256": "c74300e582ea237cf3ac7e0b732882b42febf97eba3447d4073693d03dadc965",
    "bytes": 76599,
-   "mtime": "2026-12-18T04:18:57"
+   "mtime": "2026-12-19T04:46:41"
   },
   {
    "path": "research/r1/out/full/pb-gan-on-al2o3-H0.40.json",
@@ -5043,13 +5066,13 @@
    "path": "research/r1/out/logs-mcheck2/pb-gan-on-al2o3-H1.50.log",
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "bytes": 0,
-   "mtime": "2026-12-17T00:15:39"
+   "mtime": "2026-12-18T05:23:27"
   },
   {
    "path": "research/r1/out/logs-mcheck2/pb-tio2-on-sio2-H1.20.log",
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "bytes": 0,
-   "mtime": "2026-12-18T00:02:45"
+   "sha256": "3436c6dc1d3f6e167b3721882b226a26359a9e13a58e202cda94c81fa05d5a2f",
+   "bytes": 94,
+   "mtime": "2026-12-18T05:23:27"
   },
   {
    "path": "research/r1/out/logs-mcheck2/pb-tio2-on-sio2-H1.50.log",
@@ -5436,6 +5459,36 @@
    "mtime": "2026-12-18T03:50:18"
   },
   {
+   "path": "research/r1/out/logs-night9/figures.log",
+   "sha256": "fd268e7add9b3878c9ce8e4ec5bc72ac8b858c654d6f3a7f02e5604ffbeba30a",
+   "bytes": 1874,
+   "mtime": "2026-12-19T04:46:41"
+  },
+  {
+   "path": "research/r1/out/logs-night9/manifest.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "mtime": "2026-12-19T04:46:41"
+  },
+  {
+   "path": "research/r1/out/logs-night9/round5.log",
+   "sha256": "de000912a4862fd3d5aab66ae304de880e96068a6afc6ad4dccdbba9e4b53d3e",
+   "bytes": 800,
+   "mtime": "2026-12-19T04:46:34"
+  },
+  {
+   "path": "research/r1/out/logs-night9/score-round5.log",
+   "sha256": "49412e55e94e5944197947bda085b0bb7ed391f8dc8d0f0366b66a2658c1eac0",
+   "bytes": 1390,
+   "mtime": "2026-12-19T04:46:35"
+  },
+  {
+   "path": "research/r1/out/logs-night9/tables.log",
+   "sha256": "c5c1f3443bf42145d35b9f7f13540747031042eaa42b1155e22257dd3681e433",
+   "bytes": 174,
+   "mtime": "2026-12-19T04:46:36"
+  },
+  {
    "path": "research/r1/out/lpa-M12-cut.json",
    "sha256": "161604a0ddfe35a2a0376225e1db1c0608e1acdc7006a415091118dbdf2f24a5",
    "bytes": 22192,
@@ -5742,6 +5795,32 @@
     0.67
    ],
    "n_atoms": 22
+  },
+  {
+   "path": "research/r1/out/mcheck2-M10/pb-tio2-on-sio2-H1.20.json",
+   "sha256": "3dc591817d87a9e0fc56346a2a17b6c2e0489c428b529068dabcd28421991d59",
+   "bytes": 48158,
+   "mtime": "2026-12-18T05:23:27",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.2,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 7,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 102
   },
   {
    "path": "research/r1/out/oblique.json",
@@ -7594,6 +7673,214 @@
     0.67
    ],
    "n_atoms": 98
+  },
+  {
+   "path": "research/r1/out/round5-B13/pb-gan-on-sio2-H1.00-P300-w60.json",
+   "sha256": "bafaeb8a7310118f179ab9fed10e3bd7137cbb42425d23fee6feca3d37359000",
+   "bytes": 60717,
+   "mtime": "2026-12-19T03:43:57",
+   "material": "gan",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.0,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 98
+  },
+  {
+   "path": "research/r1/out/round5-B13/pb-gan-on-sio2-H1.20-P300-w60.json",
+   "sha256": "3f9175b73d2f0f4c29e142c774429ff23bb603165e6ae6ab30c3cf81c8db368c",
+   "bytes": 58400,
+   "mtime": "2026-12-19T03:57:22",
+   "material": "gan",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.2,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 94
+  },
+  {
+   "path": "research/r1/out/round5-B13/pb-si3n4-on-sio2-H1.30-P220-w60.json",
+   "sha256": "9aafdd82dd681e02d058b839810371634c9718ff1cd9c201914fbe7f4a32d247",
+   "bytes": 43726,
+   "mtime": "2026-12-19T04:34:24",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.3,
+   "period_um": 0.22,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2727272727272727,
+    0.7272727272727273
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 68
+  },
+  {
+   "path": "research/r1/out/round5-B13/pb-si3n4-on-sio2-H1.30-P280-w60.json",
+   "sha256": "cec10a56eb91b9e5c9f0f4a8edcf8141bff011087fe5a905e1f7b808e3044aa5",
+   "bytes": 49628,
+   "mtime": "2026-12-19T04:46:34",
+   "material": "si3n4",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.3,
+   "period_um": 0.28,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.21428571428571425,
+    0.7857142857142858
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 78
+  },
+  {
+   "path": "research/r1/out/round5-B13/pb-tio2-on-sio2-H1.00-P220-w60.json",
+   "sha256": "55165ff9609176cfa59b689f70d415fae45af2101c2ae14621100210e8c7774f",
+   "bytes": 49634,
+   "mtime": "2026-12-19T04:09:28",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.0,
+   "period_um": 0.22,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2727272727272727,
+    0.7272727272727273
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 78
+  },
+  {
+   "path": "research/r1/out/round5-B13/pb-tio2-on-sio2-H1.00-P280-w60.json",
+   "sha256": "861f20aa09ae43355f04d3b9f69cc1e6e2e52a5778ef7fe61d4eee4026d51a0d",
+   "bytes": 58849,
+   "mtime": "2026-12-19T04:22:29",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.0,
+   "period_um": 0.28,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.21428571428571425,
+    0.7857142857142858
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 94
+  },
+  {
+   "path": "research/r1/out/round5-B13/pb-tio2-on-sio2-H1.30-P300-w60.json",
+   "sha256": "a66e06d1124af7446f09a1341e0ac703abf26c106407435ddb385229cd338adf",
+   "bytes": 52617,
+   "mtime": "2026-12-19T03:18:17",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.3,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 84
+  },
+  {
+   "path": "research/r1/out/round5-B13/pb-tio2-on-sio2-H1.40-P300-w60.json",
+   "sha256": "c0f9cc14181e02c62ceffc514e02181fc671994d8c6809b80030fbe3de417913",
+   "bytes": 52677,
+   "mtime": "2026-12-19T03:31:22",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.4,
+   "period_um": 0.3,
+   "M": 6,
+   "n_band": 13,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": true,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 84
   },
   {
    "path": "research/r1/out/shapes/cross-tio2-on-sio2-H1.00-P300-w60.json",

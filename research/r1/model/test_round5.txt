@@ -1,0 +1,16 @@
+Round 5 (pre-registered, tag r1-prereg-v5): PB resonance-prone libraries + period ladder
+id    library                              pred   RCWA   ratio    Q1 fit_max reson    cut   r_cut    Q2        Q4
+R5-1  pb-tio2-on-sio2-H1.30-P300-w60       7.89   8.10  0.9744  PASS    0.67   yes   8.03  0.9828  PASS     AGREE
+R5-2  pb-tio2-on-sio2-H1.40-P300-w60       8.50   8.16  1.0422  PASS    0.82   yes   8.16  1.0422  PASS     AGREE
+R5-3  pb-gan-on-sio2-H1.00-P300-w60        5.30   5.54  0.9561  PASS    0.48   yes   5.24  1.0117  PASS     AGREE
+R5-4  pb-gan-on-sio2-H1.20-P300-w60        6.63   7.39  0.8971  FAIL    0.61   yes   7.13  0.9294  PASS     AGREE
+R5-5  pb-tio2-on-sio2-H1.00-P220-w60       4.26   4.11  1.0376  PASS    0.26    no   4.11  1.0376     -         -
+R5-6  pb-tio2-on-sio2-H1.00-P280-w60       5.61   5.39  1.0401  PASS    0.87   yes   5.39  1.0401  PASS         -
+R5-7  pb-si3n4-on-sio2-H1.30-P220-w60      2.34   2.30  1.0160  PASS    0.09    no   2.30  1.0160     -     AGREE
+R5-8  pb-si3n4-on-sio2-H1.30-P280-w60      3.79   3.65  1.0381  PASS    0.15    no   3.65  1.0381     -     AGREE
+Q1 span: 7/8 pass
+Q2 mechanism: 5/5 resonant libraries pass the cut span -> SUCCESS
+Q3 TiO2: ratio R5-5 1.0376 vs R5-6 1.0401 -> does not hold
+Q3 Si3N4: ratio R5-7 1.0160 vs R5-8 1.0381 -> does not hold
+Q3 direction: 0/2 pairs -> FAIL
+Q4 resonance rule: 6/6 agree -> SUCCESS
