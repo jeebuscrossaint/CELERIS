@@ -1,8 +1,18 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-12-19 23:30. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-20 02:00. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
+- **12-20 02:00 — night 10 DONE; no compute queued.** mcheck2 complete: PB converged at M6 (M10 change 0.00 fs in
+  GaN H1.5 and TiO₂ H1.5; TiO₂ H1.2 +0.38 fs only at the 0.30 cut = one marginal resonant atom pair, amp 0.313, RMS
+  0.61 rad) → M10 rebuild DROPPED (a6f3e83). Readiness audit fixes (a26e6ed): registered spans are **28/34** (the
+  old "31/37" counted #57 rule tests), manifest + pack README + captions. Data tarball built and TESTED:
+  `research/r1/out/celeris-r1-data-2026-12-20.tar.gz` (4.0 MB, 505 files, commit a6f3e83; tables regenerate
+  byte-identical and figures run from the extracted archive alone). **Author:** (1) upload the tarball to Zenodo →
+  DOI into r1.bib:190-196 + Data availability; (2) switch r1-ao.tex figure names (fig1_bloch_vs_rcwa,
+  fig2_ng_and_span, fig3_aperture, fig4_lens_fullwave_vs_lpa, figS1-S4), then Claude deletes the stale PDFs in
+  paper/ao; (3) write from memory/r1-writing-order.md (current numbers). **Claude next:** literature refresh
+  12-21/22 just before submission; repack the tarball if any data file changes (pack refuses on a sha mismatch).
 - **12-19 23:30 — night 10.** mcheck2 lib 3 (pb-tio2-on-sio2 H1.5, M10) restarted 23:02 (bg, ~3.5 h; STATUS-mcheck2).
   Done: PB efficiency for fig3 (`model/pb_efficiency.txt`: library means 0.11–0.38, median 0.32; caption computed),
   writing-order memo updated to n 34 (e568e9a). Pre-submission readiness audit agent running. **Next:** read lib 3 →
