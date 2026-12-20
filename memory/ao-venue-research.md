@@ -162,3 +162,38 @@ scripts were AI-written: say so in the disclosure, and keep the scripts in the r
 
 Data: the session scratchpad `ao_josab_dates.json` (volatile). Regenerate from Crossref
 `journals/2155-3165/works` with `select=assertion`.
+
+## W0b DONE 2026-12-20 — read on opg.optica.org in the author's browser (Claude in Chrome; no CAPTCHA this time)
+- **Preprints** (Copyright page §Preprint Posting Policy): "Authors may post their manuscripts on our preprint
+  server, Optica Open, arXiv, or other preprint servers prior to submission". Zenodo is not named; our Zenodo
+  report is covered as "other preprint servers" in spirit → keep the plan: cite it, tell the editor, Text
+  Recycling statement. After acceptance a preprint may be updated to the Accepted Manuscript (copyright transfer).
+- **AI policy** (General Policies, current): text generation "not permitted" but AI "can be used to enhance and
+  edit original text"; editing/grammar needs no disclosure. Code/figures/media made with AI must be documented
+  "in the paper upon submission": tool type, name, version, model, source, when and how. AI may not create or
+  alter data/plots; "Any generative AI tools used to create figures from data ... should be listed in the figure
+  caption" (ours: deterministic matplotlib scripts, written with AI → covered by the back-matter statement; no
+  caption line needed). Sample statement: "The authors used GitHub Copilot to assist with development and
+  debugging of Python simulation scripts ... independently validated by the authors." r1-ao.tex Acknowledgment
+  follows this form.
+- **Disclosures/funding**: exact no-conflict wording "The authors declare no conflicts of interest." (singular
+  used for a solo author). "Other support (such as specialist statistical or writing assistance) should be
+  disclosed" → AI statement in Acknowledgment covers it. Order: Funding, Acknowledgment, Disclosures, DAS.
+- **DAS**: required; for an external repository: "Data underlying the results presented in this paper are
+  available in Ref. [3]." Datasets should be in the reference list; first mention in text may use "Dataset 1
+  (Ref. [N])"; code "Code 1 (Ref. [N])".
+- **Supplement**: separate document from the Optica *supplemental document template* (LaTeX/Word), converted to
+  PDF, peer reviewed, NOT copyedited; items numbered Fig. S1, Table S1, Eq. (S1); own reference list allowed;
+  the line "See Supplement 1 for supporting content." goes at the bottom of the manuscript just before the
+  references. The article must be coherent without it.
+- **Peer review**: single-anonymous, two reviews; editors may decline without review if "out of scope,
+  fundamental flaws, duplicative, incremental, poor quality of English, excessively wordy"; "incremental" = does
+  not convincingly add new and important results. **Authors are asked to suggest THREE potential reviewers.**
+- **Transfers**: only editor-initiated (out of scope) or to Optics Continuum (author option within 3 weeks of
+  certain decisions, reviews carried over). Rejected papers may be revised and resubmitted to another Optica
+  journal with a cover letter + response, but the reviewer page says resubmitting rejected manuscripts to other
+  Optica journals is "strongly discourage[d] ... except by invitation".
+- **Checklist** (re-read): Disclosures + DAS required; funding agencies; cover letter required only for *Optica*;
+  supplemental material labelled per guidelines; fees.
+- Still unread: ORCID requirement (Prism decides at submission), the full 2016 simulation editorial (done
+  12-05, see W0). Luo et al. Physica B (ScienceDirect) hit an Elsevier CAPTCHA 12-20: author clicks it, Claude reads.
