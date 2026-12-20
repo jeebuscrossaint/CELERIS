@@ -1,10 +1,16 @@
 TEX = r1-ao
+SUPP = r1-supp
 FIGS = $(wildcard ../../research/r1/out/figs/*.pdf)
+# latexmk if installed, else tectonic (this machine has only tectonic)
+LATEX ?= $(shell command -v latexmk >/dev/null 2>&1 && echo "latexmk -pdf -interaction=nonstopmode" || echo "tectonic -X compile")
 
-all: $(TEX).pdf
+all: $(TEX).pdf $(SUPP).pdf
 
-$(TEX).pdf: $(TEX).tex r1.bib optica-article.cls
-	latexmk -pdf -interaction=nonstopmode $(TEX).tex
+%.pdf: %.tex r1.bib optica-article.cls
+	$(LATEX) $<
+
+tables:
+	python3 sync_tables.py $(TEX).tex $(SUPP).tex
 
 figs:
 	cp $(FIGS) .
@@ -17,6 +23,6 @@ template:
 	rm -rf .tpl
 
 clean:
-	latexmk -C $(TEX).tex
+	rm -f *.aux *.bbl *.blg *.log *.fls *.fdb_latexmk $(TEX).pdf $(SUPP).pdf
 
-.PHONY: all figs template clean
+.PHONY: all figs tables template clean

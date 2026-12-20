@@ -15,7 +15,12 @@ gitignored (Optica's files, licence not stated).
 
 ## Build
     make figs      # copy research/r1/out/figs/*.pdf to the root (Optica: figures at root)
-    make           # latexmk -pdf r1-ao.tex
+    make tables    # paste research/r1/out/tables/*.tex between the "% >>> generated" markers
+    make           # r1-ao.pdf + r1-supp.pdf (latexmk if installed, else tectonic)
+
+`r1-supp.tex` is Supplement 1 (figS1-S4; Optica numbers supplement items Fig. S1, Table S1).
+LaTeX numbers tables by position: the estimator table comes first (Table 1), the registered-
+verdict table second (Table 2); refer to them by label (tab:estimators, tab:registered).
 
 ## Optica rules that shape the file
 - One `.tex` file, no `\include`; standard LaTeX, no custom macros; figure file names

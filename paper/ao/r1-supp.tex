@@ -1,0 +1,60 @@
+% R1 -> Applied Optics: Supplement 1 (separate PDF; peer reviewed, NOT copyedited).
+% Optica rules (Supplementary Materials guidelines, read 2026-12-20): items numbered with an
+% uppercase S (Fig. S1, Table S1, Eq. (S1)); own reference list allowed; the article must be
+% coherent without this file. Optica offers a dedicated supplemental-document template; this
+% file uses the same class with S numbering instead (swap in the official template if wanted).
+% The author writes every sentence; Claude maintains figures, tables and structure.
+\documentclass{optica-article}
+\journal{opticajournal}
+\usepackage{booktabs}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\begin{document}
+
+\title{[AUTHOR: paper title]: supplemental document}
+
+\author{Amarnath Patel\authormark{*}}
+\address{[AUTHOR: department], University of Central Florida, Orlando, FL, USA}
+\email{\authormark{*}[AUTHOR: email]}
+
+\section{Local periodic approximation: supercell spans}
+% Caption data: research/r1/out/figs/captions.md (figS1_lpa_check).
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figS1_lpa_check}
+\caption{[AUTHOR: caption]}
+\label{fig:s-lpa}
+\end{figure}
+[AUTHOR]
+
+\section{Bulk group-index estimate against RCWA}
+% Caption data: captions.md (figS2_bulk).
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figS2_bulk}
+\caption{[AUTHOR: caption]}
+\label{fig:s-bulk}
+\end{figure}
+[AUTHOR]
+
+\section{PB aperture at three focal lengths}
+% Caption data: captions.md (figS3_pb_focal). #63 T4 (sqrt(f) transfer only).
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figS3_pb_focal}
+\caption{[AUTHOR: caption]}
+\label{fig:s-focal}
+\end{figure}
+[AUTHOR]
+
+\section{Propagation-phase coverage: oracle and picker}
+% Caption data: captions.md (figS4_prop_oracle).
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figS4_prop_oracle}
+\caption{[AUTHOR: caption]}
+\label{fig:s-oracle}
+\end{figure}
+[AUTHOR]
+
+% \bibliography{r1}  % enable once the supplement cites something (BibTeX errors on an empty list)
+
+\end{document}
