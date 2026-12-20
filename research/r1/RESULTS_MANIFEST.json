@@ -1,6 +1,6 @@
 {
- "written": "2026-12-19T23:09:34",
- "git_head_at_write": "e74ae3e54fdd3d0e67a74667bc79da615f091b1b",
+ "written": "2026-12-20T01:51:02",
+ "git_head_at_write": "a26e6ede0fc1906494ca88b33e6e568e6e65da5a",
  "note": "Outputs are gitignored and archived on Zenodo with the paper; this file is the index. Overnight batch commits are in 'batches'.",
  "batches": {
   "STATUS": {
@@ -10,7 +10,7 @@
   },
   "STATUS-mcheck2": {
    "start": "START 2026-12-19 23:01:30 HEAD c8d387d",
-   "done": null,
+   "done": "DONE 2026-12-20 01:50:38",
    "failed_steps": []
   },
   "STATUS-night1": {
@@ -72,7 +72,7 @@
    "failed_steps": []
   }
  },
- "n_files": 504,
+ "n_files": 505,
  "files": [
   {
    "path": "research/r1/model/amp_threshold.txt",
@@ -448,9 +448,9 @@
   },
   {
    "path": "research/r1/out/STATUS-mcheck2",
-   "sha256": "994289cb22eb91fb2ae44dabe88c8cdc70c8c0471d7f7d26b9b2695d0c1a4851",
-   "bytes": 244,
-   "mtime": "2026-12-19T23:01:30"
+   "sha256": "9c219192cc5bf614e826f98ce57ff8769cdc7c0f630bee7dd62af83c76851485",
+   "bytes": 313,
+   "mtime": "2026-12-20T01:50:38"
   },
   {
    "path": "research/r1/out/STATUS-night1",
@@ -5100,9 +5100,9 @@
   },
   {
    "path": "research/r1/out/logs-mcheck2/pb-tio2-on-sio2-H1.50.log",
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "bytes": 0,
-   "mtime": "2026-12-19T23:01:30"
+   "sha256": "37b0f7eb90a30928c11fd19ece4792c0cd46c1ab292d954c055bd128974ab9f3",
+   "bytes": 93,
+   "mtime": "2026-12-20T01:50:38"
   },
   {
    "path": "research/r1/out/logs-night1/cov-pw.log",
@@ -5871,6 +5871,32 @@
     0.67
    ],
    "n_atoms": 102
+  },
+  {
+   "path": "research/r1/out/mcheck2-M10/pb-tio2-on-sio2-H1.50.json",
+   "sha256": "5700fcf7e95c5bea3dd0e963cf2b310aae307fd921a352a47e32072ad0fb300c",
+   "bytes": 36799,
+   "mtime": "2026-12-20T01:50:38",
+   "material": "tio2",
+   "substrate": "sio2",
+   "kind": "pb",
+   "height_um": 1.5,
+   "period_um": 0.3,
+   "M": 10,
+   "n_band": 7,
+   "n_fill": 12,
+   "fill_range": [
+    0.2,
+    0.8
+   ],
+   "min_feature_um": 0.06,
+   "min_gap_um": 0.06,
+   "period_override": false,
+   "band_um": [
+    0.47,
+    0.67
+   ],
+   "n_atoms": 76
   },
   {
    "path": "research/r1/out/oblique-extra.json",

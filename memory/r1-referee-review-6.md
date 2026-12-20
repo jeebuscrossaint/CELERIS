@@ -30,3 +30,6 @@ referee accept-after-revision ~60 % → ~63 %, 73–78 % after items 1–4; ~50 
   periodic-library delay span to 0.42 fs RMS held out (28/34 within ±10 %; 28/34 registered spans over five rounds [corrected 12-19 from 31/37, which counted #57 rule tests];
   3 materials; P 200–300 nm); 12/12 prop pillars; linear-phase PB 0.19 fs, closer than bulk 11/11 (tracks P);
   under-predicts when non-linear-phase atoms set the span top, where bulk is as good or better (7/9).
+- **12-20: item 1 closed.** mcheck2 3/3 done: M10 vs M6 shift 0.00 fs in libs 2–3; lib 1 +0.38 fs only at the 0.30
+  cut from one marginal resonant atom pair (amp 0.313, RMS 0.61 rad, removed by the RMS cut). M6 converged; the M10
+  resonant-PB rebuild is NOT run (DEVIATIONS 2026-12-20).

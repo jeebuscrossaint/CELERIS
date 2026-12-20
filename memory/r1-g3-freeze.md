@@ -216,3 +216,9 @@ EXPLORATORY (everything else; development set = the 36 libraries the model was b
   cached top-6 modes, no new solves): thresholds 0.5–10 % change none of 6300 selections (RMS 0.34 fs);
   20 % flips 4 and RMS goes to 0.99 fs. Quote as "insensitive over 0.5–10 %".
 - Mock review #2 on this freeze (results level, since the author writes the text).
+
+## PB Fourier-order convergence (2026-12-20, mcheck2 complete)
+M10 vs M6 at 7 band points on three PB libraries (TiO₂ H1.2, GaN/Al₂O₃ H1.5, TiO₂ H1.5): span change 0.00 fs
+except TiO₂ H1.2 at the 0.30 threshold (+0.38 fs = one marginal resonant atom pair, amp 0.313, fit RMS 0.61 rad,
+removed by the RMS cut; ≤ 0.01 fs at 0.40–0.60). Claim: PB spans converged at M = 6 apart from resonant atoms at
+the amplitude cut. Source: `sweep.py compare full mcheck2-M10`, DEVIATIONS 2026-12-19/20.
