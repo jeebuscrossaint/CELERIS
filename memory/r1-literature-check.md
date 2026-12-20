@@ -215,3 +215,8 @@ coverage-limited split. One MISSED older paper must be cited and narrows one phr
   (stretchable bilayer varifocal); Opt. Commun. doi:10.1016/j.optcom.2026.134094 (NIR differentiable design).
 - Limits: no Google Scholar; Elsevier/Optica abstracts not read (bot-walled/not indexed yet). Author: skim
   Luo Physica B in the browser if time (library-design paper; check it does not fit a span model).
+- **Luo et al. Physica B 748, 419825 (2027) READ 2026-12-20** (abstract + intro + section snippets, ScienceDirect via
+  the author's browser): MWIR 3.7–4.5 µm Si-on-CaF₂ device paper; one meta-atom topology (hexagonal prism with a
+  through rectangular void) mixing PB and propagation phase; 81 µm, NA 0.38 (AFE 37.8 %), rotation-only carrier
+  reconfiguration to NA 0.83. Library curated by linear phase fitting; no span model, no period study, no bound.
+  **No overlap.** Not cited (different band, device paper).
