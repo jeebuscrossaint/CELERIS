@@ -196,3 +196,22 @@ coverage-limited split. One MISSED older paper must be cited and narrows one phr
   (2026); Wei LPR e72001; arXiv 2610.17587, 2512.22812, 2511.06053, 2507.16366, 2202.02636 (Hooper; applies
   Presutti–Monticone qualitatively).
 - Re-confirmed unchanged: Khalilian 2611.40198 v1, Buisine 2610.08047, Poulton OE 31 44551, Moreno OE.
+
+## 2026-12-20 refresh (Claude, inline: arXiv API + physics.optics/app-ph past-week listings 12-14..12-18, arXiv RSS, Crossref ≥ 2026-12-10, OpenAlex, web search)
+**Verdict: nothing new takes the span model, the period lever or the PB span- vs prop coverage-limited split.**
+- Khalilian 2611.40198 and Buisine 2610.08047: still v1, no journal ref/DOI (arXiv API 12-20).
+- arXiv physics.optics + physics.app-ph past week (12-14..12-18, 176 + 86 entries): metasurface titles only
+  2612.24150 (PT-symmetric Brewster), 2612.19304 (MgF₂ FUV metaoptics), 2612.17910 (MXene absorber) — none relevant.
+  (The arXiv search API index lagged: newest "metalens" hit 12-14; the listings were used instead.)
+- **Optional cite (context): Park, Jeon, Choi, … Baek, Nat. Nanotechnol. (online 2026-12-14),
+  doi:10.1038/s41565-026-02346-3** + News & Views Wang & Ding doi:10.1038/s41565-026-02357-0. Abstract read
+  (nature.com meta): "single-layer structures provide limited group delay, whereas multilayer stacks require precise
+  interlayer alignment" → monolithic 3D-printed polymer height-graded terrace + nanopillars, 420–740 nm, η 77.3 %
+  (NA 0.2) / 32.2 % (NA 0.7). Not single-etch, no model/period/bound. Supports the motivation sentence (single-layer
+  group delay is the limit); a 2026 high-profile example of the multi-height workaround.
+- Title-only, no abstract indexed, low threat by title: Luo et al. Physica B 2027 doi:10.1016/j.physb.2026.419825
+  (rectangular-void-etched hexagonal prisms, achromatic library); Tu et al. Opt. Lasers Eng. 2027
+  doi:10.1016/j.optlaseng.2026.110132 (dual-NN inverse design, high-NA visible); OME doi:10.1364/ome.620136
+  (stretchable bilayer varifocal); Opt. Commun. doi:10.1016/j.optcom.2026.134094 (NIR differentiable design).
+- Limits: no Google Scholar; Elsevier/Optica abstracts not read (bot-walled/not indexed yet). Author: skim
+  Luo Physica B in the browser if time (library-design paper; check it does not fit a span model).
