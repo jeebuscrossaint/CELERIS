@@ -1,8 +1,12 @@
 # CELERIS — session resume (handoff)
 
-**Last updated:** 2026-12-19 09:50. **HEAD:** run `git log --oneline -25`.
+**Last updated:** 2026-12-19 23:30. **HEAD:** run `git log --oneline -25`.
 
 ## ▶ CURRENT STATE (2026-12-05 evening) — read this first
+- **12-19 23:30 — night 10.** mcheck2 lib 3 (pb-tio2-on-sio2 H1.5, M10) restarted 23:02 (bg, ~3.5 h; STATUS-mcheck2).
+  Done: PB efficiency for fig3 (`model/pb_efficiency.txt`: library means 0.11–0.38, median 0.32; caption computed),
+  writing-order memo updated to n 34 (e568e9a). Pre-submission readiness audit agent running. **Next:** read lib 3 →
+  update the mcheck2 DEVIATIONS row; act on the audit list.
 - **12-19 09:50 — mcheck2 partial, compute KILLED for the author's day.** Mock review #6 done (a543657): STOP
   registering rounds, WRITE. mcheck2 M10 vs M6 (7 pts): lib 1 pb-tio2 H1.2 +0.38 fs only at thr 0.30 (≤ 0.01 fs at
   0.40+ → one marginal atom), lib 2 pb-gan-on-al2o3 H1.5 0.00 fs; DEVIATIONS row written. Lib 3 pb-tio2-on-sio2 H1.5
