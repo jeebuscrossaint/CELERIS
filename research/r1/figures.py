@@ -719,11 +719,20 @@ def fig3():
            "not its span, binds (per-site oracle vs picker: figS4_prop_oracle). Text: coverage is an inference "
            "consistent with Buisine/Shrestha.",
            "- f/2 and 2f PB points: figS3_pb_focal (the sqrt(f) transfer, #63 T4).",
-           "- Not in the data files read here: the PB efficiency range the referee asked to quote in this caption "
-           "-- take it from the output where it was computed.",
+           _pb_eff_line(),
            f"- Data: out/coverage-{{{','.join(COV_SETS)}}}-B13/pb-*.json; {rel(psrc)}; "
            "model/predict3.txt via test_round3.registered() (T2 D_pred)."]
     save(fig, "fig3_aperture", cap)
+
+
+def _pb_eff_line():
+    """Caption line: PB unit-cell conversion efficiency of the fig3 (a) libraries (model/pb_efficiency.py)."""
+    sys.path.insert(0, str(HERE / "model"))
+    import pb_efficiency as PE
+    m = sorted(r[3] for r in PE.rows())
+    return (f"- PB unit-cell conversion efficiency |a_cross|^2 (band mean, atoms with amp >= {PE.THR}) of the (a) "
+            f"libraries: library means {m[0]:.2f}-{m[-1]:.2f}, median {np.median(m):.2f} (n {len(m)}; "
+            "model/pb_efficiency.txt). Periodic-cell value, not a lens focusing efficiency.")
 
 
 def figS3():

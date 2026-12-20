@@ -1,0 +1,32 @@
+PB conversion efficiency |a_cross|^2, atoms with amp >= 0.3, fig3 (a) libraries (n 26)
+set        library                        n   mean    min   best
+full       pb-gan-on-al2o3-H0.40         28  0.135  0.040  0.179
+full       pb-gan-on-al2o3-H0.60         56  0.204  0.035  0.331
+full       pb-gan-on-al2o3-H0.80         76  0.253  0.036  0.431
+full       pb-gan-on-al2o3-H1.00         84  0.298  0.016  0.471
+full       pb-gan-on-al2o3-H1.20         92  0.322  0.020  0.499
+full       pb-gan-on-al2o3-H1.50         90  0.325  0.008  0.511
+full       pb-si3n4-on-sio2-H0.40        12  0.111  0.043  0.127
+full       pb-si3n4-on-sio2-H0.60        42  0.162  0.040  0.252
+full       pb-si3n4-on-sio2-H0.80        60  0.222  0.042  0.390
+full       pb-si3n4-on-sio2-H1.00        74  0.273  0.043  0.503
+full       pb-si3n4-on-sio2-H1.20        80  0.328  0.008  0.575
+full       pb-si3n4-on-sio2-H1.50        92  0.377  0.045  0.592
+full       pb-tio2-on-sio2-H0.40         54  0.222  0.020  0.341
+full       pb-tio2-on-sio2-H0.60         76  0.291  0.006  0.523
+full       pb-tio2-on-sio2-H0.80         90  0.336  0.010  0.535
+full       pb-tio2-on-sio2-H1.00         94  0.367  0.003  0.605
+full       pb-tio2-on-sio2-H1.20         94  0.360  0.003  0.530
+full       pb-tio2-on-sio2-H1.50         86  0.352  0.003  0.559
+control    pb-gan-on-sio2-H1.00          98  0.368  0.006  0.603
+control    pb-tio2-on-al2o3-H1.00        86  0.296  0.031  0.456
+round2m6   pb-si3n4-on-sio2-H1.30-P300-w60  90  0.334  0.035  0.592
+round2m6   pb-tio2-on-sio2-H0.70-P300-w60  76  0.312  0.005  0.520
+round3m6   pb-gan-on-sio2-H0.80-P300-w60  86  0.347  0.009  0.540
+round3m6   pb-tio2-on-sio2-H0.90-P300-w60  94  0.370  0.006  0.596
+round3m6   pb-tio2-on-sio2-H1.00-P250-w60  92  0.348  0.005  0.562
+round3m6   pb-tio2-on-sio2-H1.10-P300-w60  92  0.360  0.003  0.558
+
+library-mean efficiency: range 0.111-0.377, median 0.324
+worst atom at any band point: 0.003; best atom (band mean): 0.605
+Note: amp >= 0.30 is the mean cross amplitude, so each used atom has band-mean power >= ~0.09.
