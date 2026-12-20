@@ -31,7 +31,7 @@ Template: `paper/ao/r1-ao.tex` (Optica universal, ≤ 10 pages). Target submissi
    "estimate, not a bound"; the w50 point sits above the curves.
 5. **Span → aperture** (§6) + **Fig 3/5** (PB unit-cell efficiency for the caption: library means 0.11–0.38,
    median 0.32, n 26, `model/pb_efficiency.txt`, periodic cell, not lens efficiency): PB span-limited (span + tolerance → D_S, 1.7 µm RMS, n 19, post-hoc
-   cut labelled; all 22: 6.0 µm); prop never above 20 µm (inferred coverage limit; Shrestha 2018 prior art).
+   cut labelled; all 22: 6.0 µm; `model/ds_model.txt` lines 57–58, fig3 caption; figS3's n 21 at f adds the T2 libraries); prop never above 20 µm (inferred coverage limit; Shrestha 2018 prior art).
 6. **Limitations** (§7) + **Fig 4** (half column or supplement): LPA (TE spans 17–33 % shorter in a
    supercell), resonant atoms, period: error grows with P mainly as resonant atoms appear, a residual linear-phase
    slope (−0.06 to −0.09 per 100 nm) not excluded, #66 Q3 a failed underpowered test (never "composition" alone);
@@ -40,7 +40,7 @@ Template: `paper/ao/r1-ao.tex` (Optica universal, ≤ 10 pages). Target submissi
    achievable-fraction table (`ceiling_b13.txt`, an estimate, never a "ceiling").
 8. **Introduction** (§1) + **abstract**: delay-bandwidth limit (Presutti & Monticone; Miller & Monticone
    tutorial), prior estimates (Lalanne, Ren, Khalilian, Buisine, Yang, Poulton). Abstract numbers [2026-12-19]: 0.42 fs
-   held-out (n 34, 28/34) / 0.34 fs development, zero parameters, vs 0.76 fs bulk; registered span predictions 31/37 in window (#57 8/9, #62 6/7, #63 T1 5/7, #65 P1 5/6, #66 Q1 7/8) [12-19 after round 5; #66 Q2 5/5, Q3 0/2 FAIL, Q4 6/6] + substrate test pass + PB aperture T2 4/4; T3 resonance rule FAILS; T4 passes but only shows √f (naive baseline 22/22) [recounted 2026-12-18, was "14/16" before #63]; PB span-limited vs prop not.
+   held-out (n 34, 28/34) / 0.34 fs development, zero parameters, vs 0.76 fs bulk; registered span predictions 28/34 in window (#57 5/6, #62 6/7, #63 T1 5/7, #65 P1 5/6, #66 Q1 7/8; Table 1) + T2 aperture 4/4 + rule tests 7/10 [corrected 2026-12-19: the earlier "31/37" counted the 3 #57 rule tests as spans] [12-19 after round 5; #66 Q2 5/5, Q3 0/2 FAIL, Q4 6/6] + substrate test pass + PB aperture T2 4/4; T3 resonance rule FAILS; T4 passes but only shows √f (naive baseline 22/22) [recounted 2026-12-18, was "14/16" before #63]; PB span-limited vs prop not.
 9. **Back matter + cover letter**: Funding, Disclosures, Data availability (repo + Zenodo), AI disclosure
    (Claude Code; Opus 5 then Opus 5.5; code/analysis, text edited only), cover letter naming the Zenodo
    report as our preprint.

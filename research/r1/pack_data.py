@@ -56,11 +56,12 @@ Packed: {dt.datetime.now().isoformat(timespec='seconds')}
 Source: https://github.com/jeebuscrossaint/CELERIS (Apache-2.0)
 
 RESULTS_MANIFEST.json lists every data file with its sha256 and the settings that define
-it. DEVIATIONS.md lists every change made after the pre-registration (GitHub issue #57);
-research/r1/model/ holds the pre-registered scripts (git tag r1-prereg-v1).
+it. DEVIATIONS.md lists every change made after each pre-registration; research/r1/model/ holds
+the pre-registered scripts.
 
-Pre-registrations: #57 (tag r1-prereg-v1), #62 (r1-prereg-v2), #63 (r1-prereg-v3). Each
-registered script's sha256 is in its issue. memory/r1-g3-freeze.md maps every quoted number to
+Pre-registrations (GitHub issue, git tag): #57 r1-prereg-v1, #62 r1-prereg-v2, #63 r1-prereg-v3,
+#65 r1-prereg-v4, #66 r1-prereg-v5. Each registered file's sha256 is in its issue; the scored
+verdicts are posted as issue comments and collected in out/tables/table1_registered.md. memory/r1-g3-freeze.md maps every quoted number to
 the file that produces it.
 
 Environment used: Linux x86-64, 22-thread Intel Core Ultra 9 185H; Python 3.14.10; numpy 2.5.4;
@@ -70,15 +71,20 @@ needs:  export LD_LIBRARY_PATH=$VENV/lib  (pip MKL has no RPATH). The default Ei
 not compared on these data (an MKL-vs-Eigen check on single atoms agreed to <= 3e-9 fs).
 
 Regenerate the data (order matters; each batch resumes, existing JSON is skipped):
-  research/r1/overnight.sh night1 | night2a | night2b | night3 | night4 | night5
-(about 27 h wall time in total on the machine above; per-batch times in out/STATUS-<batch>).
+  research/r1/overnight.sh night1 | night2a | night2b | night3 | night4 | night5 | night6 | night8 | night9
+then  bash research/r1/mcheck2.sh  (PB Fourier-order check at M = 10, about 10 h). Night 7 was an
+ad hoc rerun of the oblique-incidence step (out/STATUS-night7). About 30 h wall time for the nine
+batches on the machine above; per-batch times in out/STATUS-<batch>.
+Tables and figures (seconds): python research/r1/tables.py; python research/r1/figures.py.
 Then the model outputs (seconds to minutes each, numpy only):
   python research/r1/model/<script>.py > research/r1/model/<script>.txt
   python research/r1/model/run_b13.py <script>.py > research/r1/model/<script>_b13.txt
 (run_b13.py re-points a 7-point script at the 13-point libraries; which .txt each quoted number
 comes from is listed in memory/r1-g3-freeze.md). The pre-registered model/analyze.py holds an
-absolute path (OUT = /home/amarnath/...); it is registered and may not be edited: run from a
-checkout at that path or symlink it.
+absolute path (OUT = /home/amarnath/Projects/CELERIS/research/r1/out); it is registered and may not
+be edited. tables.py, figures.py and the *_b13/stats/baseline scripts re-point it (A.OUT = ...);
+the others (g1_baselines, predict2-5, robust_span, fp_model, pb_delay_def, per_atom_all,
+plateau) read the absolute path: run from a checkout at that path or symlink it.
 """
     out = HERE / "out" / f"celeris-r1-data-{dt.date.today().isoformat()}.tar.gz"
     with tarfile.open(out, "w:gz") as tar:

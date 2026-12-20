@@ -222,13 +222,14 @@ def _span_panel(devcol, heldcol, name, title, short):
            f"prop pillars n {sp['n']} RMS {sp['rms']:.2f} fs ({sp['npass']}/{sp['n']}); non-PB n {sn['n']} RMS "
            f"{sn['rms']:.2f} fs ({sn['npass']}/{sn['n']}); PB n {sb['n']} RMS {sb['rms']:.2f} fs, bias "
            f"{sb['bias']:+.2f} fs ({sb['npass']}/{sb['n']}). Development RMS {dev_rms:.2f} fs (n {len(full)}).",
-           "- Grey band = +/-10 % (pred/RCWA in [0.90, 1.10]), the registered window of #62, #63 and #65. #57's "
+           "- Grey band = +/-10 % (pred/RCWA in [0.90, 1.10]), the registered window of #62, #63, #65 and #66. #57's "
            "registered window was [0.85, 1.05] (asymmetric); its verdicts use that window.",
            "- Bootstrap CIs and sign tests for these subsets: model/heldout_split.txt (n 20; exploratory, "
-           "mock review #4) and model/heldout_r4.txt (n 26 with #65; exploratory)."
-           + (f" #65 libraries not yet built when drawn: {', '.join(pend)}." if pend else ""),
+           "mock review #4), model/heldout_r4.txt (n 26 with #65) and model/period_bias_r5.txt + "
+           "model/review6_checks.txt (n 34 with #66: library and round-cluster bootstrap); all exploratory."
+           + (f" #65/#66 libraries not yet built when drawn: {', '.join(pend)}." if pend else ""),
            "- Data: out/{full,full-M10,control}-B13/*.json (development, via g1_baselines.records()); "
-           "held-out list: tables.held_out() = model/heldout_split.held_out() + out/round4-B13/*.json."]
+           "held-out list: tables.held_out() = model/heldout_split.held_out() + out/round4-B13/*.json + out/round5-B13/*.json."]
     return fig, cap
 
 
@@ -778,7 +779,9 @@ def figS3():
     cap = ["- Supplement (old fig 5a): every PB library, D_S vs D_pred at f/2, f and 2f (colour = focal length, "
            f"marker = material, open = atom fit RMS > {DM.RES_RMS} rad, arrow = D_S at the grid cap). D_pred uses "
            "each library's RCWA span and its own tau_tol at f (taken as f-independent, as registered for #63 T4).",
-           "- " + "; ".join(lines) + ".",
+           "- " + "; ".join(lines) + ". n counts libraries neither resonant nor at the grid cap. At f the set is "
+           "fig3 (a)'s 22 libraries plus the 4 #63 T2 libraries (here at their RCWA span, not the registered D_pred), "
+           "so its n differs from fig3 (a)'s non-resonant n.",
            "- The f/2 points are the #63 T4 test; they show the sqrt(f) transfer only. Scorer (test_round3.py): '"
            + t4 + "' (see also model/t2t4_baselines.txt).",
            "- Data: out/coverage-*-B13/pb-*.json, out/coverage-*-B13-f0.5/pb-*.json, out/prop-limit.json (2f)."]

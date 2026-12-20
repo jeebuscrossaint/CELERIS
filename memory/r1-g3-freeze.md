@@ -174,7 +174,7 @@ EXPLORATORY (everything else; development set = the 36 libraries the model was b
   Say both. The "no a-priori resonance handle" limitation narrows to "no atom-level handle".
 - **Held-out headline (n 34, all five rounds):** Bloch RMS 0.42 fs, 28/34 in window; prop pillars 0.28 fs 12/12; PB n 20
   0.49 fs 15/20 (bulk 1.45). PB linear-phase n 11 0.19 fs (Bloch closer than bulk 11/11); PB resonant n 9 0.70 fs
-  (bulk closer 7/9). Registered span predictions in window: 31/37 (#57 8/9, #62 6/7, #63 5/7, #65 5/6, #66 7/8).
+  (bulk closer 7/9). Registered span predictions in window: 28/34 (#57 5/6, #62 6/7, #63 5/7, #65 5/6, #66 7/8; Table 1) [corrected 2026-12-19: "31/37" had counted the 3 #57 rule tests as spans].
 
 ## IN — as stated limitations
 - **L1 LPA (night 3, `out/lpa-M12-cut.json`, fig 4):** 1D TiO₂ ridge supercells, 12 atoms, 13 points, M 12.
